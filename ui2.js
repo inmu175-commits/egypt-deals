@@ -1,7 +1,9 @@
 (function(){
-const L2={ar:{home:'الرئيسية',cats:'الأقسام',coup:'كوبونات',favs:'المفضلة',acc:'حسابي',top:'أقوى العروض',stores:'المتاجر',catT:'الأقسام',all:'كل العروض',back:'رجوع',sim:'عروض مشابهة',save:'وفّرت ',err:'مقدرناش نحمّل العروض. اتأكد من النت وجرّب تاني.',retry:'جرّب تاني',empty:'مفيش نتيجة لبحثك. جرّب كلمة تانية.',all2:'الكل'},
-en:{home:'Home',cats:'Categories',coup:'Coupons',favs:'Favorites',acc:'Account',top:'Top deals',stores:'Stores',catT:'Categories',all:'All deals',back:'Back',sim:'Similar deals',save:'You save ',err:'Could not load deals. Check your connection and retry.',retry:'Retry',empty:'No results. Try another word.',all2:'All'}};
+const L2={ar:{home:'الرئيسية',cats:'الأقسام',coup:'كوبونات',favs:'المفضلة',acc:'حسابي',top:'أقوى العروض',stores:'المتاجر',catT:'الأقسام',all:'كل العروض',back:'رجوع',sim:'عروض مشابهة',save:'وفّرت ',err:'مقدرناش نحمّل العروض. اتأكد من النت وجرّب تاني.',retry:'جرّب تاني',empty:'مفيش نتيجة لبحثك. جرّب كلمة تانية.',all2:'الكل',reco:'ترشيحات أخرى',recoSub:'مواقع وخدمات مفيدة خارج العروض',visit:'زيارة'},
+en:{home:'Home',cats:'Categories',coup:'Coupons',favs:'Favorites',acc:'Account',top:'Top deals',stores:'Stores',catT:'Categories',all:'All deals',back:'Back',sim:'Similar deals',save:'You save ',err:'Could not load deals. Check your connection and retry.',retry:'Retry',empty:'No results. Try another word.',all2:'All',reco:'Other recommendations',recoSub:'Useful sites and services beyond the deals',visit:'Visit'}};
 const l=k=>(L2[LG]||L2.ar)[k];
+let RECO=[];
+try{fetch('data/recommendations.json?v='+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){RECO=j.filter(x=>x&&x.name&&x.url);if(RECO.length&&isHome())render()}}).catch(()=>{})}catch(e){}
 const CI={electronics:'📱',home:'🏠',fashion:'👕',beauty:'💄',kids:'🧸',sports:'⚽',grocery:'🛒',other:'✨'};
 const SC={jumia:'#f68b1e',amazon:'#ff9900',noon:'#f2c700',temu:'#fb7701',aliexpress:'#e43225',alibaba:'#ff6a00'};
 const q=s=>document.querySelector(s);
@@ -20,9 +22,10 @@ function heroHtml(){const H=ALL.filter(x=>x.price!==null&&x.disc&&x.img).sort((a
  return `<div class="hero" id="hero">${H.map(x=>`<div class="hb" data-id="${esc(x.id)}" style="animation-delay:${H.indexOf(x)*60}ms"><img src="${esc(x.img)}" alt=""><div><span>${esc(sname(S.find(s=>s.id===x.store)||{})||'')}</span><b>${esc(title(x))}</b><em>-${x.disc}%</em><span>${f(x.price)} ${esc(x.cur||'ج.م')}</span></div></div>`).join('')}</div><div class="dots" id="dots">${H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
 function catsHtml(){const cs=C.filter(c=>ALL.some(x=>x.cat===c.id));return `<div class="cats">${cs.map(c=>`<button class="cg ${cat===c.id?'on':''}" data-c="${c.id}"><i>${CI[c.id]||'🏷️'}</i>${esc(cname(c))}</button>`).join('')}</div>`}
 function storesHtml(){return `<div class="stores">${S.map(s=>`<button class="stl ${store===s.id?'on':''}" data-s="${s.id}"><i style="background:${SC[s.id]||'#555'};${s.id==='noon'?'color:#222':''}">${esc((SE[s.id]||s.name||'?')[0])}</i>${esc(sname(s))}</button>`).join('')}</div>`}
+function recoHtml(){return `<div class="reco">${RECO.map(r=>`<div class="rc"><img src="${esc(r.logo||'icons/icon-192.png')}" alt="" loading="lazy"><b>${esc(r.name)}</b><p>${esc(r.description||'')}</p>${r.reward?`<span class="rw">${esc(r.reward)}</span>`:''}<a href="${esc(r.url)}" target="_blank" rel="sponsored noopener">${l('visit')}</a></div>`).join('')}</div>`}
 function render(){
  const act=coupView?'coup':favOnly?'favs':isHome()?'home':'';tabs.innerHTML=tabsHtml(act);
- if(isHome()){const hh=`${heroHtml()}<div class="sec">${l('stores')}</div>${storesHtml()}<div class="sec">${l('catT')}</div>${catsHtml()}<div class="sec">${l('all')}</div>`;if(window.__hh!==hh||!home.children.length){window.__hh=hh;home.innerHTML=hh;startHero()}}
+ if(isHome()){const hh=`${heroHtml()}<div class="sec">${l('stores')}</div>${storesHtml()}${RECO.length?`<div class="recoWrap"><div class="sec recoH"><span>${l('reco')}<small class="recoSub">${l('recoSub')}</small></span></div>${recoHtml()}</div>`:''}<div class="sec">${l('catT')}</div>${catsHtml()}<div class="sec">${l('all')}</div>`;if(window.__hh!==hh||!home.children.length){window.__hh=hh;home.innerHTML=hh;startHero()}}
  else{window.__hh=null;const cs=C.find(c=>c.id===cat),ss=S.find(s=>s.id===store);const ttl=coupView?'🎟 '+l('coup'):favOnly?'❤ '+l('favs'):qs?'🔎 '+qs:[ss?sname(ss):'',cs?cname(cs):''].filter(Boolean).join(' · ')||l('all');
   home.innerHTML=`<div class="fbar"><button id="bk">${LG==='ar'?'→':'←'}</button><span>${esc(ttl)}</span></div>${store!=='all'||cat!=='all'?'':''}${(store!=='all')?catsHtml():''}`}
  $('ctl').style.display=coupView?'none':'';
