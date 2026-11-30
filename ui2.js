@@ -116,3 +116,18 @@ new MutationObserver(()=>{const sb=document.querySelector('#shc .sb');if(!sb||sb
 })();
 (function(){const dr=document.getElementById('dr');if(!dr||dr.querySelector('.hsig'))return;dr.insertAdjacentHTML('beforeend','<div class="hsig" aria-label="HS"><svg viewBox="0 0 120 56" width="96" height="45" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M14 8C12 20 9 36 6 49M8 30C18 24 28 22 33 21M36 6C34 20 31 36 28 50"/><path pathLength="1" d="M92 14C84 6 70 9 70 18C70 28 94 26 92 38C90 50 74 52 62 42C74 52 100 46 112 30"/></svg></div>')})();
 if('serviceWorker'in navigator){document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})})}
+
+(function(){
+const ar=()=>LG!=='en';
+function discChips(){const c=document.getElementById('ctl');if(!c)return;let w=document.getElementById('dch');if(!w){w=document.createElement('div');w.id='dch';c.after(w);w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MIND=+b.dataset.m;n=BATCH;draw()})}
+ const L=[0,20,30,50,70];const h=L.map(m=>`<button data-m="${m}" class="${MIND===m?'on':''}">${m?(ar()?'خصم '+m+'%+':m+'%+ off'):(ar()?'كل الخصومات':'All discounts')}</button>`).join('');if(w.dataset.h!==h+LG){w.dataset.h=h+LG;w.innerHTML=h}}
+function alerts(){if(!ALL.length)return;const ids=[...DROPS].filter(i=>FAV.has(i));let b=document.getElementById('dab');
+ const can='Notification'in window;const perm=can?Notification.permission:'denied';
+ if(!ids.length&&perm!=='default'){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='dab';const g=document.getElementById('hot')||document.getElementById('g');document.getElementById('g').before(b);b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.a==='en'){Notification.requestPermission().then(()=>alerts())}else if(t.dataset.a==='fv'){favOnly=true;store='all';n=BATCH;draw()}})}
+ let h='';if(ids.length)h+=`<div class="dr1"><span>🔔 ${ar()?ids.length+' من مفضلتك نزل سعرها':ids.length+' favorite(s) dropped in price'}</span><button data-a="fv">${ar()?'اعرضها':'View'}</button></div>`;
+ if(can&&perm==='default')h+=`<div class="dr2"><span>${ar()?'فعّل تنبيهات انخفاض الأسعار للمفضلة':'Get price-drop alerts for favorites'}</span><button data-a="en">${ar()?'تفعيل':'Enable'}</button></div>`;
+ if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
+ if(ids.length&&perm==='granted'&&!sessionStorage.getItem('dn')){sessionStorage.setItem('dn','1');const x=ALL.find(u=>u.id===ids[0]);const body=ar()?ids.length+' من مفضلتك نزل سعرها'+(x?': '+x.title:''):ids.length+' favorite(s) dropped'+(x?': '+x.title:'');navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification('Egypt Deals Guide',{body,icon:'icons/icon-192.png',tag:'drops'}):new Notification('Egypt Deals Guide',{body})).catch(()=>{})}}
+const od5=draw;draw=function(){od5();discChips();alerts()};discChips();alerts();
+})();
