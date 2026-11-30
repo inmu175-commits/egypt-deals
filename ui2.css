@@ -125,3 +125,25 @@ a.btn,.go{font-size:15.5px;font-weight:800;letter-spacing:.1px}
 .lab2,.exp{font-weight:700}
 footer{font-size:12.5px;line-height:1.8}
 .stl{font-family:var(--fb)}
+/* coupons */
+.card.cp{grid-column:1/-1;cursor:default;opacity:1;transform:none;background:linear-gradient(135deg,var(--cd),var(--cd));border-radius:18px;position:relative;overflow:hidden;border-inline-start:6px solid var(--o)}
+.card.cp::before,.card.cp::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--bg);top:50%;margin-top:-10px}
+.card.cp::before{inset-inline-end:-10px}.card.cp::after{inset-inline-start:-10px}
+.card.cp .t{font-size:16px;min-height:0;-webkit-line-clamp:3;font-weight:800}
+.cpc{font-family:'Outfit',monospace!important;font-size:24px!important;letter-spacing:3px!important;background:linear-gradient(135deg,#fff3e8,#ffe2c9)!important;border-radius:14px!important;padding:12px!important;box-shadow:inset 0 0 0 2px #ff6a0055}
+.card.cp .btn{border-radius:12px;padding:12px;font-weight:800;transition:transform .12s}.card.cp .btn:active{transform:scale(.95)}
+/* dark mode */
+body.dk{--bg:#0e0e11;--cd:#1a1a1f}
+body.dk header{box-shadow:0 8px 24px #0008;background-image:linear-gradient(120deg,#c24a00,#a92d00,#8f2400,#b13f00)}
+body.dk #q{background:#26262d;color:#eee}body.dk #q::placeholder{color:#8e8e98}
+body.dk .card{box-shadow:0 6px 18px #0008,0 0 0 1px #ffffff0d}
+body.dk .im,body.dk .sim,body.dk .simr img,body.dk #sg img{background:#f4f4f6}
+body.dk .cg{background:var(--cd);box-shadow:0 6px 14px #0006,0 0 0 1px #ffffff0d}body.dk .cg.on{background:var(--o)}
+body.dk .ctl select,body.dk .ctl input{background:#26262d;border-color:#ffffff22;color:#eee}
+body.dk #tabs{background:color-mix(in srgb,#1a1a1f 80%,transparent);border-color:#ffffff14}
+body.dk .hrt{background:#26262df0;color:#ff5c7c}body.dk .sa button{background:#ffffff12}
+body.dk .cpc{background:linear-gradient(135deg,#3a2415,#2b1a0f)!important;color:#ffb066}
+body.dk .big{filter:brightness(1.15)}body.dk #sh{background:#000b}
+body.dk footer,body.dk .nt{color:#8e8e98}body.dk .modal>div{background:#1a1a1f;color:#eee}body.dk .modal input,body.dk .modal select,body.dk .modal textarea{background:#26262d;color:#eee;border-color:#ffffff22}
+/* sparkline */
+.spk{margin:2px 0 4px;padding:10px 12px;border-radius:14px;background:#8881}.spk b{font-size:12.5px}.spk svg{display:block;width:100%;height:46px;margin-top:4px}.spk small{color:var(--mu);font-size:11.5px}
