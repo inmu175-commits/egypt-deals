@@ -13,7 +13,7 @@ header{background:linear-gradient(135deg,#ff7a00,#ff5200);padding:12px 14px 12px
 #st,#ct,#hot,#lab{display:none!important}
 #home{padding:0 0 4px}
 .sec{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 8px;font-weight:800;font-size:16px}.sec small{font-weight:600;color:var(--o);font-size:13px}
-.hero{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 4px;scrollbar-width:none}.hero::-webkit-scrollbar{display:none}
+.hero{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:14px 16px 4px;scrollbar-width:none}.hero::-webkit-scrollbar{display:none}
 .hb{flex:none;width:86%;scroll-snap-align:center;border-radius:20px;background:linear-gradient(135deg,#2b1a0f,#5a2a08);color:#fff;display:flex;overflow:hidden;position:relative;min-height:150px;cursor:pointer;animation:up .5s both}
 .hb img{width:42%;object-fit:contain;background:#fff;margin:10px;border-radius:14px;max-height:130px;align-self:center}
 .hb div{padding:14px 6px 14px 14px;display:flex;flex-direction:column;justify-content:center;gap:6px;flex:1;min-width:0}
