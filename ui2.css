@@ -96,3 +96,4 @@ header.sm{padding-top:8px;padding-bottom:8px}header.sm .gr{display:none}
 .big{background:linear-gradient(90deg,#ff6a00,#ff3d00);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sk::before,.sk::after{background-image:linear-gradient(90deg,#8881 25%,#fff6 50%,#8881 75%)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+.rib,.hb em{direction:ltr;unicode-bidi:isolate}
