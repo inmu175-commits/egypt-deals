@@ -185,3 +185,5 @@ const od5=draw;draw=function(){od5();discChips();rcount();alerts()};discChips();
 })();
 
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card,.hb,.pk')){e.preventDefault();e.target.click()}});
+
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&!i.dataset.fb&&i.closest('.card,.pk,.hb,#sh')){i.dataset.fb=1;i.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1f1f4"/><path d="M30 38h40l-4 30H34z" fill="none" stroke="#c4c4cc" stroke-width="4" stroke-linejoin="round"/><path d="M40 38c0-12 20-12 20 0" fill="none" stroke="#c4c4cc" stroke-width="4"/></svg>')}},true);
