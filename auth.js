@@ -11,6 +11,7 @@ async function load(){if(M)return M;const cfg=await fetch('fbcfg.json').then(r=>
     if(d.name&&!u.displayName)window.APP.setUser({name:d.name,photo:u.photoURL||'',email:u.email||'',uid:u.uid})}catch(e){}}
   else window.APP.setUser(null);authUI()});
  return M}
+window.FBX={load,user:()=>U};
 function authUI(){const el=$('mAuth');if(!el)return;
  if(U){el.innerHTML='<button class="mi" id="mOut">⎋ '+T('signout')+'</button>';$('mOut').onclick=async()=>{const m=await load();await m.au.signOut(m.auth)};
   const av=$('av'),p=U.photoURL;if(p&&/^https:\/\//.test(p)){av.innerHTML='';const i=document.createElement('img');i.src=p;i.alt='';av.appendChild(i)}else av.textContent='👤';$('pe').textContent=U.email||''}
