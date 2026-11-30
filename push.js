@@ -1,7 +1,7 @@
 (function(){
 var APPID='a881d099-0cf9-4a67-8e13-0a0497efd9e8';
 if(!('serviceWorker'in navigator)||!('PushManager'in window))return;
-var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s);
+setTimeout(function(){var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s)},3500);
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 function favs(){try{return JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){return[]}}
 var last={};
