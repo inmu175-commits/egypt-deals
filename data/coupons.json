@@ -1,3 +1,27 @@
-{"updated":"2026-11-30","coupons":[
-{"id":"temu-ref-1","store":"temu","code":"rfc645501","title":"كود دعوة تيمو","desc":"حمّل تطبيق Temu واستخدم الكود وقت التسجيل أو الدفع. الخصم أو هدية الترحيب حسب شروط تيمو وقت الاستخدام.","expires":null,"source":"لوحة أفلييت تيمو (حساب دليل العروض)","link":"https://t.me/egyptdealsg","affiliate":true}
-]}
+{
+ "updated": "2026-11-30",
+ "coupons": [
+  {
+   "id": "temu-ref-1",
+   "store": "temu",
+   "code": "rfc645501",
+   "title": "كود دعوة تيمو",
+   "desc": "حمّل تطبيق Temu واستخدم الكود وقت التسجيل أو الدفع. الخصم أو هدية الترحيب حسب شروط تيمو وقت الاستخدام.",
+   "expires": null,
+   "source": "لوحة أفلييت تيمو (حساب دليل العروض)",
+   "link": "https://t.me/egyptdealsg",
+   "affiliate": true
+  },
+  {
+   "id": "sd-launch15",
+   "store": "scriptdollar",
+   "code": "LAUNCH15",
+   "title": "كود خصم ScriptDollar: 4 دولار على كل باك",
+   "desc": "كود LAUNCH15 بيدّي 4 دولار خصم على كل باك من باقات Animals & Nature و History Facts و Space & Science على جومرود (مش على الباندل). اكتبه في صفحة الدفع.",
+   "expires": null,
+   "source": "متجر ScriptDollar على جومرود، اتأكدنا إنه شغال يوم 30 نوفمبر 2026",
+   "link": "https://inmu7.gumroad.com/",
+   "affiliate": false
+  }
+ ]
+}
