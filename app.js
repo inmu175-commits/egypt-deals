@@ -1,6 +1,7 @@
 
 const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com|rayashop\.com|dream2000\.com|rzekl\.com))$/i;
 const OKI=/^https:\/\//i;
+const NOIMG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1f1f4"/><path d="M30 38h40l-4 30H34z" fill="none" stroke="#c4c4cc" stroke-width="4" stroke-linejoin="round"/><path d="M40 38c0-12 20-12 20 0" fill="none" stroke="#c4c4cc" stroke-width="4"/></svg>');
 function okLink(u){try{const x=new URL(u);return x.protocol==='https:'&&OKH.test(x.hostname)}catch(e){return false}}
 function clean(x){if(!x||typeof x!=='object')return null;let p=(x.price===null||x.price===undefined||x.price==='')?null:Number(x.price);if(p!==null&&(!isFinite(p)||p<=0||p>1e7))p=null;
  if(!okLink(x.link)||!OKI.test(String(x.img||'')))return null;
@@ -31,7 +32,7 @@ $('sup').textContent=t('rep');$('fPriv').textContent=t('priv');$('fDisc').textCo
  $('pn').textContent=name()||t('hi');$('swDk').classList.toggle('on',document.body.classList.contains('dk'));$('smt').textContent=t('smt');
  $('lAr').style.fontWeight=LG==='ar'?'800':'400';$('lEn').style.fontWeight=LG==='en'?'800':'400';
  if(window.authUI)window.authUI();else $('mAuth').innerHTML='';}
-function hot(L){const el=$('hot');if(!el)return;const H=(store==='all'&&cat==='all'&&!qs&&!MAXP&&!favOnly)?ALL.filter(x=>x.price!==null&&x.disc&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>b.disc-a.disc).slice(0,8):[];el.hidden=!H.length;el.innerHTML=H.length?'<div class="hh">'+t('hot')+'</div><div class="hs">'+H.map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener sponsored" class="hc"><img src="${esc(x.img)}" alt="" loading="lazy"><b>${x.disc}%</b><span>${f(x.price)}</span></a>`).join('')+'</div>':''}
+function hot(L){const el=$('hot');if(!el)return;const H=(store==='all'&&cat==='all'&&!qs&&!MAXP&&!favOnly)?ALL.filter(x=>!x.ph&&x.price!==null&&x.disc&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>b.disc-a.disc).slice(0,8):[];el.hidden=!H.length;el.innerHTML=H.length?'<div class="hh">'+t('hot')+'</div><div class="hs">'+H.map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener sponsored" class="hc"><img src="${esc(x.img)}" alt="" loading="lazy"><b>${x.disc}%</b><span>${f(x.price)}</span></a>`).join('')+'</div>':''}
 function drawCoupons(){const g=$('g');$('more').hidden=true;$('hot').hidden=true;$('empty').hidden=true;$('ct').innerHTML='';$('lab').textContent=t('coupT');
  g.innerHTML=COUP.length?COUP.map((c,i)=>{const s=S.find(u=>u.id===c.store)||{};return `<div class="card cp"><div class="b"><div class="t">${esc(c.title||'')}</div><div class="cc">${esc(s.name?sname(s):c.store||'')}</div><div class="cpc">${esc(c.code)}</div><div class="nt">${esc(c.desc||'')}</div>${c.expires?`<div class="exp">${t('ends')}${esc(c.expires)}</div>`:''}<button class="btn" data-cp="${i}" style="border:0;font:inherit">${t('copy')}</button>${c.link?`<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link.replace('https://',''))}</a>`:''}</div></div>`}).join(''):`<div id="empty" style="grid-column:1/-1">${t('coupE')}</div>`}
 function draw(){
@@ -102,7 +103,7 @@ function build(d){const q='';const ix=d.ix,res=d.res;
   const link=x.link||'';
   const ok=s.affiliate&&(s.id==='jumia'?/^https:\/\/jmia\.io\//.test(link):s.id==='amazon'?/[?&]tag=egyptdeals0be-21/.test(link):true);
   if(!C.some(c=>c.id===x.cat))x.cat='other';
-  out.push(Object.assign({},x,{store:s.id,aff:ok}))})});
+  const ph=/media-placeholder/.test(x.img);out.push(Object.assign({},x,{store:s.id,aff:ok,ph:ph,img:ph?NOIMG:x.img}))})});
  out.forEach((x,i)=>{x.i=i});out.forEach(x=>{x._r=Math.random();x._b=Math.floor((x.disc||0)/10)});
  if(SEEN){out.forEach(x=>{if(!SEEN.includes(x.id))NEWIDS.add(x.id);const h=PH[x.id];if(x.price!==null&&h&&h<x.price===false&&h>x.price)DROPS.add(x.id)})}
  if(NEWIDS.size>out.length*0.6)NEWIDS.clear();
