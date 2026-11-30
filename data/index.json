@@ -99,5 +99,8 @@
    "icon": "✎",
    "color": "#ff6a00"
   }
- ]
+ ],
+ "support": {
+  "endpoint": ""
+ }
 }
