@@ -97,3 +97,18 @@ shc.addEventListener('touchstart',e=>{sy=shc.scrollTop<=0?e.touches[0].clientY:n
 shc.addEventListener('touchmove',e=>{if(sy===null)return;const d=e.touches[0].clientY-sy;if(d>0){shc.style.transition='none';shc.style.transform='translate(-50%,'+d+'px)'}},{passive:true});
 shc.addEventListener('touchend',e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;sy=null;shc.style.transition='';shc.style.transform='';if(d>120)closeSheet()});
 })();
+(function(){
+// local price history: one point per day per item, max 30 points
+const KEY='phh';let H={};try{H=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const day=()=>new Date().toISOString().slice(0,10);
+function record(){if(!ALL.length)return;const d=day();let ch=false;ALL.forEach(x=>{if(x.price===null)return;const a=H[x.id]||(H[x.id]=[]);const last=a[a.length-1];if(!last||last[0]!==d){a.push([d,x.price]);if(a.length>30)a.shift();ch=true}else if(last[1]!==x.price){last[1]=x.price;ch=true}});
+ if(ch){const ks=Object.keys(H);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>delete H[k]);try{localStorage.setItem(KEY,JSON.stringify(H))}catch(e){}}}
+const od3=draw;draw=function(){od3();record()};record();
+function spark(id){const a=H[id]||[];const tx=LG==='en'?{t:'Price history (this device)',s:'Tracking started. A chart appears after the price is seen on 2 different days.',lo:'Lowest seen ',now:'Now '}:{t:'تاريخ السعر (على جهازك)',s:'بدأنا نتابع السعر. الرسم هيظهر بعد ما نشوفه في يومين مختلفين.',lo:'أقل سعر شفناه ',now:'دلوقتي '};
+ if(a.length<2)return `<div class="spk"><b>${tx.t}</b><br><small>${tx.s}</small></div>`;
+ const ps=a.map(p=>p[1]),mn=Math.min(...ps),mx=Math.max(...ps),r=mx-mn||1,W=300,Hh=44;
+ const pts=ps.map((p,i)=>[(i/(ps.length-1))*W,Hh-4-((p-mn)/r)*(Hh-10)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const last=pts[pts.length-1];
+ return `<div class="spk"><b>${tx.t}</b><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a00" stop-opacity=".35"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${Hh} L0 ${Hh}Z" fill="url(#sg1)"/><path d="${d}" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="#ff6a00"/></svg><small>${tx.lo}${f(mn)} · ${tx.now}${f(ps[ps.length-1])}</small></div>`}
+new MutationObserver(()=>{const sb=document.querySelector('#shc .sb');if(!sb||sb.querySelector('.spk'))return;const id=(document.querySelector('#shc [data-a=fav]')||{dataset:{}}).dataset.id;if(!id)return;const x=ALL.find(u=>u.id===id);if(!x||x.price===null)return;sb.querySelector('a.btn').insertAdjacentHTML('beforebegin',spark(id))}).observe(document.getElementById('shc'),{childList:true,subtree:true});
+})();
