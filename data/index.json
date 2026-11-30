@@ -33,6 +33,10 @@
   {
    "id": "other",
    "ar": "أخرى"
+  },
+  {
+   "id": "digital",
+   "ar": "كتب وملفات رقمية"
   }
  ],
  "stores": [
@@ -107,6 +111,14 @@
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/dream2000.json"
+  },
+  {
+   "id": "scriptdollar",
+   "name": "ScriptDollar (كتب إنجليزية)",
+   "group": "global",
+   "affiliate": false,
+   "note": "منتجاتنا نحن، الدفع بالدولار",
+   "file": "data/scriptdollar.json"
   }
  ],
  "social": [
