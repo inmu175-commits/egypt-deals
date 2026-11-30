@@ -22,3 +22,16 @@ function season(){var m=new Date().getMonth();return m===10||m===11?'عروض ا
 function seasonal(){var h=document.getElementById('hot');return h}
 document.addEventListener('DOMContentLoaded',addDealType);setTimeout(addDealType,1500);setTimeout(addDealType,4000);
 })();
+/* category alerts: tags c_<cat> on the OneSignal user, set from a small menu modal */
+(function(){
+var CATS=null;function cats(){return (window.C&&window.C.length?window.C:(typeof C!=='undefined'?C:[]))}
+function have(){try{return JSON.parse(localStorage.getItem('catalerts')||'[]')}catch(e){return[]}}
+function save(a){localStorage.setItem('catalerts',JSON.stringify(a))}
+function syncTags(){var OS=window.__os;if(!OS||!OS.Notifications.permission)return;var on=have(),add={},del=[];cats().forEach(function(c){if(on.indexOf(c.id)>=0)add['c_'+c.id]='1';else del.push('c_'+c.id)});try{OS.User.addTags(add);OS.User.removeTags(del)}catch(e){}}
+function open(){var m=document.getElementById('catAl');if(m)m.remove();m=document.createElement('div');m.id='catAl';m.className='modal show';var on=have();
+ m.innerHTML='<div><b>تنبيهات الأقسام</b><p style="font-size:13px;color:#777;margin:6px 0">اختار الأقسام اللي عايز تيجيلك فيها أحسن عرض كل يوم.</p>'+cats().map(function(c){return '<label style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" value="'+c.id+'"'+(on.indexOf(c.id)>=0?' checked':'')+'><span>'+String(c.ar||c.id).replace(/[<>&]/g,'')+'</span></label>'}).join('')+'<button class="go" id="catSv">حفظ</button><button class="go" id="catCx" style="background:#8883;color:inherit">إلغاء</button></div>';
+ document.body.appendChild(m);document.getElementById('catCx').onclick=function(){m.remove()};
+ document.getElementById('catSv').onclick=function(){var v=[].slice.call(m.querySelectorAll('input:checked')).map(function(i){return i.value});save(v);if(v.length&&window.enablePush&&!(window.__os&&window.__os.Notifications.permission)){window.enablePush();setTimeout(syncTags,4000)}else syncTags();m.remove()}}
+function add(){var r=document.getElementById('mRep');if(!r||document.getElementById('mCat'))return;var b=document.createElement('button');b.className='mi';b.id='mCat';b.textContent='🔔 تنبيهات الأقسام';b.onclick=function(){var d=document.getElementById('dr');if(d)d.classList.remove('show');var o=document.getElementById('ov');if(o)o.classList.remove('show');open()};r.parentNode.insertBefore(b,r)}
+setTimeout(add,1600);setTimeout(add,4200);setTimeout(syncTags,6000);
+})();
