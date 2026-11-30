@@ -181,3 +181,15 @@ body.dk .rc{background:#1e1e1e;border-color:#333}body.dk .rc p{color:#aaa}body.d
 .cc .ic{margin-inline-end:3px}
 .fl{width:19px;height:13px;border-radius:2px;box-shadow:0 0 0 1px #0002;vertical-align:-2px}
 .cg i .ic{width:26px;height:26px;vertical-align:0}
+
+/* bottom bar v2: colorful icons, pill active state */
+#tabs{padding:7px 6px calc(7px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+#tabs button{gap:3px;padding:2px 0;font-size:11.5px}
+#tabs button em{font-style:normal;font-size:11.5px;font-weight:700;opacity:.8;transition:color .2s,opacity .2s}
+#tabs button i{width:46px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;transition:background .25s,transform .25s}
+#tabs button i .tic{width:25px;height:25px;filter:drop-shadow(0 1px 1.5px #0002);transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+#tabs button.on i{background:color-mix(in srgb,var(--o) 16%,transparent);transform:none}
+#tabs button.on i .tic{transform:scale(1.14) translateY(-1px)}
+#tabs button.on em{color:var(--o);opacity:1}
+#tabs button.on::before{top:-7px;width:22px;height:3px}
+#tabs button.on::before{display:none}
