@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egypt Deals Guide</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FF6A00">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#fff;color:#1b1b1b}
+header{background:#FF6A00;color:#fff;padding:18px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:14px;opacity:.95}
+main{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:900px;margin:auto}
+.card{border:1px solid #eee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 4px #0001}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.b{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t{font-size:14px;font-weight:600;line-height:1.35}.p{font-size:18px;font-weight:700;color:#d84f00}
+.w{font-size:13px;color:#777;text-decoration:line-through;margin-inline-start:6px;font-weight:400}
+.d{align-self:flex-start;background:#e7f7ec;color:#157a3b;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+a.btn{margin-top:auto;display:block;text-align:center;background:#FF6A00;color:#fff;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
+footer{padding:16px;font-size:12px;color:#666;text-align:center;max-width:900px;margin:auto}
+</style></head><body>
+<header><h1>Egypt Deals Guide</h1><p>عروض جوميا مصر المختارة</p></header>
+<main id="g"></main>
+<footer>الأسعار وقت آخر تحديث وممكن تتغير على جوميا. الروابط روابط أفلييت، وممكن نحصل على عمولة بدون أي تكلفة إضافية عليك.</footer>
+<script>
+fetch('deals.json').then(r=>r.json()).then(d=>{
+const f=n=>n.toLocaleString('en-US');
+document.getElementById('g').innerHTML=d.map(x=>`<div class="card"><img src="${x.img}" alt="${x.title}" loading="lazy"><div class="b"><div class="t">${x.title}</div><div class="p">${f(x.price)} ج.م${x.was?`<span class="w">${f(x.was)}</span>`:''}</div>${x.disc?`<div class="d">خصم ${x.disc}%</div>`:''}<a class="btn" href="${x.link}" target="_blank" rel="noopener">افتح على جوميا</a></div></div>`).join('')});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
