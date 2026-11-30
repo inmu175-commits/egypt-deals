@@ -124,7 +124,7 @@ function discChips(){const c=document.getElementById('ctl');if(!c)return;let w=d
 function alerts(){if(!ALL.length)return;const ids=[...DROPS].filter(i=>FAV.has(i));let b=document.getElementById('dab');
  const can='Notification'in window;const perm=can?Notification.permission:'denied';
  if(!ids.length&&perm!=='default'){if(b)b.remove();return}
- if(!b){b=document.createElement('div');b.id='dab';const g=document.getElementById('hot')||document.getElementById('g');document.getElementById('g').before(b);b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.a==='en'){Notification.requestPermission().then(()=>alerts())}else if(t.dataset.a==='fv'){favOnly=true;store='all';n=BATCH;draw()}})}
+ if(!b){b=document.createElement('div');b.id='dab';const g=document.getElementById('hot')||document.getElementById('g');document.getElementById('g').before(b);b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.a==='en'){if(window.enablePush){enablePush();document.addEventListener('pushchange',()=>alerts(),{once:true})}else Notification.requestPermission().then(()=>alerts())}else if(t.dataset.a==='fv'){favOnly=true;store='all';n=BATCH;draw()}})}
  let h='';if(ids.length)h+=`<div class="dr1"><span>🔔 ${ar()?ids.length+' من مفضلتك نزل سعرها':ids.length+' favorite(s) dropped in price'}</span><button data-a="fv">${ar()?'اعرضها':'View'}</button></div>`;
  if(can&&perm==='default')h+=`<div class="dr2"><span>${ar()?'فعّل تنبيهات انخفاض الأسعار للمفضلة':'Get price-drop alerts for favorites'}</span><button data-a="en">${ar()?'تفعيل':'Enable'}</button></div>`;
  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
