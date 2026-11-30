@@ -1,0 +1,138 @@
+{
+ "store": "jumia",
+ "updated": "2026-11-30",
+ "items": [
+  {
+   "id": "jumia-1",
+   "title": "طاولة قابلة للطي Marfy Touch",
+   "cat": "home",
+   "price": 990,
+   "was": 4000,
+   "disc": 75,
+   "stars": "5.0",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/01/135422/1.jpg?0443",
+   "link": "https://jmia.io/1NdjKs0"
+  },
+  {
+   "id": "jumia-2",
+   "title": "واقي شمس بخاخ 200 مل",
+   "cat": "beauty",
+   "price": 275,
+   "was": 550,
+   "disc": 50,
+   "stars": "4.2",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/22/6707131/1.jpg?7559",
+   "link": "https://jmia.io/ciYrxJp"
+  },
+  {
+   "id": "jumia-3",
+   "title": "بلسم لوريال أبسولوت ريبير",
+   "cat": "electronics",
+   "price": 375,
+   "was": 850,
+   "disc": 56,
+   "stars": "4.1",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/90/2178331/1.jpg?7509",
+   "link": "https://jmia.io/EsqBpyi"
+  },
+  {
+   "id": "jumia-4",
+   "title": "بنك طاقة Earldom PB41",
+   "cat": "electronics",
+   "price": 459,
+   "was": 1000,
+   "disc": 54,
+   "stars": "4.1",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/51/6110431/1.jpg?0789",
+   "link": "https://jmia.io/oXfd0RU"
+  },
+  {
+   "id": "jumia-5",
+   "title": "وسادة شد الرقبة قطن",
+   "cat": "home",
+   "price": 234,
+   "was": 1000,
+   "disc": 77,
+   "stars": "4.0",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/57/7871531/1.jpg?6685",
+   "link": "https://jmia.io/hjHGdAI"
+  },
+  {
+   "id": "jumia-6",
+   "title": "كريم دكتور ألثيا 345 - 50 مل",
+   "cat": "beauty",
+   "price": 809,
+   "was": 2199,
+   "disc": 63,
+   "stars": "3.4",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/28/2265331/1.jpg?7826",
+   "link": "https://jmia.io/elqeuGG"
+  },
+  {
+   "id": "jumia-7",
+   "title": "ساعة ذكية T900 Ultra",
+   "cat": "electronics",
+   "price": 280,
+   "was": 899,
+   "disc": 69,
+   "stars": "3.9",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/88/9881431/1.jpg?0763",
+   "link": "https://jmia.io/L78RIsZ"
+  },
+  {
+   "id": "jumia-8",
+   "title": "موقد بشعلة واحدة",
+   "cat": "home",
+   "price": 322,
+   "was": 700,
+   "disc": 54,
+   "stars": "4.0",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/96/973249/1.jpg?2755",
+   "link": "https://jmia.io/1WaHlTn"
+  },
+  {
+   "id": "jumia-9",
+   "title": "سماعة Type-C",
+   "cat": "electronics",
+   "price": 109,
+   "was": 300,
+   "disc": 64,
+   "stars": "3.6",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/04/9070431/1.jpg?3971",
+   "link": "https://jmia.io/P3k5O6g"
+  },
+  {
+   "id": "jumia-10",
+   "title": "جاكيت شتوي دافي بكبوت",
+   "cat": "fashion",
+   "price": 332,
+   "was": 1199,
+   "disc": 72,
+   "stars": "3.1",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/70/3824531/1.jpg?3162",
+   "link": "https://jmia.io/MFSBFt3"
+  },
+  {
+   "id": "jumia-11",
+   "title": "سجادة خارجية Frisco",
+   "cat": "home",
+   "price": 791,
+   "was": 2000,
+   "disc": 61,
+   "stars": "",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/63/4327431/1.jpg?7697",
+   "link": "https://jmia.io/WV8btih"
+  },
+  {
+   "id": "jumia-12",
+   "title": "مكواة بخار صغيرة",
+   "cat": "home",
+   "price": 417,
+   "was": 0,
+   "disc": 0,
+   "stars": "",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/69/1107431/1.jpg?9834",
+   "link": "https://jmia.io/xkXEs6O"
+  }
+ ]
+}
