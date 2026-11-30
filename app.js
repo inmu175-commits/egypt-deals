@@ -58,7 +58,7 @@ $('g').onclick=e=>{const cb=e.target.closest('button[data-cp]');if(cb){const c=C
  const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,x=ALL.find(u=>u.id===id);
  if(b.dataset.a==='fav'){FAV.has(id)?FAV.delete(id):FAV.add(id);localStorage.setItem('fav',JSON.stringify([...FAV]));track('fav',id);if(window.favSync)window.favSync([...FAV]);draw()}
  if(b.dataset.a==='tr')translate(x);
- if(b.dataset.a==='shr'){const u=x.link,tx=title(x)+(x.price!==null?' - '+x.price+' '+(x.cur||'ج.م'):'')+'\n'+u;track('share',id);if(navigator.share)navigator.share({title:x.title,text:tx});else window.open('https://wa.me/?text='+encodeURIComponent(tx))}
+ if(b.dataset.a==='shr'){const u='https://inmu175-commits.github.io/egypt-deals/?d='+encodeURIComponent(x.id),tx=title(x)+(x.price!==null?' - '+x.price+' '+(x.cur||'ج.م'):'')+'\n'+u;track('share',id);if(navigator.share)navigator.share({title:x.title,text:tx});else window.open('https://wa.me/?text='+encodeURIComponent(tx))}
  if(b.dataset.a==='rep')openRep(t('rep'),'broken_link',id+' | '+x.link,'اللينك ده مش شغال: '+x.title)};
 function openRep(tt,ty,ref,msg){closeMenu();$('smt').textContent=tt;$('sty').value=ty;$('spr').value=ref;$('smg').value=msg;$('sm').classList.add('show')}
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)track('click',(ALL.find(u=>u.link===a.getAttribute('href'))||{}).id)});
