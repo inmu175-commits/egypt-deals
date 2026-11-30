@@ -26,6 +26,7 @@ main{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160
 .s.g{background:#5b3fd1cc}
 a.btn{margin-top:auto;display:block;text-align:center;background:#FF6A00;color:#fff;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
 a.btn.plain{background:#555}
+.soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:6px 12px}.soc a{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px}.soc a i{font-style:normal;font-size:16px}.soch{text-align:center;font-weight:700;font-size:14px;margin-top:14px}
 .nt{font-size:11px;color:#888}
 #more{display:block;margin:8px auto 24px;padding:12px 28px;border:0;border-radius:10px;background:#FF6A00;color:#fff;font-size:15px;font-weight:700;font-family:inherit}
 #empty{text-align:center;color:#777;padding:40px 16px}
@@ -38,6 +39,7 @@ footer{padding:16px;font-size:12px;color:#666;text-align:center;max-width:900px;
 <main id="g"></main>
 <div id="empty" hidden>مفيش منتجات هنا لسه، هتتضاف قريب.</div>
 <button id="more" hidden>عرض المزيد</button>
+<div class="soch">تابع صفحاتنا للعروض اليومية</div><div class="soc" id="soc"></div>
 <footer>الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.</footer>
 <script>
 const BATCH=24,f=n=>Number(n).toLocaleString('en-US'),$=i=>document.getElementById(i);
@@ -62,6 +64,7 @@ $('more').onclick=()=>{n+=BATCH;draw()};
 $('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();n=BATCH;draw()};
 fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(async ix=>{
  C=ix.categories;S=ix.stores;
+ $('soc').innerHTML=(ix.social||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="background:${esc(s.color||'#555')}"><i>${esc(s.icon||'')}</i>${esc(s.name)}</a>`).join('');
  const res=await Promise.all(S.map(s=>fetch(s.file,{cache:'no-cache'}).then(r=>r.json()).catch(()=>({items:[]}))));
  res.forEach((r,i)=>{const s=S[i];(r.items||[]).forEach(x=>{
   const link=x.link||'';
