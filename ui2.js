@@ -71,3 +71,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 // the old grid handler would also see card clicks: it ignores non-button targets
 if(ALL.length)draw();else render();
 })();
+(function(){
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('button,.card,.hb,.cg,.stl'))vib()},true);
+// scroll reveal
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.style.transitionDelay=(en.target.style.getPropertyValue('--i')||0)*40+'ms';en.target.classList.add('rv');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+function reveal(){document.querySelectorAll('.card:not(.rv)').forEach(c=>io?io.observe(c):c.classList.add('rv'))}
+function decorate(){reveal();document.querySelectorAll('.hb').forEach((h,i)=>{const im=h.querySelector('img');if(im&&!h.style.getPropertyValue('--bgi')){h.style.setProperty('--bgi','url("'+im.getAttribute('src')+'")');h.style.setProperty('--rt',(i%2?3:-3)+'deg')}});
+ document.querySelectorAll('.rib').forEach(r=>{if(parseInt(r.textContent.replace(/\D/g,''))>=85)r.classList.add('hi')})}
+const od2=draw;draw=function(){od2();decorate()};
+new MutationObserver(decorate).observe(document.getElementById('g'),{childList:true});
+decorate();
+// header shrink + hero parallax
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY;document.querySelector('header').classList.toggle('sm',y>40);const h=document.getElementById('hero');if(h)h.style.transform='translateY('+Math.min(y*.12,30)+'px)'})},{passive:true});
+// 3D tilt on pointer
+const g=document.getElementById('g'),hm=document.getElementById('home');
+function tilt(e){const c=e.target.closest('.card,.hb');if(!c||e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(600px) rotateY('+x*10+'deg) rotateX('+-y*10+'deg) translateZ(6px)'}
+function untilt(e){const c=e.target.closest&&e.target.closest('.card,.hb');if(c)c.style.transform=''}
+[g,hm].forEach(el=>{el.addEventListener('pointermove',tilt);el.addEventListener('pointerleave',untilt,true);el.addEventListener('pointerout',untilt)});
+// heart burst
+document.addEventListener('click',e=>{const b=e.target.closest('.hrt');if(!b)return;const r=b.getBoundingClientRect();for(let i=0;i<10;i++){const p=document.createElement('i');p.className='bst';const a=i/10*6.283,d=26+Math.random()*18;p.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;background:hsl('+(Math.random()*40+330)+',90%,60%);--dx:'+Math.cos(a)*d+'px;--dy:'+Math.sin(a)*d+'px;position:fixed';document.body.appendChild(p);setTimeout(()=>p.remove(),750)}},true);
+// sheet swipe down to close
+const shc=document.getElementById('shc'),sh=document.getElementById('sh');let sy=null;
+shc.addEventListener('touchstart',e=>{sy=shc.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+shc.addEventListener('touchmove',e=>{if(sy===null)return;const d=e.touches[0].clientY-sy;if(d>0){shc.style.transition='none';shc.style.transform='translate(-50%,'+d+'px)'}},{passive:true});
+shc.addEventListener('touchend',e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;sy=null;shc.style.transition='';shc.style.transform='';if(d>120)closeSheet()});
+})();
