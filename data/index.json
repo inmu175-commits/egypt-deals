@@ -1,0 +1,80 @@
+{
+ "version": 2,
+ "updated": "2026-11-30",
+ "categories": [
+  {
+   "id": "electronics",
+   "ar": "إلكترونيات"
+  },
+  {
+   "id": "home",
+   "ar": "البيت والمطبخ"
+  },
+  {
+   "id": "fashion",
+   "ar": "موضة"
+  },
+  {
+   "id": "beauty",
+   "ar": "جمال وعناية"
+  },
+  {
+   "id": "kids",
+   "ar": "أطفال وألعاب"
+  },
+  {
+   "id": "sports",
+   "ar": "رياضة"
+  },
+  {
+   "id": "grocery",
+   "ar": "سوبر ماركت"
+  },
+  {
+   "id": "other",
+   "ar": "أخرى"
+  }
+ ],
+ "stores": [
+  {
+   "id": "jumia",
+   "name": "جوميا مصر",
+   "group": "egypt",
+   "affiliate": true,
+   "note": "روابط أفلييت",
+   "file": "data/jumia.json"
+  },
+  {
+   "id": "amazon",
+   "name": "أمازون مصر",
+   "group": "egypt",
+   "affiliate": true,
+   "note": "روابط أفلييت",
+   "file": "data/amazon.json"
+  },
+  {
+   "id": "noon",
+   "name": "نون",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، لسه مش مشترك في برنامج الأفلييت",
+   "file": "data/noon.json"
+  },
+  {
+   "id": "temu",
+   "name": "تيمو",
+   "group": "global",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/temu.json"
+  },
+  {
+   "id": "aliexpress",
+   "name": "علي إكسبرس",
+   "group": "global",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/aliexpress.json"
+  }
+ ]
+}
