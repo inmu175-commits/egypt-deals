@@ -34,7 +34,7 @@ function render(){
 let HT=null;function startHero(){clearInterval(HT);const h=$('hero');if(!h||!h.children.length)return;let i=0;const d=[...$('dots').children];
  h.onscroll=()=>{const k=Math.round(Math.abs(h.scrollLeft)/(h.children[0].offsetWidth+12));d.forEach((e,j)=>e.classList.toggle('on',j===k));i=k};
  HT=setInterval(()=>{if(!document.contains(h)||document.hidden)return;i=(i+1)%h.children.length;const c=h.children[i],hr=h.getBoundingClientRect(),cr=c.getBoundingClientRect();h.scrollTo({left:h.scrollLeft+(cr.left-hr.left)-(hr.width-cr.width)/2,behavior:'smooth'})},4200)}
-const od=draw;draw=function(){od();render();$('g').classList.remove('fx');void $('g').offsetWidth;ER(false)};
+const od=draw;draw=function(){od();render();$('g').classList.remove('fx');void $('g').offsetWidth;ER(false);if(!window.__dl&&ALL.length){window.__dl=1;const dp=new URLSearchParams(location.search).get('d');if(dp&&ALL.some(u=>u.id===dp))openSheet(dp)}};
 function ER(on){const e=$('err');e.hidden=!on;if(on)e.innerHTML='<div>'+l('err')+'</div><button id="rt">'+l('retry')+'</button>'}
 setTimeout(()=>{if(!ALL.length){$('g').innerHTML='';ER(true);const r=$('rt');if(r)r.onclick=()=>{$('g').innerHTML='<div class="sk"></div><div class="sk"></div>';ER(false);load(true)}}},9000);
 // navigation
