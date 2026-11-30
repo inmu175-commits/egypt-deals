@@ -80,13 +80,14 @@ async function shareCard(id){const x=ALL.find(u=>u.id===id);if(!x)return;const s
  let im=null;try{im=await loadIm(x.img)}catch(e){try{im=await loadIm('https://images.weserv.nl/?url='+encodeURIComponent(String(x.img||'').replace(/^https?:\/\//,''))+'&w=800&h=800&fit=inside')}catch(e2){}}
  if(im){const sc=Math.min(820/im.width,560/im.height),dw=im.width*sc,dh=im.height*sc;g.drawImage(im,90+(900-dw)/2,170+(620-dh)/2,dw,dh)}
  else{g.fillStyle='#FF6A00';g.font='bold 200px Arial';g.direction='ltr';g.fillText('%',W/2,600)}
+ let lg=null;try{lg=await loadIm('icons/icon-512.png')}catch(e){}
  if(x.disc){g.fillStyle='#e11d48';rrp(g,W-320,200,190,80,20);g.fill();g.fillStyle='#fff';g.font='bold 44px Cairo,Arial';g.direction='ltr';g.fillText('-'+x.disc+'%',W-225,255);g.direction='rtl'}
  let y=880;g.fillStyle='#1b1b1b';g.font='bold 44px Cairo,Arial';y=wrapT(g,title(x),W/2,y,920,56)+24;
  if(x.price!==null){g.font='bold 72px Cairo,Arial';g.fillStyle='#d84f00';g.fillText(f(x.price)+' '+(x.cur||'ج.م'),W/2,y+30);y+=70;
   if(x.was&&x.was>x.price){g.font='38px Cairo,Arial';g.fillStyle='#999';const t2=f(x.was)+' '+(x.cur||'ج.م'),w2=g.measureText(t2).width;g.fillText(t2,W/2,y+30);g.strokeStyle='#999';g.lineWidth=3;g.beginPath();g.moveTo(W/2-w2/2,y+18);g.lineTo(W/2+w2/2,y+18);g.stroke();y+=60}}
  y=Math.max(y+30,1060);
  g.fillStyle='#555';g.font='36px Cairo,Arial';g.fillText(sname(s)||'',W/2,y);
- g.fillStyle='#FF6A00';rrp(g,W/2-52,H-150,104,104,26);g.fill();g.fillStyle='#fff';g.font='bold 64px Arial';g.fillText('%',W/2,H-76);
+ if(lg)g.drawImage(lg,W/2-52,H-150,104,104);else{g.fillStyle='#FF6A00';rrp(g,W/2-52,H-150,104,104,26);g.fill();g.fillStyle='#fff';g.font='bold 64px Arial';g.fillText('%',W/2,H-76)}
  g.fillStyle='#8a6d3b';g.font='30px Cairo,Arial';g.fillText('egypt-deals · الرابط في التطبيق',W/2,H-14);
  cv.toBlob(async bl=>{if(!bl)return;const fl=new File([bl],'deal-'+x.id+'.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:title(x)})}catch(e){}}
