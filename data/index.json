@@ -99,6 +99,14 @@
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/raya.json"
+  },
+  {
+   "id": "dream2000",
+   "name": "دريم 2000",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/dream2000.json"
   }
  ],
  "social": [
