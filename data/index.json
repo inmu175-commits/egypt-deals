@@ -83,6 +83,14 @@
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/2b.json"
+  },
+  {
+   "id": "alibaba",
+   "name": "علي بابا",
+   "group": "global",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/alibaba.json"
   }
  ],
  "social": [
