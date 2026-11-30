@@ -75,6 +75,14 @@
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/aliexpress.json"
+  },
+  {
+   "id": "2b",
+   "name": "2B",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/2b.json"
   }
  ],
  "social": [
