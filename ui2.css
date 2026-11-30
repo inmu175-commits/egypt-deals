@@ -97,3 +97,30 @@ header.sm{padding-top:8px;padding-bottom:8px}header.sm .gr{display:none}
 .sk::before,.sk::after{background-image:linear-gradient(90deg,#8881 25%,#fff6 50%,#8881 75%)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 .rib,.hb em{direction:ltr;unicode-bidi:isolate}
+/* typography */
+:root{--fb:'Cairo','Outfit',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;--fd:'Outfit','Cairo',system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body,button,input,select,textarea{font-family:var(--fb)}
+body{font-size:15px;line-height:1.6;font-weight:500;font-feature-settings:"kern","liga"}
+header h1,.sec,.fbar span,.hb em,.pr b,.big,.rib,.stl,.cg,#tabs button,.sb h2,.go,a.btn,#more,.chip,.ver{font-family:var(--fd)}
+header h1{font-size:20px;font-weight:800;letter-spacing:0;line-height:1.2}
+html[dir=ltr] header h1{letter-spacing:-.2px}
+.gr{font-size:13px;font-weight:600}
+#q{font-size:15px;font-weight:500}
+.sec{font-size:18px;font-weight:800;line-height:1.3}
+.card .t,.hb b,.sb h2{font-family:var(--fb);font-weight:700}
+.card .t{font-size:13.5px;line-height:1.55}
+.hb b{font-size:13.5px;line-height:1.5}.hb em{font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-.5px}.hb span{font-size:12.5px;font-weight:600}
+.pr b{font-size:19px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:lining-nums tabular-nums}.pr s{font-family:var(--fd);font-size:12.5px;font-weight:500}
+.big{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.6px}
+.sb h2{font-size:17px;line-height:1.6;font-weight:700}
+.rib{font-size:13px;font-weight:800;letter-spacing:.2px}
+.stl{font-size:11.5px;font-weight:700;line-height:1.3}.stl i{font-family:var(--fd);font-weight:800}
+.cg{font-size:12.5px;font-weight:700;line-height:1.35}
+#tabs button{font-size:11.5px;font-weight:700}
+a.btn,.go{font-size:15.5px;font-weight:800;letter-spacing:.1px}
+.cc{font-size:11.5px;font-weight:700}.nt{font-size:10.5px;font-weight:500}.s{font-size:11px;font-weight:700}
+.ctl{font-size:12.5px;font-weight:600}.mi{font-size:15px;font-weight:600}.sep{font-size:12px;letter-spacing:.3px}
+#sg button{font-size:14px;font-weight:600}
+.lab2,.exp{font-weight:700}
+footer{font-size:12.5px;line-height:1.8}
