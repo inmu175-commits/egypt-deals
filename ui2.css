@@ -217,3 +217,5 @@ body.dk .rc{background:#1e1e1e;border-color:#333}body.dk .rc p{color:#aaa}body.d
 :focus-visible{outline:3px solid #FF6A00;outline-offset:2px;border-radius:8px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
 
 #dr{visibility:hidden;transition:transform .22s,visibility 0s .22s}#dr.show{visibility:visible;transition-delay:0s}
+
+#rcnt{padding:2px 18px 0;font-size:12px;opacity:.7;font-weight:700}#rcnt:empty{display:none}
