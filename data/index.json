@@ -72,8 +72,8 @@
    "id": "aliexpress",
    "name": "علي إكسبرس",
    "group": "global",
-   "affiliate": false,
-   "note": "رابط عادي، بدون عمولة",
+   "affiliate": true,
+   "note": "رابط عمولة عبر Admitad",
    "file": "data/aliexpress.json"
   },
   {
