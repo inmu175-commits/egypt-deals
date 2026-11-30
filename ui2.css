@@ -213,3 +213,5 @@ body.dk .rc{background:#1e1e1e;border-color:#333}body.dk .rc p{color:#aaa}body.d
 
 .ddw{padding:14px 16px 0}.dd.hb{width:100%;min-height:160px;border:1.5px solid #ff6a0066}.dd .ddt{align-self:flex-start;background:#ff6a00;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;opacity:1}.dd s{opacity:.6;font-size:11px}.dd small{font-size:11px;opacity:.7}
 .dd+*{}.ddw+.hero{padding-top:12px}
+
+:focus-visible{outline:3px solid #FF6A00;outline-offset:2px;border-radius:8px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
