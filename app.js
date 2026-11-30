@@ -2,6 +2,7 @@
 const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com|rayashop\.com|dream2000\.com|rzekl\.com))$/i;
 const OKI=/^https:\/\//i;
 const NOIMG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1f1f4"/><path d="M30 38h40l-4 30H34z" fill="none" stroke="#c4c4cc" stroke-width="4" stroke-linejoin="round"/><path d="M40 38c0-12 20-12 20 0" fill="none" stroke="#c4c4cc" stroke-width="4"/></svg>');
+function NZ(s){return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
 function okLink(u){try{const x=new URL(u);return x.protocol==='https:'&&OKH.test(x.hostname)}catch(e){return false}}
 function clean(x){if(!x||typeof x!=='object')return null;let p=(x.price===null||x.price===undefined||x.price==='')?null:Number(x.price);if(p!==null&&(!isFinite(p)||p<=0||p>1e7))p=null;
  if(!okLink(x.link)||!OKI.test(String(x.img||'')))return null;
@@ -43,7 +44,7 @@ if(coupView){chips($('st'),[{id:'cp',name:'🎟 '+t('coup')},{id:'back',name:t('
  chips($('ct'),[{id:'all',name:t('allc')}].concat(cs.map(c=>({id:c.id,name:cname(c)}))),cat,id=>{cat=id;n=BATCH;draw()});
  const cur=S.find(s=>s.id===store);
  $('lab').textContent=t('nc')+(cur&&LG==='ar'?' · '+cur.note:'');
- let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||(x.title+' '+x.tar+' '+x.ten).toLowerCase().includes(qs))&&(!MAXP||x.price===null||x.price<=MAXP)&&(!MIND||(x.disc||0)>=MIND));
+ let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||NZ(x.title+' '+x.tar+' '+x.ten).includes(NZ(qs)))&&(!MAXP||x.price===null||x.price<=MAXP)&&(!MIND||(x.disc||0)>=MIND));
  L.sort((a,b)=>(a.price===null)-(b.price===null)||(SORT==='l'?a.price-b.price:SORT==='h'?b.price-a.price:SORT==='n'?(a.i-b.i):((b._b||0)-(a._b||0))||((a._r||0)-(b._r||0))));
  hot(L);window.__LC=L.length;
  $('empty').hidden=L.length>0;$('more').hidden=L.length<=n;
