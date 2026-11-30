@@ -91,6 +91,14 @@
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/alibaba.json"
+  },
+  {
+   "id": "raya",
+   "name": "راية شوب",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/raya.json"
   }
  ],
  "social": [
