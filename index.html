@@ -8,6 +8,14 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FF6A00">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
+#spl{position:fixed;inset:0;z-index:99;background:#f8f1e3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:splo .5s ease 1.15s forwards}
+#spl svg{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 28px #a8834a44;animation:splp .8s cubic-bezier(.2,.9,.3,1.2)}
+#spl b{color:#8a6d3b;font-size:17px;font-family:inherit}
+#spl span{color:#b89b6a;font-size:12px}
+@keyframes splo{to{opacity:0;visibility:hidden}}
+@keyframes splp{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+<style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f6f6f6;color:#1b1b1b}
 header{background:#FF6A00;color:#fff;padding:14px 14px 10px;position:sticky;top:0;z-index:5}
 header h1{margin:0 0 8px;font-size:20px}
@@ -62,6 +70,7 @@ body.dk #dr{background:#1e1e1e;color:#eee}body.dk .mi{border-color:#333}body.dk 
 #ob .go,#am .go{width:100%}#ob>div{gap:12px;font-size:15px;line-height:1.7}
 [hidden]{display:none!important}
 </style><link rel="preload" href="fonts/Cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="ui2.css?v=1796014510"></head><body>
+<div id="spl"><svg viewBox="0 0 512 512" width="96" height="96" role="img" aria-label="Egypt Deals Guide"><rect width="512" height="512" rx="110" fill="#FF6A00"/><rect x="112" y="102" width="288" height="308" rx="100" fill="#fff"/><text x="256" y="300" font-size="200" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="#FF6A00">%</text></svg><b>Egypt Deals Guide</b><span>دليل عروض مصر</span></div>
 <header><div class="hr"><button class="ib" id="mb" aria-label="menu"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button><h1>Egypt Deals Guide</h1><button class="ib" id="rf" aria-label="refresh"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 13h7V6l-2.35.35z"/></svg></button><button class="ib" id="dm" aria-label="dark mode"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div><div class="gr" id="gr"></div><input id="q" type="search"></header>
 <div id="ptr">⟳</div>
 <div id="ov"></div>
@@ -102,4 +111,4 @@ body.dk #dr{background:#1e1e1e;color:#eee}body.dk .mi{border-color:#333}body.dk 
 <footer id="foot">الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.</footer>
 <div id="adslot" aria-label="ad space">مساحة إعلانية · Ad space</div>
 <noscript>Egypt Deals Guide: عروض وخصومات من جوميا وأمازون مصر ونون. فعّل JavaScript لعرض العروض.</noscript>
-<script src="app.js?v=1796014500"></script><script src="ui2.js?v=1796014520"></script><script type="module" src="auth.js?v=1796010691"></script><script src="push.js?v=1796013900"></script></body></html>
+<script src="app.js?v=1796014600"></script><script src="ui2.js?v=1796014520"></script><script type="module" src="auth.js?v=1796010691"></script><script src="push.js?v=1796013900"></script></body></html>
