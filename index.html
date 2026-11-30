@@ -27,30 +27,41 @@ main{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160
 a.btn{margin-top:auto;display:block;text-align:center;background:#FF6A00;color:#fff;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
 a.btn.plain{background:#555}
 .soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:6px 12px}.soc a{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px}.soc a i{font-style:normal;font-size:16px}.soch{text-align:center;font-weight:700;font-size:14px;margin-top:14px}
+body.dk{background:#121212;color:#eee}body.dk .card{background:#1e1e1e;border-color:#333}body.dk .chip{background:#1e1e1e;color:#ddd;border-color:#444}body.dk .chip.on{background:#FF6A00;color:#fff}body.dk .card img{background:#fff}body.dk footer,body.dk .lab,body.dk .nt{color:#aaa}body.dk .modal>div{background:#1e1e1e;color:#eee}body.dk .modal input,body.dk .modal select,body.dk .modal textarea{background:#2a2a2a;color:#eee;border-color:#444}
+.hr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.hr h1{margin:0;flex:1}.ib{border:0;background:#fff3;color:#fff;border-radius:99px;padding:6px 12px;font-size:14px;font-family:inherit}
+.act{display:flex;gap:6px}.act button{flex:1;border:1px solid #ddd;background:transparent;border-radius:8px;padding:6px 0;font-size:15px;color:inherit}.act button.on{background:#ffe3e3;border-color:#f99}
+.exp{font-size:11px;color:#c0392b;font-weight:700}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.modal.show{display:flex}
+.modal>div{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
+.modal input,.modal select,.modal textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-family:inherit}
+.modal .go{background:#FF6A00;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:15px;font-family:inherit}
+.lnk{background:none;border:0;color:#FF6A00;font-weight:700;font-family:inherit;font-size:14px;text-decoration:underline}
 .nt{font-size:11px;color:#888}
 #more{display:block;margin:8px auto 24px;padding:12px 28px;border:0;border-radius:10px;background:#FF6A00;color:#fff;font-size:15px;font-weight:700;font-family:inherit}
 #empty{text-align:center;color:#777;padding:40px 16px}
 footer{padding:16px;font-size:12px;color:#666;text-align:center;max-width:900px;margin:auto}
 </style></head><body>
-<header><h1>Egypt Deals Guide</h1><input id="q" type="search" placeholder="دوّر على منتج..."></header>
+<header><div class="hr"><h1>Egypt Deals Guide</h1><button class="ib" id="dm">🌙</button></div><input id="q" type="search" placeholder="دوّر على منتج..."></header>
 <div class="row" id="st"></div>
 <div class="row" id="ct"></div>
 <div class="lab" id="lab"></div>
 <main id="g"></main>
+<div class="modal" id="sm"><div><b id="smt">ابعتلنا مشكلة أو اقتراح</b><select id="sty"><option value="bug">مشكلة في التطبيق</option><option value="suggest">اقتراح</option><option value="other">أخرى</option></select><input id="snm" placeholder="الاسم"><input id="sct" placeholder="رقم موبايل أو إيميل للتواصل"><input id="spr" type="hidden"><input id="shp" style="display:none" tabindex="-1" autocomplete="off"><textarea id="smg" rows="4" placeholder="اكتب رسالتك"></textarea><button class="go" id="ssend">إرسال</button><button class="lnk" id="sclose">إغلاق</button><div id="sres" class="nt"></div></div></div>
 <div id="empty" hidden>مفيش منتجات هنا لسه، هتتضاف قريب.</div>
 <button id="more" hidden>عرض المزيد</button>
 <div class="soch">تابع صفحاتنا للعروض اليومية</div><div class="soc" id="soc"></div>
+<div style="text-align:center"><button class="lnk" id="sup">ابعتلنا مشكلة أو اقتراح</button> · <a class="lnk" href="privacy.html">سياسة الخصوصية</a> · <a class="lnk" href="disclosure.html">إفصاح الأفلييت</a></div>
 <footer>الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.</footer>
 <script>
 const BATCH=24,f=n=>Number(n).toLocaleString('en-US'),$=i=>document.getElementById(i);
-let S=[],C=[],ALL=[],store='all',cat='all',n=BATCH,qs='';
+let S=[],C=[],ALL=[],store='all',cat='all',n=BATCH,qs='',CFG={},FAV=new Set(JSON.parse(localStorage.getItem('fav')||'[]')),favOnly=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function chips(el,arr,cur,fn,cls){el.innerHTML=arr.map(a=>`<button class="chip ${a.g?'g':''} ${cur===a.id?'on':''}" data-id="${a.id}">${esc(a.name)}</button>`).join('');
 el.onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.id)}}}
 function draw(){
  const cnt=(fn)=>ALL.filter(fn).length;
- chips($('st'),[{id:'all',name:'كل المتاجر'}].concat(S.map(s=>({id:s.id,name:s.name+(s.group==='global'?' 🌍':''),g:s.group==='global'}))),store,id=>{store=id;n=BATCH;draw()});
- const inS=ALL.filter(x=>store==='all'||x.store===store);
+ chips($('st'),[{id:'fav',name:'❤ المفضلة ('+FAV.size+')'},{id:'all',name:'كل المتاجر'}].concat(S.map(s=>({id:s.id,name:s.name+(s.group==='global'?' 🌍':''),g:s.group==='global'}))),store,id=>{if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
+ const inS=ALL.filter(x=>(store==='all'||x.store===store)&&(!favOnly||FAV.has(x.id))&&!(x.exp&&Date.parse(x.exp)<Date.now()));
  const cs=C.filter(c=>inS.some(x=>x.cat===c.id));
  chips($('ct'),[{id:'all',name:'الكل'}].concat(cs.map(c=>({id:c.id,name:c.ar}))),cat,id=>{cat=id;n=BATCH;draw()});
  const cur=S.find(s=>s.id===store);
@@ -59,11 +70,27 @@ function draw(){
  L.sort((a,b)=>(b.disc||0)-(a.disc||0));
  $('empty').hidden=L.length>0;$('more').hidden=L.length<=n;
  $('g').innerHTML=L.slice(0,n).map(x=>{const s=S.find(t=>t.id===x.store)||{};const aff=x.aff;
- return `<div class="card"><span class="s ${s.group==='global'?'g':''}">${esc(s.name||x.store)}</span><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy"><div class="b"><div class="t">${esc(x.title)}</div><div class="p">${f(x.price)} ${esc(x.cur||'ج.م')}${x.was?`<span class="w">${f(x.was)}</span>`:''}</div>${x.disc?`<div class="d">خصم ${x.disc}%</div>`:''}<a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">افتح في ${esc(s.name||'المتجر')}</a><div class="nt">${aff?'رابط أفلييت':'رابط عادي'}</div></div></div>`}).join('')}
+ return `<div class="card"><span class="s ${s.group==='global'?'g':''}">${esc(s.name||x.store)}</span><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy"><div class="b"><div class="t">${esc(x.title)}</div><div class="p">${f(x.price)} ${esc(x.cur||'ج.م')}${x.was?`<span class="w">${f(x.was)}</span>`:''}</div>${x.disc?`<div class="d">خصم ${x.disc}%</div>`:''}<a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">افتح في ${esc(s.name||'المتجر')}</a>${x.exp?`<div class="exp">ينتهي: ${left(x.exp)}</div>`:''}<div class="nt">${aff?'رابط أفلييت':'رابط عادي'}</div><div class="act"><button data-a="fav" data-id="${esc(x.id)}" class="${FAV.has(x.id)?'on':''}">${FAV.has(x.id)?'❤':'♡'}</button><button data-a="shr" data-id="${esc(x.id)}">↗</button><button data-a="rep" data-id="${esc(x.id)}">🚩</button></div></div></div>`}).join('')}
+function left(e){let m=Math.max(0,Date.parse(e)-Date.now());const d=Math.floor(m/864e5),hh=Math.floor(m%864e5/36e5),mm=Math.floor(m%36e5/6e4);return d?d+' يوم '+hh+' س':hh+' س '+mm+' د'}
+function track(ev,id){if(!CFG.endpoint)return;try{navigator.sendBeacon(CFG.endpoint,JSON.stringify({kind:'event',event:ev,id:id||'',t:Date.now()}))}catch(e){}}
+function post(o){return fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}
+$('g').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,x=ALL.find(t=>t.id===id);
+ if(b.dataset.a==='fav'){FAV.has(id)?FAV.delete(id):FAV.add(id);localStorage.setItem('fav',JSON.stringify([...FAV]));track('fav',id);draw()}
+ if(b.dataset.a==='shr'){const u=x.link,t=x.title+' - '+x.price+' ج.م\n'+u;track('share',id);if(navigator.share)navigator.share({title:x.title,text:t});else window.open('https://wa.me/?text='+encodeURIComponent(t))}
+ if(b.dataset.a==='rep'){$('smt').textContent='بلّغ عن لينك مش شغال';$('sty').value='broken_link';$('spr').value=id+' | '+x.link;$('smg').value='اللينك ده مش شغال: '+x.title;$('sm').classList.add('show')}};
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)track('click',(ALL.find(t=>t.link===a.getAttribute('href'))||{}).id)});
+$('dm').onclick=()=>{document.body.classList.toggle('dk');localStorage.setItem('dk',document.body.classList.contains('dk')?1:0)};
+if(localStorage.getItem('dk')==='1'||(localStorage.getItem('dk')===null&&matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dk');
+$('sup').onclick=()=>{$('smt').textContent='ابعتلنا مشكلة أو اقتراح';$('sty').value='bug';$('spr').value='';$('sm').classList.add('show')};
+$('sclose').onclick=()=>$('sm').classList.remove('show');
+$('ssend').onclick=async()=>{const m=$('smg').value.trim();if(m.length<3){$('sres').textContent='اكتب رسالتك الأول';return}
+ if($('shp').value)return;if(!CFG.endpoint){$('sres').textContent='خدمة الرسائل لسه بتتجهز. جرب كمان شوية أو كلمنا على تيليجرام.';return}
+ $('sres').textContent='جاري الإرسال...';try{await post({kind:'report',type:$('sty').value,name:$('snm').value.slice(0,80),contact:$('sct').value.slice(0,120),message:m.slice(0,1500),ref:$('spr').value.slice(0,300),ua:navigator.userAgent.slice(0,120)});$('sres').textContent='وصلتنا رسالتك، شكرا!';$('smg').value=''}catch(e){$('sres').textContent='حصلت مشكلة، حاول تاني'}};
+setInterval(()=>{if(ALL.some(x=>x.exp))draw()},60000);
 $('more').onclick=()=>{n+=BATCH;draw()};
 $('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();n=BATCH;draw()};
 fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(async ix=>{
- C=ix.categories;S=ix.stores;
+ C=ix.categories;S=ix.stores;CFG=ix.support||{};
  $('soc').innerHTML=(ix.social||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="background:${esc(s.color||'#555')}"><i>${esc(s.icon||'')}</i>${esc(s.name)}</a>`).join('');
  const res=await Promise.all(S.map(s=>fetch(s.file,{cache:'no-cache'}).then(r=>r.json()).catch(()=>({items:[]}))));
  res.forEach((r,i)=>{const s=S[i];(r.items||[]).forEach(x=>{
