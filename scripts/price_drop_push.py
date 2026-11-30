@@ -32,3 +32,38 @@ for pct,i,p0,p1 in drops[:20]:
         print(i,urllib.request.urlopen(r,timeout=30).status);sent+=1
     except Exception as e:print(i,'err',e)
 print('sent',sent)
+
+# ---- daily category alert: best deal per category, to subscribers of tag c_<cat> ----
+cats={}
+for f in glob.glob('data/*.json'):
+    if f.endswith(('index.json','history.json','coupons.json','recommendations.json')):continue
+    try:
+        for it in json.load(open(f)).get('items',[]):
+            p,w=it.get('price'),it.get('was')
+            if not p or not w or p<10 or w>5*p or w<=p:continue
+            if not str(it.get('img','')).startswith('https') or 'placeholder' in str(it.get('img','')):continue
+            if it.get('cur','ج.م') not in ('ج.م','EGP'):continue
+            d=round((w-p)*100/w)
+            if d<30 or d>90:continue
+            c=it.get('cat') or 'other'
+            if c not in cats or d>cats[c][0]:cats[c]=(d,it)
+    except Exception:pass
+names={}
+try:
+    for c in json.load(open('data/index.json')).get('categories',[]):names[c['id']]=c.get('ar',c['id'])
+except Exception:pass
+csent=0
+for c,(d,it) in cats.items():
+    t=(it.get('title_ar') or it.get('title',''))[:70]
+    body={'app_id':APP,'target_channel':'push',
+      'filters':[{'field':'tag','key':'c_'+c,'relation':'=','value':'1'}],
+      'headings':{'en':'Deal in '+c,'ar':'عرض جديد في '+names.get(c,c)},
+      'contents':{'en':'-%d%%: %s'%(d,t),'ar':'خصم %d%%: %s'%(d,t)},
+      'url':'https://inmu175-commits.github.io/egypt-deals/?d='+it['id']}
+    if not KEY:
+        print('dry cat',c,d,it['id']);continue
+    r=urllib.request.Request('https://api.onesignal.com/notifications',data=json.dumps(body).encode(),headers={'Content-Type':'application/json','Authorization':'Key '+KEY})
+    try:
+        print('cat',c,urllib.request.urlopen(r,timeout=30).status);csent+=1
+    except Exception as e:print('cat',c,'err',e)
+print('category sent',csent)
