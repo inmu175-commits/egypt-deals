@@ -18,7 +18,13 @@ $('g').innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></
 document.body.insertAdjacentHTML('beforeend','<nav id="tabs"></nav><div id="sh"><div id="shc"></div></div><div id="err" hidden></div>');
 $('g').after($('err'));
 const tabs=$('tabs'),sh=$('sh'),shc=$('shc');
-function tabsHtml(a){return [['home'],['cats'],['coup'],['favs'],['acc']].map(([k])=>`<button data-k="${k}" class="${a===k?'on':''}"><i>${ic(k)}</i>${l(k)}</button>`).join('')}
+const TIC={
+home:'<path d="M12 2.8 2.6 11.2a1 1 0 0 0 .7 1.8H5v7a1.4 1.4 0 0 0 1.4 1.4h11.2A1.4 1.4 0 0 0 19 20v-7h1.7a1 1 0 0 0 .7-1.8z" fill="#FFC53D"/><path d="M12 2.8 2.6 11.2a1 1 0 0 0 .7 1.8h17.4a1 1 0 0 0 .7-1.8z" fill="#FF6A00"/><rect x="9.6" y="14.2" width="4.8" height="8" rx="1.2" fill="#fff"/>',
+cats:'<rect x="3" y="3" width="8.6" height="8.6" rx="2.4" fill="#FF6A00"/><rect x="12.4" y="3" width="8.6" height="8.6" rx="2.4" fill="#2DB67D"/><rect x="3" y="12.4" width="8.6" height="8.6" rx="2.4" fill="#3B82F6"/><rect x="12.4" y="12.4" width="8.6" height="8.6" rx="2.4" fill="#F5B301"/>',
+coup:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z" fill="#FF6A00"/><path d="M14.5 6v12" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2" fill="none"/><path d="M7 14.5l4-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.3" cy="10" r="1.2" fill="#fff"/><circle cx="10.7" cy="14" r="1.2" fill="#fff"/>',
+favs:'<path d="M12 21.2C6 16.6 2.6 13.4 2.6 9.3A5 5 0 0 1 7.6 4.3c1.7 0 3.4.9 4.4 2.4 1-1.5 2.7-2.4 4.4-2.4a5 5 0 0 1 5 5c0 4.1-3.4 7.3-9.4 11.9z" fill="#F43F5E"/><path d="M6.4 8.2a2.6 2.6 0 0 1 2.2-1.6" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" fill="none"/>',
+acc:'<circle cx="12" cy="8" r="4.4" fill="#3B82F6"/><path d="M3.8 21c.4-4.4 3.9-6.8 8.2-6.8s7.8 2.4 8.2 6.8a1 1 0 0 1-1 1.1H4.8a1 1 0 0 1-1-1.1z" fill="#60A5FA"/>'};
+function tabsHtml(a){return [['home'],['cats'],['coup'],['favs'],['acc']].map(([k])=>`<button data-k="${k}" class="${a===k?'on':''}"><i><svg class="ic tic" viewBox="0 0 24 24" aria-hidden="true">${TIC[k]}</svg></i><em>${l(k)}</em></button>`).join('')}
 function isHome(){return store==='all'&&cat==='all'&&!qs&&!favOnly&&!coupView}
 function heroHtml(){const H=ALL.filter(x=>x.price!==null&&x.disc&&x.img).sort((a,b)=>b.disc-a.disc).slice(0,7);
  return `<div class="hero" id="hero">${H.map(x=>`<div class="hb" data-id="${esc(x.id)}" style="animation-delay:${H.indexOf(x)*60}ms"><img src="${esc(x.img)}" alt=""><div><span>${esc(sname(S.find(s=>s.id===x.store)||{})||'')}</span><b>${esc(title(x))}</b><em>-${x.disc}%</em><span>${f(x.price)} ${esc(x.cur||'ج.م')}</span></div></div>`).join('')}</div><div class="dots" id="dots">${H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
