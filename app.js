@@ -111,6 +111,7 @@ addEventListener('touchmove',e=>{if(y0===null)return;const d=e.touches[0].client
 addEventListener('touchend',e=>{if(y0===null)return;const d=e.changedTouches[0].clientY-y0;y0=null;if(d>110)refresh();else $('ptr').style.top='-50px'});
 ui();load(false).catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+addEventListener('load',()=>setTimeout(()=>{const s=document.getElementById('spl');if(s)s.remove()},1900));
 
 $('so').onchange=e=>{SORT=e.target.value;n=BATCH;draw()};$('mp').oninput=e=>{MAXP=Number(e.target.value)||0;n=BATCH;draw()};
 if(!localStorage.getItem('ob')){$('ob').classList.add('show');$('obg').onclick=()=>{localStorage.setItem('ob','1');$('ob').classList.remove('show')}}
