@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://inmu175-commits.github.io/egypt-deals/sitemap.xml
