@@ -98,6 +98,7 @@ function build(d){const q='';const ix=d.ix,res=d.res;
  $('soc').innerHTML=(ix.social||[]).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="background:${esc(s.color||'#555')}"><i>${esc(s.icon||'')}</i>${esc(s.name)}</a>`).join('');
  const out=[],seen=new Set();
  res.forEach((r,i)=>{const s=S[i];(Array.isArray(r.items)?r.items:[]).slice(0,500).forEach(x0=>{const x=clean(x0);if(!x||!x.id||seen.has(x.id))return;seen.add(x.id);
+  if(x.price!==null&&(!x.cur||x.cur==='ج.م'||x.cur==='EGP')&&(x.price<10||(x.was&&x.was>5*x.price)))return;
   const link=x.link||'';
   const ok=s.affiliate&&(s.id==='jumia'?/^https:\/\/jmia\.io\//.test(link):s.id==='amazon'?/[?&]tag=egyptdeals0be-21/.test(link):true);
   if(!C.some(c=>c.id===x.cat))x.cat='other';
