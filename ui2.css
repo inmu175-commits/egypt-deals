@@ -147,3 +147,5 @@ body.dk .big{filter:brightness(1.15)}body.dk #sh{background:#000b}
 body.dk footer,body.dk .nt{color:#8e8e98}body.dk .modal>div{background:#1a1a1f;color:#eee}body.dk .modal input,body.dk .modal select,body.dk .modal textarea{background:#26262d;color:#eee;border-color:#ffffff22}
 /* sparkline */
 .spk{margin:2px 0 4px;padding:10px 12px;border-radius:14px;background:#8881}.spk b{font-size:12.5px}.spk svg{display:block;width:100%;height:46px;margin-top:4px}.spk small{color:var(--mu);font-size:11.5px}
+
+.hsig{margin:22px 18px 18px;opacity:.55;color:#ff8a3d;text-align:center;direction:ltr}.hsig path{stroke-dasharray:1;stroke-dashoffset:0}#dr.show .hsig path{animation:hsd 1.6s ease-out both}#dr.show .hsig path+path{animation-delay:.5s}@keyframes hsd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
