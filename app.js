@@ -1,5 +1,5 @@
 
-const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com))$/i;
+const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com))$/i;
 const OKI=/^https:\/\//i;
 function okLink(u){try{const x=new URL(u);return x.protocol==='https:'&&OKH.test(x.hostname)}catch(e){return false}}
 function clean(x){if(!x||typeof x!=='object')return null;let p=(x.price===null||x.price===undefined||x.price==='')?null:Number(x.price);if(p!==null&&(!isFinite(p)||p<=0||p>1e7))p=null;
