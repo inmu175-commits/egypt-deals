@@ -5,24 +5,69 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FF6A00">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#fff;color:#1b1b1b}
-header{background:#FF6A00;color:#fff;padding:18px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:14px;opacity:.95}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f6f6f6;color:#1b1b1b}
+header{background:#FF6A00;color:#fff;padding:14px 14px 10px;position:sticky;top:0;z-index:5}
+header h1{margin:0 0 8px;font-size:20px}
+#q{width:100%;border:0;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit}
+.row{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;max-width:900px;margin:auto}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #ddd;background:#fff;border-radius:99px;padding:7px 14px;font-size:14px;font-family:inherit;color:#333}
+.chip.on{background:#FF6A00;border-color:#FF6A00;color:#fff;font-weight:700}
+.chip.g{border-style:dashed}
+.lab{max-width:900px;margin:auto;padding:4px 14px 0;font-size:12px;color:#777}
 main{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:900px;margin:auto}
-.card{border:1px solid #eee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 4px #0001}
+.card{border:1px solid #eee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 4px #0001;position:relative}
 .card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
 .b{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
 .t{font-size:14px;font-weight:600;line-height:1.35}.p{font-size:18px;font-weight:700;color:#d84f00}
 .w{font-size:13px;color:#777;text-decoration:line-through;margin-inline-start:6px;font-weight:400}
 .d{align-self:flex-start;background:#e7f7ec;color:#157a3b;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.s{position:absolute;top:8px;inset-inline-start:8px;background:#000a;color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+.s.g{background:#5b3fd1cc}
 a.btn{margin-top:auto;display:block;text-align:center;background:#FF6A00;color:#fff;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
+a.btn.plain{background:#555}
+.nt{font-size:11px;color:#888}
+#more{display:block;margin:8px auto 24px;padding:12px 28px;border:0;border-radius:10px;background:#FF6A00;color:#fff;font-size:15px;font-weight:700;font-family:inherit}
+#empty{text-align:center;color:#777;padding:40px 16px}
 footer{padding:16px;font-size:12px;color:#666;text-align:center;max-width:900px;margin:auto}
 </style></head><body>
-<header><h1>Egypt Deals Guide</h1><p>عروض جوميا مصر المختارة</p></header>
+<header><h1>Egypt Deals Guide</h1><input id="q" type="search" placeholder="دوّر على منتج..."></header>
+<div class="row" id="st"></div>
+<div class="row" id="ct"></div>
+<div class="lab" id="lab"></div>
 <main id="g"></main>
-<footer>الأسعار وقت آخر تحديث وممكن تتغير على جوميا. الروابط روابط أفلييت، وممكن نحصل على عمولة بدون أي تكلفة إضافية عليك.</footer>
+<div id="empty" hidden>مفيش منتجات هنا لسه، هتتضاف قريب.</div>
+<button id="more" hidden>عرض المزيد</button>
+<footer>الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.</footer>
 <script>
-fetch('deals.json').then(r=>r.json()).then(d=>{
-const f=n=>n.toLocaleString('en-US');
-document.getElementById('g').innerHTML=d.map(x=>`<div class="card"><img src="${x.img}" alt="${x.title}" loading="lazy"><div class="b"><div class="t">${x.title}</div><div class="p">${f(x.price)} ج.م${x.was?`<span class="w">${f(x.was)}</span>`:''}</div>${x.disc?`<div class="d">خصم ${x.disc}%</div>`:''}<a class="btn" href="${x.link}" target="_blank" rel="noopener">افتح على جوميا</a></div></div>`).join('')});
+const BATCH=24,f=n=>Number(n).toLocaleString('en-US'),$=i=>document.getElementById(i);
+let S=[],C=[],ALL=[],store='all',cat='all',n=BATCH,qs='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function chips(el,arr,cur,fn,cls){el.innerHTML=arr.map(a=>`<button class="chip ${a.g?'g':''} ${cur===a.id?'on':''}" data-id="${a.id}">${esc(a.name)}</button>`).join('');
+el.onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.id)}}}
+function draw(){
+ const cnt=(fn)=>ALL.filter(fn).length;
+ chips($('st'),[{id:'all',name:'كل المتاجر'}].concat(S.map(s=>({id:s.id,name:s.name+(s.group==='global'?' 🌍':''),g:s.group==='global'}))),store,id=>{store=id;n=BATCH;draw()});
+ const inS=ALL.filter(x=>store==='all'||x.store===store);
+ const cs=C.filter(c=>inS.some(x=>x.cat===c.id));
+ chips($('ct'),[{id:'all',name:'الكل'}].concat(cs.map(c=>({id:c.id,name:c.ar}))),cat,id=>{cat=id;n=BATCH;draw()});
+ const cur=S.find(s=>s.id===store);
+ $('lab').textContent=cur?(cur.group==='global'?'متجر عالمي (شحن دولي). ':'')+cur.note:'';
+ let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||x.title.toLowerCase().includes(qs)));
+ L.sort((a,b)=>(b.disc||0)-(a.disc||0));
+ $('empty').hidden=L.length>0;$('more').hidden=L.length<=n;
+ $('g').innerHTML=L.slice(0,n).map(x=>{const s=S.find(t=>t.id===x.store)||{};const aff=x.aff;
+ return `<div class="card"><span class="s ${s.group==='global'?'g':''}">${esc(s.name||x.store)}</span><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy"><div class="b"><div class="t">${esc(x.title)}</div><div class="p">${f(x.price)} ${esc(x.cur||'ج.م')}${x.was?`<span class="w">${f(x.was)}</span>`:''}</div>${x.disc?`<div class="d">خصم ${x.disc}%</div>`:''}<a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">افتح في ${esc(s.name||'المتجر')}</a><div class="nt">${aff?'رابط أفلييت':'رابط عادي'}</div></div></div>`}).join('')}
+$('more').onclick=()=>{n+=BATCH;draw()};
+$('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();n=BATCH;draw()};
+fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(async ix=>{
+ C=ix.categories;S=ix.stores;
+ const res=await Promise.all(S.map(s=>fetch(s.file,{cache:'no-cache'}).then(r=>r.json()).catch(()=>({items:[]}))));
+ res.forEach((r,i)=>{const s=S[i];(r.items||[]).forEach(x=>{
+  const link=x.link||'';
+  // affiliate only if the store is joined AND the link is a real tagged/short link
+  const ok=s.affiliate&&(s.id==='jumia'?/^https:\/\/jmia\.io\//.test(link):s.id==='amazon'?/[?&]tag=egyptdeals0be-21/.test(link):true);
+  ALL.push(Object.assign({},x,{store:s.id,cat:x.cat||'other',aff:ok}))})});
+ draw()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
