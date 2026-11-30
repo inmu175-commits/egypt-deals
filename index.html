@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src https: data:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src https: data:; connect-src 'self' https://script.google.com https://*.googleusercontent.com https://api.mymemory.translated.net; manifest-src 'self'; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egypt Deals Guide</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FF6A00">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -40,8 +40,42 @@ body.dk{background:#121212;color:#eee}body.dk .card{background:#1e1e1e;border-co
 #more{display:block;margin:8px auto 24px;padding:12px 28px;border:0;border-radius:10px;background:#FF6A00;color:#fff;font-size:15px;font-weight:700;font-family:inherit}
 #empty{text-align:center;color:#777;padding:40px 16px}
 footer{padding:16px;font-size:12px;color:#666;text-align:center;max-width:900px;margin:auto}
+.gr{font-size:14px;margin:-2px 2px 8px;font-weight:600}.hr .ib{flex:none}
+#ov{position:fixed;inset:0;background:#0007;display:none;z-index:30}#ov.show{display:block}
+#dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:84%;max-width:330px;background:#fff;z-index:31;transform:translateX(105%);transition:transform .22s;overflow-y:auto;padding-bottom:30px;box-shadow:0 0 20px #0005}
+html[dir=rtl] #dr{transform:translateX(105%);right:0;left:auto}html[dir=ltr] #dr{transform:translateX(-105%);left:0;right:auto}#dr.show{transform:none!important}
+.prof{background:#FF6A00;color:#fff;padding:22px 16px;display:flex;gap:12px;align-items:center}.av{width:54px;height:54px;border-radius:50%;background:#fff4;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}.nt2{font-size:12px;opacity:.85}
+.mi{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 16px;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-decoration:none;text-align:start;border-bottom:1px solid #eee;cursor:pointer}
+.sep{padding:10px 16px 4px;font-size:12px;color:#888;font-weight:700}.ver{padding:12px 16px;color:#888}.abt{padding:8px 16px 12px;font-size:13px;line-height:1.7;color:#555}
+.ib2{border:1px solid #ddd;background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;color:#222}
+.sw{width:44px;height:24px;border-radius:99px;border:0;background:#ccc;position:relative}.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:#FF6A00}.sw.on::after{inset-inline-start:23px}
+body.dk #dr{background:#1e1e1e;color:#eee}body.dk .mi{border-color:#333}body.dk .ib2{background:#2a2a2a;color:#eee;border-color:#444}body.dk .abt{color:#bbb}
+#ptr{position:fixed;top:-50px;left:50%;margin-left:-20px;width:40px;height:40px;border-radius:50%;background:#fff;color:#FF6A00;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 2px 8px #0004;z-index:25;transition:top .15s}#ptr.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.cc{font-size:12px;color:#d84f00;font-weight:700}
 </style></head><body>
-<header><div class="hr"><h1>Egypt Deals Guide</h1><button class="ib" id="dm">🌙</button></div><input id="q" type="search" placeholder="دوّر على منتج..."></header>
+<header><div class="hr"><button class="ib" id="mb" aria-label="menu">☰</button><h1>Egypt Deals Guide</h1><button class="ib" id="rf" aria-label="refresh">⟳</button><button class="ib" id="dm">🌙</button></div><div class="gr" id="gr"></div><input id="q" type="search"></header>
+<div id="ptr">⟳</div>
+<div id="ov"></div>
+<aside id="dr"><div class="prof"><div class="av" id="av">👤</div><div><b id="pn"></b><div class="nt2" id="pe"></div></div></div>
+<div class="mi" id="mAuth"></div>
+<button class="mi" id="mName"></button>
+<button class="mi" id="mFav"></button>
+<button class="mi" id="mRef"></button>
+<div class="mi"><span id="tDark"></span><button class="sw" id="swDk"></button></div>
+<div class="mi"><span id="tSize"></span><span><button class="ib2" id="sz1">A-</button> <button class="ib2" id="sz2">A+</button></span></div>
+<div class="mi"><span id="tLang"></span><span><button class="ib2" id="lAr">العربية</button> <button class="ib2" id="lEn">English</button></span></div>
+<a class="mi" id="mNot" target="_blank" rel="noopener"></a>
+<div class="sep" id="tPages"></div>
+<a class="mi" href="https://www.facebook.com/egyptdealsguide" target="_blank" rel="noopener">Facebook</a>
+<a class="mi" href="https://t.me/egyptdealsg" target="_blank" rel="noopener">Telegram</a>
+<a class="mi" href="https://egyptdealsguide.blogspot.com" target="_blank" rel="noopener">Blog</a>
+<div class="sep"></div>
+<button class="mi" id="mAbout"></button><div class="abt" id="abt" hidden></div>
+<button class="mi" id="mRep"></button>
+<button class="mi" id="mShare"></button>
+<a class="mi" href="privacy.html" id="mPriv"></a>
+<a class="mi" href="disclosure.html" id="mDisc"></a>
+<div class="nt2 ver" id="ver"></div></aside>
 <div class="row" id="st"></div>
 <div class="row" id="ct"></div>
 <div class="lab" id="lab"></div>
@@ -50,6 +84,6 @@ footer{padding:16px;font-size:12px;color:#666;text-align:center;max-width:900px;
 <div id="empty" hidden>مفيش منتجات هنا لسه، هتتضاف قريب.</div>
 <button id="more" hidden>عرض المزيد</button>
 <div class="soch">تابع صفحاتنا للعروض اليومية</div><div class="soc" id="soc"></div>
-<div style="text-align:center"><button class="lnk" id="sup">ابعتلنا مشكلة أو اقتراح</button> · <a class="lnk" href="privacy.html">سياسة الخصوصية</a> · <a class="lnk" href="disclosure.html">إفصاح الأفلييت</a></div>
-<footer>الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.</footer>
+<div style="text-align:center"><button class="lnk" id="sup"></button> · <a class="lnk" href="privacy.html" id="fPriv"></a> · <a class="lnk" href="disclosure.html" id="fDisc"></a></div>
+<footer id="foot">الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.</footer>
 <script src="app.js"></script></body></html>
