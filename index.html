@@ -45,7 +45,7 @@ body.dk{background:#121212;color:#eee}body.dk .card{background:#1e1e1e;border-co
 .modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.modal.show{display:flex}
 .modal>div{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
 .modal input,.modal select,.modal textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-family:inherit}
-.modal .go{background:#FF6A00;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:15px;font-family:inherit}
+.modal .lnk{background:none;border:0;color:inherit;opacity:.85;font-family:inherit;font-size:14px;padding:6px}.modal .go{background:#FF6A00;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:15px;font-family:inherit}
 .lnk{background:none;border:0;color:#FF6A00;font-weight:700;font-family:inherit;font-size:14px;text-decoration:underline}
 .nt{font-size:11px;color:#888}
 #more{display:block;margin:8px auto 24px;padding:12px 28px;border:0;border-radius:10px;background:#FF6A00;color:#fff;font-size:15px;font-weight:700;font-family:inherit}
@@ -102,7 +102,7 @@ body.dk #dr{background:#1e1e1e;color:#eee}body.dk .mi{border-color:#333}body.dk 
 <div id="hot" hidden></div>
 <main id="g"></main>
 <div class="modal" id="sm"><div><b id="smt">ابعتلنا مشكلة أو اقتراح</b><select id="sty"><option value="bug">مشكلة في التطبيق</option><option value="suggest">اقتراح</option><option value="broken_link">لينك مش شغال</option><option value="other">أخرى</option></select><input id="snm" placeholder="الاسم"><input id="sct" placeholder="رقم موبايل أو إيميل للتواصل"><input id="spr" type="hidden"><input id="shp" style="display:none" tabindex="-1" autocomplete="off"><textarea id="smg" rows="4" placeholder="اكتب رسالتك"></textarea><button class="go" id="ssend">إرسال</button><button class="lnk" id="sclose">إغلاق</button><div id="sres" class="nt"></div></div></div>
-<div class="modal" id="am"><div><b id="amt"></b><button class="go" id="aG"></button><input id="aE" type="email" autocomplete="email"><input id="aP" type="password" autocomplete="current-password"><div style="display:flex;gap:8px"><button class="go" id="aSi" style="flex:1"></button><button class="go" id="aSu" style="flex:1;background:#555"></button></div><button class="lnk" id="aRs"></button><button class="lnk" id="aX"></button><div id="aR" class="nt"></div></div></div>
+<div class="modal" id="am"><div style="position:relative"><button id="aXX" aria-label="close" style="position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border:0;border-radius:50%;background:#8883;color:inherit;font-size:20px;line-height:1">&times;</button><b id="amt" style="padding-inline-end:36px"></b><button class="go" id="aG"></button><input id="aE" type="email" autocomplete="email"><input id="aP" type="password" autocomplete="current-password"><div style="display:flex;gap:8px"><button class="go" id="aSi" style="flex:1"></button><button class="go" id="aSu" style="flex:1;background:#555"></button></div><button class="lnk" id="aRs"></button><button class="lnk" id="aX"></button><div id="aR" class="nt"></div></div></div>
 <div class="modal" id="ob"><div><b>Egypt Deals Guide</b><div id="ob1"></div><div id="ob2"></div><div id="ob3"></div><button class="go" id="obg"></button></div></div>
 <div id="empty" hidden>مفيش منتجات هنا لسه، هتتضاف قريب.</div>
 <button id="more" hidden>عرض المزيد</button>
@@ -111,4 +111,4 @@ body.dk #dr{background:#1e1e1e;color:#eee}body.dk .mi{border-color:#333}body.dk 
 <footer id="foot">الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.</footer>
 <div id="adslot" aria-label="ad space">مساحة إعلانية · Ad space</div>
 <noscript>Egypt Deals Guide: عروض وخصومات من جوميا وأمازون مصر ونون. فعّل JavaScript لعرض العروض.</noscript>
-<script src="app.js?v=1796015800"></script><script src="ui2.js?v=1796015500"></script><script type="module" src="auth.js?v=1796016100"></script><script src="push.js?v=1796015800"></script><script src="social.js?v=1796016400"></script></body></html>
+<script src="app.js?v=1796015800"></script><script src="ui2.js?v=1796015500"></script><script type="module" src="auth.js?v=1796017000"></script><script src="push.js?v=1796015800"></script><script src="social.js?v=1796016400"></script></body></html>
