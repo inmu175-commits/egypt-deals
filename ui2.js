@@ -70,7 +70,7 @@ let CUR=null;
 function openSheet(id){const x=ALL.find(u=>u.id===id);if(!x)return;CUR=id;const s=S.find(u=>u.id===x.store)||{},aff=x.aff;
  const sv=x.was&&x.price!==null&&x.was>x.price?f(x.was-x.price)+' '+(x.cur||'ج.م'):'';
  const sim=ALL.filter(u=>u.cat===x.cat&&u.id!==x.id&&u.img).slice(0,8);
- shc.innerHTML=`<div class="grab"></div><div class="sim"><img src="${esc(x.img)}" alt="">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<button class="hrt" data-a="fav" data-id="${esc(x.id)}">${FAV.has(x.id)?'❤':'♡'}</button></div>
+ shc.innerHTML=`<div class="grab"></div><div class="sim"><img src="${esc(x.img)}" alt="">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<button class="hrt" data-a="fav" data-id="${esc(x.id)}" aria-label="fav">${FAV.has(x.id)?'❤':'♡'}</button></div>
  <div class="sb"><div class="cc">${esc(sname(s)||'')} · ${x.country?esc(x.country):(s.group==='global'?GLB+esc(t('cGl')):FLG+esc(t('cEg')))}</div><h2>${esc(title(x))}</h2>
  <div class="pr">${x.price===null?`<span>${t('see')}</span>`:`<span class="big">${f(x.price)} ${esc(x.cur||'ج.م')}</span>`}${x.was?`<s>${f(x.was)}</s>`:''}</div>${sv?`<div class="sv">${l('save')}${sv}</div>`:''}${x.exp?`<div class="exp">${t('ends')}${left(x.exp)}</div>`:''}
  <a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">${t('open')}${esc(sname(s)||'')}</a><div class="nt">${aff?t('aff'):t('plain')}</div>
