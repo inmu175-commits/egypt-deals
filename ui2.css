@@ -171,3 +171,13 @@ body.dk footer,body.dk .nt{color:#8e8e98}body.dk .modal>div{background:#1a1a1f;c
 body.dk .recoWrap{border-top-color:#444;background:linear-gradient(#ffffff08,transparent 60px)}
 body.dk .recoSub{color:#999}
 body.dk .rc{background:#1e1e1e;border-color:#333}body.dk .rc p{color:#aaa}body.dk .rc img{background:#fff}
+/* SVG icon set (replaces emoji in UI chrome so it renders on every device) */
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em}
+.ib .ic{width:19px;height:19px}
+.ib.ld .ic{animation:spn 1s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+#tabs button i .ic{width:22px;height:22px;vertical-align:0}
+.sa button .ic{width:17px;height:17px;vertical-align:-3px}
+.cc .ic{margin-inline-end:3px}
+.fl{width:19px;height:13px;border-radius:2px;box-shadow:0 0 0 1px #0002;vertical-align:-2px}
+.cg i .ic{width:26px;height:26px;vertical-align:0}
