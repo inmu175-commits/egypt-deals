@@ -168,7 +168,9 @@ function alerts(){if(!ALL.length)return;const ids=[...DROPS].filter(i=>FAV.has(i
  if(can&&perm==='default')h+=`<div class="dr2"><span>${ar()?'فعّل تنبيهات انخفاض الأسعار للمفضلة':'Get price-drop alerts for favorites'}</span><button data-a="en">${ar()?'تفعيل':'Enable'}</button></div>`;
  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}
  if(ids.length&&perm==='granted'&&!sessionStorage.getItem('dn')){sessionStorage.setItem('dn','1');const x=ALL.find(u=>u.id===ids[0]);const body=ar()?ids.length+' من مفضلتك نزل سعرها'+(x?': '+x.title:''):ids.length+' favorite(s) dropped'+(x?': '+x.title:'');navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification('Egypt Deals Guide',{body,icon:'icons/icon-192.png',tag:'drops'}):new Notification('Egypt Deals Guide',{body})).catch(()=>{})}}
-const od5=draw;draw=function(){od5();discChips();alerts()};discChips();alerts();
+function rcount(){const d=document.getElementById('dch');if(!d)return;let r=document.getElementById('rcnt');if(!r){r=document.createElement('div');r.id='rcnt';r.setAttribute('role','status');d.after(r)}
+ const act=qs||MIND||MAXP||favOnly||cat!=='all'||store!=='all';const k=window.__LC||0;r.textContent=act&&!coupView?(ar()?k+' عرض':k+(k===1?' deal':' deals')):''}
+const od5=draw;draw=function(){od5();discChips();rcount();alerts()};discChips();alerts();
 })();
 
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card,.hb')){e.preventDefault();e.target.click()}});
