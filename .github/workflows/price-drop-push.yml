@@ -1,0 +1,1 @@
+{"name":"price-drop-push","on":{"schedule":[{"cron":"40 7 * * *"}],"workflow_dispatch":{}},"permissions":{"contents":"read"},"jobs":{"push":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"python3 scripts/price_drop_push.py","env":{"OS_KEY":"${{ secrets.ONESIGNAL_REST_KEY }}"}}]}}}
