@@ -226,6 +226,36 @@
   },
   {
    "id": "jumia-p22",
+   "title": "Dr.Althea كريم دكتور ألثيا 345 لتخفيف الألم 50 مل",
+   "cat": "beauty",
+   "price": 699.0,
+   "was": 2199.0,
+   "disc": 68,
+   "img": "https://eg.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/28/2265331/1.jpg?7826",
+   "link": "https://www.jumia.com.eg/ar/dr.althea-345-relief-cream-50ml-133562282.html"
+  },
+  {
+   "id": "jumia-p23",
+   "title": "Elizabeth Helen بخاخ تثبيت المكياج من إليزابيث هيلين مع فيتامين هـ - 150 مل",
+   "cat": "beauty",
+   "price": 150.0,
+   "was": 399.0,
+   "disc": 62,
+   "img": "https://eg.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/82/1220431/1.jpg?9011",
+   "link": "https://www.jumia.com.eg/ar/elizabeth-helen-make-up-fixer-spray-with-vitamin-e-150ml-134022128.html"
+  },
+  {
+   "id": "jumia-p24",
+   "title": "Vacation غسول الوجه هيدرو من فاكشن 200 مل",
+   "cat": "beauty",
+   "price": 120.0,
+   "was": 295.0,
+   "disc": 59,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/99/5707131/1.jpg?4872",
+   "link": "https://www.jumia.com.eg/ar/vacation-vacation-sebio-control-cleansing-gel-200ml-131707599.html"
+  },
+  {
+   "id": "jumia-p25",
    "title": "ميكروفون K8 اللاسلكي - صوت واضح، إعداد سهل، توصيل وتشغيل",
    "cat": "electronics",
    "price": 148.73,
@@ -235,7 +265,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-k8-wireless-microphone-clear-sound-easy-setup-plug-and-play-107387700.html"
   },
   {
-   "id": "jumia-p23",
+   "id": "jumia-p26",
    "title": "حامل راوتر قابل للتثبيت لسهولة الوصول وتحسين الأداء",
    "cat": "electronics",
    "price": 143.1,
@@ -245,7 +275,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-mountable-router-stand-for-easy-access-and-improved-performance-130890483.html"
   },
   {
-   "id": "jumia-p24",
+   "id": "jumia-p27",
    "title": "مفتاح تروس لاطارات السيارات من ديزينج، لاعمال التركيب والازالة بذراع متين لتوفير",
    "cat": "electronics",
    "price": 84.0,
@@ -255,7 +285,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-automobile-tire-ratchet-wrench-for-tire-removal-labor-saving-rocker-arm-134368733.html"
   },
   {
-   "id": "jumia-p25",
+   "id": "jumia-p28",
    "title": "Samsung تلفزيون كريستال يو إتش دي الذكي يو 8000 إتش مقاس 65 بوصة بدقة 4كي مع تقن",
    "cat": "electronics",
    "price": 24999.0,
@@ -265,7 +295,7 @@
    "link": "https://www.jumia.com.eg/ar/65-inch-crystal-uhd-tv-u8000h-4k-crystal-processor-4k-upscaling-q-symphonysamsung-tv-plus-secured-by-knox-ua65u8000huxeg-2026-model-samsung-mpg3930621.html"
   },
   {
-   "id": "jumia-p26",
+   "id": "jumia-p29",
    "title": "Samsung تلفزيون سامسونج 85 بوصة بمعالج كريستالي وشاشة ال اي دي بدقة 4K - رمادي ت",
    "cat": "electronics",
    "price": 52999.0,
@@ -275,7 +305,7 @@
    "link": "https://www.jumia.com.eg/ar/85-inch-tv-crystal-processor-4k-led-titan-gray-ua85u8000fuxeg-2025-model-samsung-mpg3949436.html"
   },
   {
-   "id": "jumia-p27",
+   "id": "jumia-p30",
    "title": "Samsung تلفزيون كريستال يو إتش دي الذكي يو 8000 إتش مقاس 50 بوصة بدقة 4كي مع تقن",
    "cat": "electronics",
    "price": 18099.0,
@@ -285,7 +315,7 @@
    "link": "https://www.jumia.com.eg/ar/50-inch-crystal-uhd-tv-50u8000h-4k-crystal-processor-4k-upscaling-q-symphonysamsung-tv-plus-secured-by-knox-ua50u8000huxeg-2026-model-samsung-mpg3971819.html"
   },
   {
-   "id": "jumia-p28",
+   "id": "jumia-p31",
    "title": "Samsung تلفزيون كريستال يو إتش دي الذكي يو 8000 إتش مقاس 55 بوصة بدقة 4كي مع تقن",
    "cat": "electronics",
    "price": 19999.0,
@@ -295,7 +325,7 @@
    "link": "https://www.jumia.com.eg/ar/55-inch-crystal-uhd-smart-tv-u8000h-with-4k-resolution-and-samsung-vision-ai-2026-samsung-mpg3930613.html"
   },
   {
-   "id": "jumia-p29",
+   "id": "jumia-p32",
    "title": "Samsung تلفزيون ذكي بشاشة ال اي دي مقاس 32 بوصة FHD مزود بجهاز ريسيفر مدمج من سا",
    "cat": "electronics",
    "price": 8399.0,
@@ -305,7 +335,7 @@
    "link": "https://www.jumia.com.eg/ar/32-inch-full-hd-smart-led-tv-with-built-in-receiver-black-ua32h5000fuxeg-2025-model-samsung-mpg3927715.html"
   },
   {
-   "id": "jumia-p30",
+   "id": "jumia-p33",
    "title": "Toshiba تلفزيون توشيبا الذكي 55 بوصة، شاشة LED بدقة 4K UHD مع جهاز استقبال مدمج ",
    "cat": "electronics",
    "price": 18599.0,
@@ -315,7 +345,157 @@
    "link": "https://www.jumia.com.eg/ar/toshiba-55-inch-smart-tv-4k-uhd-led-built-in-receiver-55c350rp-134929125.html"
   },
   {
-   "id": "jumia-p31",
+   "id": "jumia-p34",
+   "title": "حامل شاشة مثبت على الحائط مقاس 26-63 بوصة",
+   "cat": "electronics",
+   "price": 169.0,
+   "was": 250.0,
+   "disc": 32,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/90/4586431/1.jpg?5165",
+   "link": "https://www.jumia.com.eg/ar/generic-26-63-inch-wall-mounted-monitor-stand-134685409.html"
+  },
+  {
+   "id": "jumia-p35",
+   "title": "Evolve تلفزيون ايفولف 32 بوصة HD بدون إطار - VLD32NA",
+   "cat": "electronics",
+   "price": 4149.0,
+   "was": 5999.0,
+   "disc": 31,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/80/8739121/1.jpg?6195",
+   "link": "https://www.jumia.com.eg/ar/evolve-32-inch-hd-led-frameless-tv-vld32na-121937808.html"
+  },
+  {
+   "id": "jumia-p36",
+   "title": "Redwud Skyler Engineered Wood TV Entertainment Unit/TV Cabinet/TV Stand/Entertai",
+   "cat": "electronics",
+   "price": 761.0,
+   "was": 1108.0,
+   "disc": 31,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/78/9246431/1.jpg?7069",
+   "link": "https://www.jumia.com.eg/ar/skyler-engineered-wood-tv-entertainment-unittv-cabinettv-standentertainment-center-tabledisplay-storage-cabinet-rack-white-ideal-for-upto-52-generic-mpg3968996.html"
+  },
+  {
+   "id": "jumia-p37",
+   "title": "Colins بنطلون رجالي - Cerse Wash - أزرق",
+   "cat": "fashion",
+   "price": 319.0,
+   "was": 2499.0,
+   "disc": 87,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/49/7296431/1.jpg?0027",
+   "link": "https://www.jumia.com.eg/ar/colins-mens-pants-cerse-wash-blue-134692794.html"
+  },
+  {
+   "id": "jumia-p38",
+   "title": "Colins بنطلون رجالي - Aspen Wash - أسود",
+   "cat": "fashion",
+   "price": 319.0,
+   "was": 2299.0,
+   "disc": 86,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/11/8986431/1.jpg?9882",
+   "link": "https://www.jumia.com.eg/ar/colins-mens-pants-aspen-wash-black-134689811.html"
+  },
+  {
+   "id": "jumia-p39",
+   "title": "Defacto Man Casual T-Shirt - Black",
+   "cat": "fashion",
+   "price": 109.0,
+   "was": 799.0,
+   "disc": 86,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/03/0451031/1.jpg?1312",
+   "link": "https://www.jumia.com.eg/ar/defacto-man-casual-t-shirt-black-130154030.html"
+  },
+  {
+   "id": "jumia-p40",
+   "title": "Colins بنطلون رجالي - Madrid Wash - أسود",
+   "cat": "fashion",
+   "price": 319.0,
+   "was": 1799.0,
+   "disc": 82,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/50/6786431/1.jpg?0031",
+   "link": "https://www.jumia.com.eg/ar/colins-mens-pants-madrid-wash-black-134687605.html"
+  },
+  {
+   "id": "jumia-p41",
+   "title": "Colins بنطلون رجالي - Nova Wash - أسود",
+   "cat": "fashion",
+   "price": 319.0,
+   "was": 1799.0,
+   "disc": 82,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/83/7786431/1.jpg?0131",
+   "link": "https://www.jumia.com.eg/ar/colins-mens-pants-nova-wash-black-134687738.html"
+  },
+  {
+   "id": "jumia-p42",
+   "title": "Coup Men's CLASSIC SHIRT-WHITE",
+   "cat": "fashion",
+   "price": 199.0,
+   "was": 1000.0,
+   "disc": 80,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/47/0539431/1.jpg?0231",
+   "link": "https://www.jumia.com.eg/ar/coup-mens-classic-shirt-white-134935074.html"
+  },
+  {
+   "id": "jumia-p43",
+   "title": "Freska حذاء رجالي سهل الارتداء بتصميم شبكي كحلي",
+   "cat": "fashion",
+   "price": 159.0,
+   "was": 799.0,
+   "disc": 80,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/40/6780531/1.jpg?6859",
+   "link": "https://www.jumia.com.eg/ar/freska-mens-navy-slip-on-knit-trainers-135087604.html"
+  },
+  {
+   "id": "jumia-p44",
+   "title": "Freska حذاء رجالي سهل الارتداء بتصميم محبوك - رمادي",
+   "cat": "fashion",
+   "price": 159.0,
+   "was": 799.0,
+   "disc": 80,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/79/5780531/1.jpg?6879",
+   "link": "https://www.jumia.com.eg/ar/freska-mens-slip-on-knit-casual-sneakers-dark-grey-135087597.html"
+  },
+  {
+   "id": "jumia-p45",
+   "title": "Freska Boxy Puffer Jacket - Olive",
+   "cat": "fashion",
+   "price": 309.0,
+   "was": 1189.0,
+   "disc": 74,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/28/0162531/1.jpg?9118",
+   "link": "https://www.jumia.com.eg/ar/freska-boxy-puffer-jacket-olive-135261082.html"
+  },
+  {
+   "id": "jumia-p46",
+   "title": "قميص من الكتان - بيج",
+   "cat": "fashion",
+   "price": 251.2,
+   "was": 899.0,
+   "disc": 72,
+   "img": "https://eg.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/94/4754431/1.jpg?2118",
+   "link": "https://www.jumia.com.eg/ar/generic-linen-shirt-beige-134457449.html"
+  },
+  {
+   "id": "jumia-p47",
+   "title": "Colins تيشيرت بولو رجالي بكم قصير - كحلي",
+   "cat": "fashion",
+   "price": 289.0,
+   "was": 999.0,
+   "disc": 71,
+   "img": "https://eg.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/87/1296431/1.jpg?3945",
+   "link": "https://www.jumia.com.eg/ar/colins-mens-short-sleeve-polo-shirt-navy-134692178.html"
+  },
+  {
+   "id": "jumia-p48",
+   "title": "Freska Worldwide Studio Zip-Up Hoodie - Black",
+   "cat": "fashion",
+   "price": 189.0,
+   "was": 649.0,
+   "disc": 71,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/68/9062531/1.jpg?9127",
+   "link": "https://www.jumia.com.eg/ar/freska-worldwide-studio-zip-up-hoodie-black-135260986.html"
+  },
+  {
+   "id": "jumia-p49",
    "title": "قفازات بلاستيك للاستعمال مرة واحدة – 100 قطعة شفافة للاستخدام في المطبخ والتنظيف",
    "cat": "grocery",
    "price": 19.99,
@@ -325,7 +505,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-disposable-plastic-gloves-100-pieces-transparent-food-grade-kitchen-cleaning-gloves-134183955.html"
   },
   {
-   "id": "jumia-p32",
+   "id": "jumia-p50",
    "title": "عرض طه فرشاة بمقبض لتنظيف الاظافر واصابع القدم متعدد الاستخدام ١ قطعة",
    "cat": "grocery",
    "price": 11.89,
@@ -335,7 +515,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-taha-offer-a-brush-with-a-handle-for-cleaning-nails-and-toes-1-piece-32103084.html"
   },
   {
-   "id": "jumia-p33",
+   "id": "jumia-p51",
    "title": "فوط مطبخ ميكروفايبر 5 قطع - امتصاص عالي وتجفيف سريع",
    "cat": "grocery",
    "price": 28.99,
@@ -345,7 +525,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-microfiber-kitchen-dish-towels-set-of-5-ultra-absorbent-cleaning-cloths-for-dishes-glass-countertops-household-cleaning-134636522.html"
   },
   {
-   "id": "jumia-p34",
+   "id": "jumia-p52",
    "title": "غطاء مرحاض للسفر 10 قطع – أغطية حماية للمرحاض مقاومة للماء للاستخدام مرة واحدة، ",
    "cat": "grocery",
    "price": 22.0,
@@ -355,7 +535,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-disposable-toilet-seat-cover-10pcs-waterproof-portable-travel-toilet-protector-134534187.html"
   },
   {
-   "id": "jumia-p35",
+   "id": "jumia-p53",
    "title": "قفازات مطاطية متعددة الاستخدامات طويلة غير قابلة للانزلاق ومقاومة للقطع من طه",
    "cat": "grocery",
    "price": 49.98,
@@ -365,7 +545,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-taha-offer-long-non-slip-cut-resistant-rubber-multi-purpose-glove-121408241.html"
   },
   {
-   "id": "jumia-p36",
+   "id": "jumia-p54",
    "title": "فوطة مطبخ بديلة لسلكة المواعين من طه - تنظيف آمن وفعال للأواني والسطوح",
    "cat": "grocery",
    "price": 14.28,
@@ -375,7 +555,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-taha-offer-kitchen-towel-replacement-for-dishcloths-1-piece-104460271.html"
   },
   {
-   "id": "jumia-p37",
+   "id": "jumia-p55",
    "title": "أكياس لتغطية الطعام داخل وخارج الثلاجة - 100 قطعة",
    "cat": "grocery",
    "price": 29.0,
@@ -385,7 +565,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-bags-to-cover-food-outside-and-inside-the-refrigerator-100-pieces-103673297.html"
   },
   {
-   "id": "jumia-p38",
+   "id": "jumia-p56",
    "title": "نونية بلاستيكية للأطفال بتصميم جذاب وآمن، تشجع طفلك على استخدامها بنفسك.",
    "cat": "grocery",
    "price": 80.1,
@@ -395,7 +575,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-baby-plastic-potty-with-attractive-and-safe-design-encourage-baby-to-use-the-potty-by-yourself-134333696.html"
   },
   {
-   "id": "jumia-p39",
+   "id": "jumia-p57",
    "title": "غطاء مقعد المرحاض للسفر من طه - 10 قطع",
    "cat": "grocery",
    "price": 21.98,
@@ -405,97 +585,157 @@
    "link": "https://www.jumia.com.eg/ar/generic-taha-offer-disposable-travel-toilet-seat-cover-pack-of-10-130235345.html"
   },
   {
-   "id": "jumia-p40",
-   "title": "Kitchen Line موقد دومينو الكهربائي المدمج 30 سم، 2 موقد كهربائي، ستانلس ستيل، إش",
-   "cat": "home",
-   "price": 5799.0,
-   "was": 16999.0,
-   "disc": 66,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/03/9695331/1.jpg?1287",
-   "link": "https://www.jumia.com.eg/ar/kitchen-line-domino-built-in-electric-hob-30-cm-2-electric-plates-stainless-steel-auto-ignition-full-safety-zp.dn2003made-in-italy-133596930.html"
+   "id": "jumia-p58",
+   "title": "أكياس تغليف الطعام - 80 قطعة للحفاظ على وجباتك طازجة وآمنة",
+   "cat": "grocery",
+   "price": 29.0,
+   "was": 75.0,
+   "disc": 61,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/44/2800031/1.jpg?8343",
+   "link": "https://www.jumia.com.eg/ar/generic-food-cover-bags-80-pieces-to-keep-your-meals-fresh-and-safe-130008244.html"
   },
   {
-   "id": "jumia-p41",
-   "title": "Hans موقد غاز بلت إن 90 سم - منطقة طهي Maxi+ FullZone - 5 مناطق طهي - شعلة Wok D",
-   "cat": "home",
-   "price": 12949.0,
-   "was": 29999.0,
-   "disc": 57,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/31/9422531/1.jpg?1675",
-   "link": "https://www.jumia.com.eg/ar/hans-built-in-gas-hob-90cm-maxifullzone-cooking-area-5cooking-zones-4.0-kw-dualcrown-sabaf-wok-burner-italian-sabaf-gas-valves-aisi-304-stainless-steel-instantflame-auto-ignition-full-gas-safety-ffd-cast-iron-pan-supports-lamy-9k4gw-x-sfturkey-135224913.html"
-  },
-  {
-   "id": "jumia-p42",
-   "title": "Techno Fire استمتع بمزايا طباخ تكنوفاير 4 شعلات مع تصميم عصري وأداء قوي.",
-   "cat": "home",
-   "price": 4750.0,
-   "was": 9898.9,
-   "disc": 52,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/59/8055331/1.jpg?3225",
-   "link": "https://www.jumia.com.eg/ar/techno-fire-cooker-4-burners-60x60-cm-tf-21-ss-fully-stainless.-133550895.html"
-  },
-  {
-   "id": "jumia-p43",
-   "title": "Zanussi موقد غاز، 60 سم، 4 شعلات، ستانلس ستيل - ZCG622A6XB",
-   "cat": "home",
-   "price": 10500.0,
-   "was": 20000.0,
+   "id": "jumia-p59",
+   "title": "Arsuxeo بيانو إلكتروني للأطفال من أرسوكسيو، 37 مفتاحًا، لعبة تعليمية محمولة، آلة",
+   "cat": "grocery",
+   "price": 620.0,
+   "was": 1200.0,
    "disc": 48,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/28/8737431/1.jpg?7432",
-   "link": "https://www.jumia.com.eg/ar/zanussi-gas-cooker-60-cm-4-burners-stainless-steel-zcg622a6xb-134737882.html"
+   "img": "https://eg.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/16/7898331/1.jpg?6075",
+   "link": "https://www.jumia.com.eg/ar/arsuxeo-37-key-childrens-electronic-piano-keyboard-portable-educational-toy-musical-instrument-organ-childrens-christmas-gift-133898761.html"
   },
   {
-   "id": "jumia-p44",
-   "title": "Fresh بوتجاز شعلة 60*90 اسود سطح ستالس جامبو ستار امان",
-   "cat": "home",
-   "price": 11085.0,
-   "was": 20000.0,
-   "disc": 45,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/48/1214431/1.jpg?2495",
-   "link": "https://www.jumia.com.eg/ar/fresh-5-burner-gas-cooker-6090-cm-black-stainless-steel-surface-jumbo-star-safety-features-oven-and-grill.500020798-134412184.html"
+   "id": "jumia-p60",
+   "title": "Bragg خل التفاح العضوي 473 مل - غير مفلتر - بالأمهات",
+   "cat": "grocery",
+   "price": 436.0,
+   "was": 800.0,
+   "disc": 46,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/74/1373431/1.jpg?9541",
+   "link": "https://www.jumia.com.eg/ar/bragg-organic-apple-cider-vinegar-473-ml-unfiltered-with-the-mothers-134373147.html"
   },
   {
-   "id": "jumia-p45",
-   "title": "Femas بوتاجاز بلت إن كهربائي سيراميك مقاس 90 سم - سطح زجاج أسود - مناطق طهي متعد",
+   "id": "jumia-p61",
+   "title": "شماعة لاصقه دابل فيس - هوك شفاف دابل فيس - قطعه",
    "cat": "home",
-   "price": 12999.0,
-   "was": 22999.0,
-   "disc": 44,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/32/0146431/1.jpg?9687",
-   "link": "https://www.jumia.com.eg/ar/femas-built-in-electric-ceramic-hob-90cm-black-glass-surface-multi-cooking-zones-smart-touch-control-panel-safety-lock-system-easy-cleaning-design-modern-built-in-cooker-for-contemporary-kitchens-high-performance-electric-hob-ms293-134641023.html"
+   "price": 6.99,
+   "was": 60.0,
+   "disc": 88,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/25/7485431/1.jpg?6093",
+   "link": "https://www.jumia.com.eg/ar/generic-flexible-double-sided-standard-hangers-transparent-hook-rack-134584752.html"
   },
   {
-   "id": "jumia-p46",
-   "title": "أداة صنع رغوة الحليب اليدوية الكهربائية القابلة للشحن",
+   "id": "jumia-p62",
+   "title": "Mac Carpet HD Kitchen Rug Size : 100x150 Cm",
    "cat": "home",
-   "price": 184.5,
-   "was": 320.0,
-   "disc": 42,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/33/1602531/1.jpg?4268",
-   "link": "https://www.jumia.com.eg/ar/generic-electric-handheld-usb-coffee-135206133.html"
+   "price": 154.0,
+   "was": 1000.0,
+   "disc": 85,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/55/1260531/1.jpg?2800",
+   "link": "https://www.jumia.com.eg/ar/mac-carpet-hd-kitchen-rug-size-100x150-cm-135062155.html"
   },
   {
-   "id": "jumia-p47",
-   "title": "BLACK+DECKER طباخة أرز بسعة 2.8 لتر، 1100 واط - أبيض - (RC2850-B5) مع صينية بخار",
+   "id": "jumia-p63",
+   "title": "100 كيس لحفظ الطعام قابلة لإعادة الاستخدام – أكياس حفظ مرنة مقاومة للتسرب لتخزين",
    "cat": "home",
-   "price": 2999.0,
-   "was": 5000.0,
+   "price": 29.0,
+   "was": 149.0,
+   "disc": 81,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/13/9639331/1.jpg?9032",
+   "link": "https://www.jumia.com.eg/ar/generic-100-pcs-reusable-food-storage-bags-flexible-leak-proof-food-saver-bags-for-kitchen-refrigerator-travel-133936931.html"
+  },
+  {
+   "id": "jumia-p64",
+   "title": "Max Plast زجاجة مياه سعة 650 مل – قارورة رياضية خالية مانعة للتسريب للرياضة والس",
+   "cat": "home",
+   "price": 45.0,
+   "was": 200.0,
+   "disc": 78,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/50/8302431/1.jpg?3910",
+   "link": "https://www.jumia.com.eg/ar/max-plast-carbon-water-bottle-650ml-bpa-free-sports-water-bottle-leakproof-portable-drinking-bottle-for-gym-travel-daily-use-134203805.html"
+  },
+  {
+   "id": "jumia-p65",
+   "title": "طقم فوط مطبخ مايكروفايبر فائقة الامتصاص 5 قطع – ناعمة وسريعة الجفاف – للتجفيف وا",
+   "cat": "home",
+   "price": 29.0,
+   "was": 99.0,
+   "disc": 71,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/56/6591531/1.jpg?6624",
+   "link": "https://www.jumia.com.eg/ar/generic-5-piece-super-absorbent-microfiber-kitchen-towels-set-soft-quick-drying-for-drying-and-cleaning-135195665.html"
+  },
+  {
+   "id": "jumia-p66",
+   "title": "Max Plast زجاجة ماء 600 مل – محكمة الإغلاق، قابلة للحمل لممارسة الرياضة والسفر",
+   "cat": "home",
+   "price": 49.99,
+   "was": 150.0,
+   "disc": 67,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/35/5422431/1.jpg?2985",
+   "link": "https://www.jumia.com.eg/ar/max-plast-water-bottle-aqua-600ml-bpa-free-leakproof-portable-sports-bottle-134224553.html"
+  },
+  {
+   "id": "jumia-p67",
+   "title": "مجموعة شاليمو من الفولاذ المقاوم للصدأ الفضي – 4 شفاطات قابلة لإعادة الاستخدام م",
+   "cat": "home",
+   "price": 39.9,
+   "was": 120.0,
+   "disc": 67,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/23/2248331/1.jpg?1856",
+   "link": "https://www.jumia.com.eg/ar/generic-silver-stainless-steel-shalimo-set-4-reusable-straws-with-cleaning-brush-eco-friendly-metal-drinking-straws-for-juice-coffee-smoothies-133842232.html"
+  },
+  {
+   "id": "jumia-p68",
+   "title": "ميزان مطبخ رقمي إلكتروني بدقة 1 جرام وحمولة 10 كيلو، ميزان طعام من الستانلس ستيل",
+   "cat": "home",
+   "price": 335.75,
+   "was": 950.0,
+   "disc": 65,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/66/0430531/1.jpg?6514",
+   "link": "https://www.jumia.com.eg/ar/generic-digital-kitchen-scale-stainless-steel-platform-10-kg-capacity-1g-accuracy-lcd-display-multiple-unit-conversion-135034066.html"
+  },
+  {
+   "id": "jumia-p69",
+   "title": "مصفاة عميقة من الفولاذ المقاوم للصدأ من طه أوفر - الحجم 16 - قطعة واحدة",
+   "cat": "home",
+   "price": 30.78,
+   "was": 83.97,
+   "disc": 63,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/31/847762/1.jpg?8396",
+   "link": "https://www.jumia.com.eg/ar/stainless-steel-deep-fry-strainer-size-16-cm-generic-mpg871310.html"
+  },
+  {
+   "id": "jumia-p70",
+   "title": "Daewoo مروحة دايو الكترونيكس استاند 16 بوصة بالريموت اسود - DF40-13SR",
+   "cat": "home",
+   "price": 1915.0,
+   "was": 3699.0,
+   "disc": 48,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/08/478744/1.jpg?9432",
+   "link": "https://www.jumia.com.eg/ar/electronics-16-inch-stand-fan-with-remote-black-df40-13sr-daewoo-mpg3526793.html"
+  },
+  {
+   "id": "jumia-p71",
+   "title": "شنط تخزين كبيرة جدا تحت السرير من 3 قطع سعة 180 لتر منظمة متحركة قماش اوكسفورد 6",
+   "cat": "home",
+   "price": 159.0,
+   "was": 278.2,
+   "disc": 43,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/86/0126431/1.jpg?8422",
+   "link": "https://www.jumia.com.eg/ar/generic-3-pack-180l-extra-large-under-bed-storage-bags-thickened-sturdy-600d-oxford-moving-organizer-bags-waterproof-heavy-duty-foldable-portable-bag-for-duvet-blankets-clothes-bedding-travel-134621068.html"
+  },
+  {
+   "id": "jumia-p72",
+   "title": "Daewoo مروحة دايو الكهربائية 16 بوصة مع جهاز تحكم عن بعد - DF40-12SR",
+   "cat": "home",
+   "price": 2399.0,
+   "was": 3999.0,
    "disc": 40,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/80/9601531/1.jpg?6626",
-   "link": "https://www.jumia.com.eg/ar/blackdecker-2.8l-rice-cooker-1100w-white-rc2850-b5-with-steam-tray-135106908.html"
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/28/478744/1.jpg?9432",
+   "link": "https://www.jumia.com.eg/ar/electronics-16-inch-stand-fan-with-remote-white-df40-12sr-daewoo-mpg3532780.html"
   },
   {
-   "id": "jumia-p48",
-   "title": "Zanussi بوتجاز - 5 شعلة - 90 سم غاز ZCG922A6XA - زانوسي",
-   "cat": "home",
-   "price": 14400.0,
-   "was": 21998.9,
-   "disc": 35,
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/94/587773/1.jpg?7846",
-   "link": "https://www.jumia.com.eg/ar/zanussi-zcg922a6xa-freestanding-gas-cooker-90-cm-5-burners-37778549.html"
-  },
-  {
-   "id": "jumia-p49",
+   "id": "jumia-p73",
    "title": "عرض طه قفل ثلاجة آمن للأطفال لقفل الأدراج والخزائن، قطعة واحدة",
    "cat": "kids",
    "price": 71.24,
@@ -505,7 +745,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-taha-offer-child-safe-refrigerator-lock-for-locking-drawers-and-cabinets-1-piece-133861399.html"
   },
   {
-   "id": "jumia-p50",
+   "id": "jumia-p74",
    "title": "Caesar بنطلون واسع الساقين للأولاد من ماركة سيزار مصنوع من قماش هاشيرا.",
    "cat": "kids",
    "price": 280.0,
@@ -515,7 +755,7 @@
    "link": "https://www.jumia.com.eg/ar/caesar-boys-wide-leg-trousers-in-hashira-fabric.-134795037.html"
   },
   {
-   "id": "jumia-p51",
+   "id": "jumia-p75",
    "title": "Andora جاكيت أندورا مبطن بسحاب للأولاد - أسود",
    "cat": "kids",
    "price": 399.0,
@@ -525,7 +765,7 @@
    "link": "https://www.jumia.com.eg/ar/andora-padded-zipped-boys-jacket-black-133774245.html"
   },
   {
-   "id": "jumia-p52",
+   "id": "jumia-p76",
    "title": "Kamena شامبو كامين للأطفال برائحة خفيفة - 400 مل",
    "cat": "kids",
    "price": 74.0,
@@ -535,7 +775,7 @@
    "link": "https://www.jumia.com.eg/ar/kamena-kids-shampoo-with-soft-scent-400-ml-129245972.html"
   },
   {
-   "id": "jumia-p53",
+   "id": "jumia-p77",
    "title": "Andora بيجاما بناتي من أندورا، بجيوب أمامية على شكل الكنغر، سهلة الارتداء، بغطاء",
    "cat": "kids",
    "price": 424.0,
@@ -545,7 +785,7 @@
    "link": "https://www.jumia.com.eg/ar/andora-kangaroo-pockets-slip-on-fur-hooded-girls-pajama-beige-134833018.html"
   },
   {
-   "id": "jumia-p54",
+   "id": "jumia-p78",
    "title": "Cottonil طقم (3) بوكسر للأولاد من كوتونييل",
    "cat": "kids",
    "price": 189.0,
@@ -555,7 +795,7 @@
    "link": "https://www.jumia.com.eg/ar/cottonil-set-of-3-boxer-boys-45075758.html"
   },
   {
-   "id": "jumia-p55",
+   "id": "jumia-p79",
    "title": "Andora جاكيت بناتي كاروه بالهود - بينك",
    "cat": "kids",
    "price": 449.0,
@@ -565,7 +805,7 @@
    "link": "https://www.jumia.com.eg/ar/andora-full-zipper-closure-hooded-pump-jacket-pink-133934567.html"
   },
   {
-   "id": "jumia-p56",
+   "id": "jumia-p80",
    "title": "Andora جاكيت أندورا بكعب عالٍ وغطاء رأس وإغلاق بسحاب - بيج فاتح",
    "cat": "kids",
    "price": 449.0,
@@ -575,7 +815,7 @@
    "link": "https://www.jumia.com.eg/ar/andora-zipper-closure-hooded-pump-jacket-light-beige-134415986.html"
   },
   {
-   "id": "jumia-p57",
+   "id": "jumia-p81",
    "title": "Capixy كابيكسى ادفانس ريبير كونديشينر",
    "cat": "kids",
    "price": 175.0,
@@ -585,7 +825,37 @@
    "link": "https://www.jumia.com.eg/ar/capixy-advance-repair-conditioner-250ml-134894472.html"
   },
   {
-   "id": "jumia-p58",
+   "id": "jumia-p82",
+   "title": "Capixy بلسم كابيكسي المضاد للقشرة",
+   "cat": "kids",
+   "price": 175.0,
+   "was": 350.0,
+   "disc": 50,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/91/7498431/1.jpg?1614",
+   "link": "https://www.jumia.com.eg/ar/capixy-anti-dandruff-hair-conditioner-134894719.html"
+  },
+  {
+   "id": "jumia-p83",
+   "title": "Capixy سيروم الشعر 120 مل",
+   "cat": "kids",
+   "price": 237.5,
+   "was": 475.0,
+   "disc": 50,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/14/8381331/1.jpg?9863",
+   "link": "https://www.jumia.com.eg/ar/capixy-hair-serum-120ml-133183841.html"
+  },
+  {
+   "id": "jumia-p84",
+   "title": "كرسي سلم للمرحاض للأطفال الصغار",
+   "cat": "kids",
+   "price": 186.0,
+   "was": 350.0,
+   "disc": 47,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/36/3073431/1.jpg?8627",
+   "link": "https://www.jumia.com.eg/ar/generic-ladderforchildtoddlertoiletchair-134370363.html"
+  },
+  {
+   "id": "jumia-p85",
    "title": "كشاف رأس محمول للطوارئ بمغناطيس جانبى - عالى السطوع مقاوم للماء - للصيد والتخييم",
    "cat": "sports",
    "price": 49.99,
@@ -595,7 +865,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-rechargeable-headlight-high-brightness-waterproof-23832802.html"
   },
   {
-   "id": "jumia-p59",
+   "id": "jumia-p86",
    "title": "مجموعة أحزمة مقاومة للتمارين الرياضية (5 قطع) - أنابيب لياقة بدنية لتدريبات القو",
    "cat": "sports",
    "price": 269.1,
@@ -605,7 +875,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-exercise-resistance-bands-set-5pcs-strength-training-fitness-tubes-tension-bands-with-handles-door-anchor-ankle-straps-carry-bag-workout-guides-and-band-guard-equipment-for-men-and-women-135290237.html"
   },
   {
-   "id": "jumia-p60",
+   "id": "jumia-p87",
    "title": "Nike حذاء نايكي دبليو أبليفت إس سي الرياضي - أنثراسيت أسود - أسود",
    "cat": "sports",
    "price": 2140.99,
@@ -615,7 +885,7 @@
    "link": "https://www.jumia.com.eg/ar/nike-w-uplift-sc-sportswear-shoes-anthraciteblack-black-134056645.html"
   },
   {
-   "id": "jumia-p61",
+   "id": "jumia-p88",
    "title": "Exercise Resistance Bands Set 5pcs Strength Training Fitness Tubes Tension Bands",
    "cat": "sports",
    "price": 278.0,
@@ -625,7 +895,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-exercise-resistance-bands-set-5pcs-strength-training-fitness-tubes-tension-bands-with-handles-door-anchor-ankle-straps-carry-bag-workout-guides-and-band-guard-equipment-for-men-and-women-135271186.html"
   },
   {
-   "id": "jumia-p62",
+   "id": "jumia-p89",
    "title": "Activ زجاجة مياه سكاي ٥٠٠ مل - أزرق سماوي",
    "cat": "sports",
    "price": 340.0,
@@ -635,7 +905,7 @@
    "link": "https://www.jumia.com.eg/ar/activ-sky-water-bottle-500-ml-sky-blue-133643225.html"
   },
   {
-   "id": "jumia-p63",
+   "id": "jumia-p90",
    "title": "خطافات رفع الأثقال (قطعتان) - أحزمة معصم مُطوّرة شديدة التحمل لرفع الأثقال، ورفع",
    "cat": "sports",
    "price": 145.0,
@@ -645,7 +915,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-2-pcs-weight-lifting-hooks-upgraded-heavy-duty-wrist-straps-for-weightlifting-powerlifting-pull-up-bar-powerlifting-gym-fitness-training-alternative-134634978.html"
   },
   {
-   "id": "jumia-p64",
+   "id": "jumia-p91",
    "title": "حقيبة السباحة والتدريب الرياضي ضد الماء - فويا - اسود",
    "cat": "sports",
    "price": 269.0,
@@ -655,7 +925,7 @@
    "link": "https://www.jumia.com.eg/ar/generic-voya-mesh-large-swimming-bag-black-135252436.html"
   },
   {
-   "id": "jumia-p65",
+   "id": "jumia-p92",
    "title": "American Tourister OLLIE Backpack",
    "cat": "sports",
    "price": 899.0,
@@ -665,7 +935,7 @@
    "link": "https://www.jumia.com.eg/ar/american-tourister-ollie-backpack-135308067.html"
   },
   {
-   "id": "jumia-p66",
+   "id": "jumia-p93",
    "title": "American Tourister MATE+ Backpack",
    "cat": "sports",
    "price": 832.0,
@@ -673,6 +943,36 @@
    "disc": 62,
    "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/63/1803531/1.jpg?3216",
    "link": "https://www.jumia.com.eg/ar/american-tourister-mate-backpack-135308136.html"
+  },
+  {
+   "id": "jumia-p94",
+   "title": "حل مشكلة انسكاب المياه مع سدادة قارورة سيليكون - منتجع القارورة المانعة للتسرب -",
+   "cat": "sports",
+   "price": 38.99,
+   "was": 100.0,
+   "disc": 61,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/59/3313431/1.jpg?5491",
+   "link": "https://www.jumia.com.eg/ar/generic-solve-water-spill-problem-with-silicone-bottle-stopper-leak-proof-bottle-spa-stop-digging-for-water-bottle-seals-leak-proof-flask-134313395.html"
+  },
+  {
+   "id": "jumia-p95",
+   "title": "Activ Swimming Board Blue and Red",
+   "cat": "sports",
+   "price": 159.0,
+   "was": 399.0,
+   "disc": 60,
+   "img": "https://eg.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/68/3907131/1.jpg?6785",
+   "link": "https://www.jumia.com.eg/ar/activ-swimming-board-blue-and-red-131709386.html"
+  },
+  {
+   "id": "jumia-p96",
+   "title": "Nike nike air zoom vomero 16-41-grey 41",
+   "cat": "sports",
+   "price": 2470.99,
+   "was": 5684.0,
+   "disc": 57,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/64/1573431/1.jpg?5006",
+   "link": "https://www.jumia.com.eg/ar/nike-nike-air-zoom-vomero-16-41-grey-41-134375146.html"
   }
  ]
 }
