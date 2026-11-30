@@ -149,3 +149,10 @@ body.dk footer,body.dk .nt{color:#8e8e98}body.dk .modal>div{background:#1a1a1f;c
 .spk{margin:2px 0 4px;padding:10px 12px;border-radius:14px;background:#8881}.spk b{font-size:12.5px}.spk svg{display:block;width:100%;height:46px;margin-top:4px}.spk small{color:var(--mu);font-size:11.5px}
 
 .hsig{margin:22px 18px 18px;opacity:.55;color:#ff8a3d;text-align:center;direction:ltr}.hsig path{stroke-dasharray:1;stroke-dashoffset:0}#dr.show .hsig path{animation:hsd 1.6s ease-out both}#dr.show .hsig path+path{animation-delay:.5s}@keyframes hsd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+#dch{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none}#dch::-webkit-scrollbar{display:none}
+#dch button{flex:none;border:1px solid rgba(255,106,0,.35);background:transparent;color:inherit;border-radius:999px;padding:6px 13px;font:600 12.5px/1 inherit;font-family:inherit}
+#dch button.on{background:linear-gradient(135deg,#ff8a3d,#ff5a00);color:#fff;border-color:transparent}
+#dab{margin:0 16px 10px;display:grid;gap:8px}#dab>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;font-size:13.5px;font-weight:600}
+#dab .dr1{background:linear-gradient(135deg,#ff8a3d,#ff5a00);color:#fff}#dab .dr2{background:rgba(255,106,0,.1);border:1px dashed rgba(255,106,0,.45)}
+#dab button{border:0;border-radius:10px;padding:7px 13px;font:700 12.5px inherit;font-family:inherit;background:#fff;color:#e24e00}
