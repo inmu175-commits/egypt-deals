@@ -86,11 +86,16 @@ $('ssend').onclick=async()=>{const m=$('smg').value.trim();if(m.length<3){$('sre
 setInterval(()=>{if(ALL.some(x=>x.exp))draw()},60000);
 $('more').onclick=()=>{n+=BATCH;draw()};
 $('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();n=BATCH;draw()};
-async function load(bust){const q=bust?'?v='+Date.now():'';
- const ix=await fetch('data/index.json'+q,{cache:'no-store'}).then(r=>r.json());
+let SPLT=0;function hideSpl(){const s=$('spl');if(!s||s.dataset.h)return;s.dataset.h=1;setTimeout(()=>{s.style.animation='splo .28s ease forwards';setTimeout(()=>s.remove(),320)},Math.max(0,420-performance.now()))}
+async function getData(bust){const q=bust?'?v='+Date.now():'',o=bust?{cache:'no-store'}:{};
+ const ix=await fetch('data/index.json'+q,o).then(r=>r.json());
+ const S0=ix.stores||[];
+ const [res,cj]=await Promise.all([Promise.all(S0.map(s=>fetch(s.file+q,o).then(r=>r.json()).catch(()=>({items:[]})))),fetch('data/coupons.json'+q,o).then(r=>r.json()).catch(()=>null)]);
+ return {ix,res,cj}}
+async function load(bust){const d=await getData(bust);try{localStorage.setItem('fc',JSON.stringify(d))}catch(e){}build(d)}
+function build(d){const q='';const ix=d.ix,res=d.res;
  C=ix.categories;S=ix.stores;UPD=ix.updated||'';CFG=ix.support||{};if(!/^https:\/\/script\.google\.com\/macros\/s\//.test(CFG.endpoint||''))CFG={};
  $('soc').innerHTML=(ix.social||[]).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="background:${esc(s.color||'#555')}"><i>${esc(s.icon||'')}</i>${esc(s.name)}</a>`).join('');
- const res=await Promise.all(S.map(s=>fetch(s.file+q,{cache:'no-store'}).then(r=>r.json()).catch(()=>({items:[]}))));
  const out=[],seen=new Set();
  res.forEach((r,i)=>{const s=S[i];(Array.isArray(r.items)?r.items:[]).slice(0,500).forEach(x0=>{const x=clean(x0);if(!x||!x.id||seen.has(x.id))return;seen.add(x.id);
   const link=x.link||'';
@@ -101,17 +106,19 @@ async function load(bust){const q=bust?'?v='+Date.now():'';
  if(SEEN){out.forEach(x=>{if(!SEEN.includes(x.id))NEWIDS.add(x.id);const h=PH[x.id];if(x.price!==null&&h&&h<x.price===false&&h>x.price)DROPS.add(x.id)})}
  if(NEWIDS.size>out.length*0.6)NEWIDS.clear();
  out.forEach(x=>{if(x.price!==null)PH[x.id]=x.price});localStorage.setItem('ph',JSON.stringify(PH));localStorage.setItem('seen',JSON.stringify(out.map(x=>x.id)));
- try{const cj=await fetch('data/coupons.json'+q,{cache:'no-store'}).then(r=>r.json());COUP=(Array.isArray(cj.coupons)?cj.coupons:[]).slice(0,100).map(c=>({id:String(c.id||'').slice(0,40),store:String(c.store||'').slice(0,20),code:String(c.code||'').slice(0,40),title:String(c.title||'').slice(0,100),desc:String(c.desc||'').slice(0,300),expires:c.expires?String(c.expires).slice(0,30):'',link:/^https:\/\/(t\.me\/|www\.facebook\.com\/|egyptdealsguide\.blogspot\.com)/.test(c.link||'')||okLink(c.link)?String(c.link):''})).filter(c=>c.code)}catch(e){COUP=[]}
- ALL=out;if(store!=='all'&&!S.some(s=>s.id===store))store='all';draw()}
+ try{const cj=d.cj;COUP=(Array.isArray(cj.coupons)?cj.coupons:[]).slice(0,100).map(c=>({id:String(c.id||'').slice(0,40),store:String(c.store||'').slice(0,20),code:String(c.code||'').slice(0,40),title:String(c.title||'').slice(0,100),desc:String(c.desc||'').slice(0,300),expires:c.expires?String(c.expires).slice(0,30):'',link:/^https:\/\/(t\.me\/|www\.facebook\.com\/|egyptdealsguide\.blogspot\.com)/.test(c.link||'')||okLink(c.link)?String(c.link):''})).filter(c=>c.code)}catch(e){COUP=[]}
+ ALL=out;if(store!=='all'&&!S.some(s=>s.id===store))store='all';draw();hideSpl()}
 let busy=false;async function refresh(){if(busy)return;busy=true;const p=$('ptr');p.style.top='12px';p.classList.add('spin');$('rf').classList.add('ld');
  try{if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}await load(true)}catch(e){}
  p.classList.remove('spin');p.style.top='-50px';$('rf').classList.remove('ld');busy=false}
 let y0=null;addEventListener('touchstart',e=>{y0=(scrollY<=0&&!$('dr').classList.contains('show'))?e.touches[0].clientY:null},{passive:true});
 addEventListener('touchmove',e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;if(d>0)$('ptr').style.top=Math.min(d/2,60)-40+'px'},{passive:true});
 addEventListener('touchend',e=>{if(y0===null)return;const d=e.changedTouches[0].clientY-y0;y0=null;if(d>110)refresh();else $('ptr').style.top='-50px'});
-ui();load(false).catch(()=>{});
+ui();(function(){let c=null,cs='';try{cs=localStorage.getItem('fc')||'';c=cs?JSON.parse(cs):null}catch(e){c=null}
+ if(c&&c.ix&&c.res){try{build(c)}catch(e){c=null}}
+ getData(false).then(d=>{const ns=JSON.stringify(d);if(!c||ns!==cs){try{localStorage.setItem('fc',ns)}catch(e){}build(d)}}).catch(()=>{if(!c)hideSpl()})})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-addEventListener('load',()=>setTimeout(()=>{const s=document.getElementById('spl');if(s)s.remove()},1900));
+setTimeout(()=>{const s=document.getElementById('spl');if(s)s.remove()},4500);
 
 $('so').onchange=e=>{SORT=e.target.value;n=BATCH;draw()};$('mp').oninput=e=>{MAXP=Number(e.target.value)||0;n=BATCH;draw()};
 if(!localStorage.getItem('ob')){$('ob').classList.add('show');$('obg').onclick=()=>{localStorage.setItem('ob','1');$('ob').classList.remove('show')}}
