@@ -104,7 +104,9 @@ const day=()=>new Date().toISOString().slice(0,10);
 function record(){if(!ALL.length)return;const d=day();let ch=false;ALL.forEach(x=>{if(x.price===null)return;const a=H[x.id]||(H[x.id]=[]);const last=a[a.length-1];if(!last||last[0]!==d){a.push([d,x.price]);if(a.length>30)a.shift();ch=true}else if(last[1]!==x.price){last[1]=x.price;ch=true}});
  if(ch){const ks=Object.keys(H);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>delete H[k]);try{localStorage.setItem(KEY,JSON.stringify(H))}catch(e){}}}
 const od3=draw;draw=function(){od3();record()};record();
-function spark(id){const a=H[id]||[];const tx=LG==='en'?{t:'Price history (this device)',s:'Tracking started. A chart appears after the price is seen on 2 different days.',lo:'Lowest seen ',now:'Now '}:{t:'تاريخ السعر (على جهازك)',s:'بدأنا نتابع السعر. الرسم هيظهر بعد ما نشوفه في يومين مختلفين.',lo:'أقل سعر شفناه ',now:'دلوقتي '};
+let RH={};try{fetch('data/history.json?v='+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.h)RH=j.h}).catch(()=>{})}catch(e){}
+function merged(id){const m={};(H[id]||[]).forEach(p=>m[p[0]]=p[1]);(RH[id]||[]).forEach(p=>m[p[0]]=p[1]);return Object.keys(m).sort().slice(-30).map(k=>[k,m[k]])}
+function spark(id){const a=merged(id);const tx=LG==='en'?{t:'Price history',s:'Tracking started. A chart appears after the price is seen on 2 different days.',lo:'Lowest seen ',now:'Now '}:{t:'تاريخ السعر',s:'بدأنا نتابع السعر. الرسم هيظهر بعد ما نشوفه في يومين مختلفين.',lo:'أقل سعر شفناه ',now:'دلوقتي '};
  if(a.length<2)return `<div class="spk"><b>${tx.t}</b><br><small>${tx.s}</small></div>`;
  const ps=a.map(p=>p[1]),mn=Math.min(...ps),mx=Math.max(...ps),r=mx-mn||1,W=300,Hh=44;
  const pts=ps.map((p,i)=>[(i/(ps.length-1))*W,Hh-4-((p-mn)/r)*(Hh-10)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
