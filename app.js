@@ -1,55 +1,100 @@
 
-const OKH=/^(jmia\.io|(www\.)?jumia\.com\.eg|(www\.)?amazon\.eg|amzn\.to|(www\.)?noon\.com|(www\.)?temu\.com|(www\.)?aliexpress\.com|s\.click\.aliexpress\.com|a\.aliexpress\.com)$/i;
+const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com))$/i;
 const OKI=/^https:\/\//i;
 function okLink(u){try{const x=new URL(u);return x.protocol==='https:'&&OKH.test(x.hostname)}catch(e){return false}}
-function clean(x){if(!x||typeof x!=='object')return null;const p=Number(x.price);if(!isFinite(p)||p<=0||p>1e7)return null;
+function clean(x){if(!x||typeof x!=='object')return null;let p=(x.price===null||x.price===undefined||x.price==='')?null:Number(x.price);if(p!==null&&(!isFinite(p)||p<=0||p>1e7))p=null;
  if(!okLink(x.link)||!OKI.test(String(x.img||'')))return null;
- const w=Number(x.was),d=Number(x.disc);
- return {id:String(x.id||'').slice(0,60),title:String(x.title||'').slice(0,200),cat:String(x.cat||'other').slice(0,20),price:p,was:isFinite(w)&&w>0?w:null,disc:isFinite(d)&&d>0&&d<100?Math.round(d):null,cur:['ج.م','$','EGP','USD'].includes(x.cur)?x.cur:'ج.م',stars:x.stars?String(x.stars).slice(0,4):'',img:String(x.img),link:String(x.link),exp:(x.exp&&isFinite(Date.parse(x.exp)))?String(x.exp):''}}
-const BATCH=24,f=n=>Number(n).toLocaleString('en-US'),$=i=>document.getElementById(i);
-let S=[],C=[],ALL=[],store='all',cat='all',n=BATCH,qs='',CFG={},FAV=new Set(JSON.parse(localStorage.getItem('fav')||'[]')),favOnly=false;
+ const w=p===null?0:Number(x.was),d=Number(x.disc);
+ return {id:String(x.id||'').slice(0,60),title:String(x.title||'').slice(0,200),tar:String(x.title_ar||'').slice(0,200),ten:String(x.title_en||'').slice(0,200),country:String(x.country||'').slice(0,30),cat:String(x.cat||'other').slice(0,20),price:p,was:isFinite(w)&&w>0?w:null,disc:isFinite(d)&&d>0&&d<100?Math.round(d):null,cur:['ج.م','$','EGP','USD','EGP'].includes(x.cur)?x.cur:'ج.م',stars:x.stars?String(x.stars).slice(0,4):'',img:String(x.img),link:String(x.link),exp:(x.exp&&isFinite(Date.parse(x.exp)))?String(x.exp):''}}
+const VER='1.3.0',BATCH=24,f=n=>Number(n).toLocaleString('en-US'),$=i=>document.getElementById(i);
+const T={ar:{search:'دوّر على منتج...',hi:'أهلاً بك',hiN:'أهلاً ',all:'كل المتاجر',allc:'الكل',fav:'المفضلة',more:'عرض المزيد',empty:'مفيش منتجات هنا لسه، هتتضاف قريب.',see:'السعر على الموقع',open:'افتح في ',aff:'رابط أفلييت',plain:'رابط عادي',ends:'ينتهي: ',off:'خصم ',day:' يوم ',h:' س',m:' د',glob:'متجر عالمي (شحن دولي). ',signin:'تسجيل الدخول / حساب جديد',signout:'تسجيل الخروج',myname:'غيّر اسمك',askname:'اكتب اسمك',favs:'المفضلة',refresh:'تحديث العروض',dark:'الوضع الليلي',size:'حجم الخط',lang:'اللغة',notif:'التنبيهات (قناة تيليجرام)',pages:'صفحاتنا',about:'عن التطبيق',aboutT:'Egypt Deals Guide بيجمع عروض من جوميا وأمازون مصر ونون ومتاجر عالمية. الأسعار بتتحدث يوميا وممكن تتغير في المتجر. بعض الروابط أفلييت (عمولة بدون تكلفة عليك).',rep:'ابعتلنا مشكلة أو اقتراح',share:'شارك التطبيق',priv:'سياسة الخصوصية',disc:'إفصاح الأفلييت',ver:'الإصدار ',upd:'آخر تحديث للعروض: ',foot:'الأسعار وقت آخر تحديث وممكن تتغير في المتجر. الروابط المكتوب عليها "رابط أفلييت" ممكن نحصل منها على عمولة بدون أي تكلفة إضافية عليك. باقي الروابط عادية بدون عمولة. متاجر "عالمي" بتشحن من برّه مصر.',soch:'تابع صفحاتنا للعروض اليومية',nc:'🇪🇬 العروض دي لمصر: الأسعار بالجنيه المصري. المتاجر العالمية (تيمو، علي إكسبرس، علي بابا) بتشحن من برّه، اتأكد من الشحن لمصر قبل الشراء.',cEg:'🇪🇬 مصر',cGl:'🌍 شحن دولي لمصر',tr:'ترجمة',trOn:'الأصلي',smt:'ابعتلنا مشكلة أو اقتراح',sent:'وصلتنا رسالتك، شكرا!',updating:'جاري التحديث...',done:'اتحدّث ✓'},
+en:{search:'Search products...',hi:'Welcome',hiN:'Hello, ',all:'All stores',allc:'All',fav:'Favorites',more:'Show more',empty:'No products here yet, coming soon.',see:'See price',open:'Open in ',aff:'Affiliate link',plain:'Regular link',ends:'Ends: ',off:'',day:'d ',h:'h',m:'m',glob:'Global store (international shipping). ',signin:'Sign in / Create account',signout:'Sign out',myname:'Change your name',askname:'Enter your name',favs:'Favorites',refresh:'Refresh deals',dark:'Dark mode',size:'Text size',lang:'Language',notif:'Alerts (Telegram channel)',pages:'Our pages',about:'About the app',aboutT:'Egypt Deals Guide collects deals from Jumia, Amazon Egypt, Noon and global stores. Prices refresh daily and may change in the store. Some links are affiliate links (commission at no extra cost to you).',rep:'Report a problem or suggest',share:'Share the app',priv:'Privacy policy',disc:'Affiliate disclosure',ver:'Version ',upd:'Deals last updated: ',foot:'Prices are as of the last update and may change in the store. Links marked "Affiliate link" may earn us a commission at no extra cost to you. Other links are regular. "Global" stores ship from outside Egypt.',soch:'Follow our pages for daily deals',nc:'🇪🇬 These deals are for Egypt: prices in EGP. Global stores (Temu, AliExpress, Alibaba) ship from abroad, check shipping to Egypt before buying.',cEg:'🇪🇬 Egypt',cGl:'🌍 Ships to Egypt (intl.)',tr:'Translate',trOn:'Original',smt:'Report a problem or suggest',sent:'Message received, thanks!',updating:'Updating...',done:'Updated ✓'}};
+const CE={electronics:'Electronics',home:'Home & Kitchen',fashion:'Fashion',beauty:'Beauty & Care',kids:'Kids & Toys',sports:'Sports',grocery:'Grocery',other:'Other'},SE={jumia:'Jumia Egypt',amazon:'Amazon Egypt',noon:'Noon',temu:'Temu',aliexpress:'AliExpress',alibaba:'Alibaba'};
+let LG=localStorage.getItem('lg')||'ar';const t=k=>(T[LG]||T.ar)[k];
+let S=[],C=[],ALL=[],store='all',cat='all',n=BATCH,qs='',CFG={},UPD='',FAV=new Set(JSON.parse(localStorage.getItem('fav')||'[]')),favOnly=false,TR={},USERNAME=localStorage.getItem('uname')||'',USER=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function chips(el,arr,cur,fn,cls){el.innerHTML=arr.map(a=>`<button class="chip ${a.g?'g':''} ${cur===a.id?'on':''}" data-id="${a.id}">${esc(a.name)}</button>`).join('');
+const sname=s=>LG==='en'?(SE[s.id]||s.name):s.name,cname=c=>LG==='en'?(CE[c.id]||c.ar):c.ar;
+function title(x){if(TR[x.id])return TR[x.id];if(LG==='en'&&x.ten)return x.ten;if(LG==='ar'&&x.tar)return x.tar;return x.title}
+function chips(el,arr,cur,fn){el.innerHTML=arr.map(a=>`<button class="chip ${a.g?'g':''} ${cur===a.id?'on':''}" data-id="${a.id}">${esc(a.name)}</button>`).join('');
 el.onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.id)}}}
+function name(){return (USER&&USER.name)||USERNAME}
+function ui(){document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';
+ $('q').placeholder=t('search');$('gr').textContent=name()?t('hiN')+name():t('hi');
+ $('more').textContent=t('more');$('empty').textContent=t('empty');$('foot').textContent=t('foot');document.querySelector('.soch').textContent=t('soch');
+ $('sup').textContent=t('rep');$('fPriv').textContent=t('priv');$('fDisc').textContent=t('disc');
+ $('mName').textContent='✏️ '+t('myname');$('mFav').textContent='❤ '+t('favs')+' ('+FAV.size+')';$('mRef').textContent='⟳ '+t('refresh');
+ $('tDark').textContent=t('dark');$('tSize').textContent=t('size');$('tLang').textContent=t('lang');$('mNot').textContent='🔔 '+t('notif');$('mNot').href='https://t.me/egyptdealsg';
+ $('tPages').textContent=t('pages');$('mAbout').textContent='ℹ️ '+t('about');$('abt').textContent=t('aboutT');$('mRep').textContent='🚩 '+t('rep');$('mShare').textContent='↗ '+t('share');
+ $('mPriv').textContent=t('priv');$('mDisc').textContent=t('disc');$('ver').textContent=t('ver')+VER+(UPD?' · '+t('upd')+UPD:'');
+ $('pn').textContent=name()||t('hi');$('swDk').classList.toggle('on',document.body.classList.contains('dk'));$('smt').textContent=t('smt');
+ $('lAr').style.fontWeight=LG==='ar'?'800':'400';$('lEn').style.fontWeight=LG==='en'?'800':'400';
+ if(window.authUI)window.authUI();else $('mAuth').innerHTML='';}
 function draw(){
- const cnt=(fn)=>ALL.filter(fn).length;
- chips($('st'),[{id:'fav',name:'❤ المفضلة ('+FAV.size+')'},{id:'all',name:'كل المتاجر'}].concat(S.map(s=>({id:s.id,name:s.name+(s.group==='global'?' 🌍':''),g:s.group==='global'}))),store,id=>{if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
  const inS=ALL.filter(x=>(store==='all'||x.store===store)&&(!favOnly||FAV.has(x.id))&&!(x.exp&&Date.parse(x.exp)<Date.now()));
+ chips($('st'),[{id:'fav',name:'❤ '+t('fav')+' ('+FAV.size+')'},{id:'all',name:t('all')}].concat(S.map(s=>({id:s.id,name:sname(s)+(s.group==='global'?' 🌍':''),g:s.group==='global'}))),store,id=>{if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
  const cs=C.filter(c=>inS.some(x=>x.cat===c.id));
- chips($('ct'),[{id:'all',name:'الكل'}].concat(cs.map(c=>({id:c.id,name:c.ar}))),cat,id=>{cat=id;n=BATCH;draw()});
+ chips($('ct'),[{id:'all',name:t('allc')}].concat(cs.map(c=>({id:c.id,name:cname(c)}))),cat,id=>{cat=id;n=BATCH;draw()});
  const cur=S.find(s=>s.id===store);
- $('lab').textContent=cur?(cur.group==='global'?'متجر عالمي (شحن دولي). ':'')+cur.note:'';
- let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||x.title.toLowerCase().includes(qs)));
- L.sort((a,b)=>(b.disc||0)-(a.disc||0));
+ $('lab').textContent=t('nc')+(cur&&LG==='ar'?' · '+cur.note:'');
+ let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||(x.title+' '+x.tar+' '+x.ten).toLowerCase().includes(qs)));
+ L.sort((a,b)=>(a.price===null)-(b.price===null)||(b.disc||0)-(a.disc||0));
  $('empty').hidden=L.length>0;$('more').hidden=L.length<=n;
- $('g').innerHTML=L.slice(0,n).map(x=>{const s=S.find(t=>t.id===x.store)||{};const aff=x.aff;
- return `<div class="card"><span class="s ${s.group==='global'?'g':''}">${esc(s.name||x.store)}</span><img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy"><div class="b"><div class="t">${esc(x.title)}</div><div class="p">${f(x.price)} ${esc(x.cur||'ج.م')}${x.was?`<span class="w">${f(x.was)}</span>`:''}</div>${x.disc?`<div class="d">خصم ${x.disc}%</div>`:''}<a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">افتح في ${esc(s.name||'المتجر')}</a>${x.exp?`<div class="exp">ينتهي: ${left(x.exp)}</div>`:''}<div class="nt">${aff?'رابط أفلييت':'رابط عادي'}</div><div class="act"><button data-a="fav" data-id="${esc(x.id)}" class="${FAV.has(x.id)?'on':''}">${FAV.has(x.id)?'❤':'♡'}</button><button data-a="shr" data-id="${esc(x.id)}">↗</button><button data-a="rep" data-id="${esc(x.id)}">🚩</button></div></div></div>`}).join('')}
-function left(e){let m=Math.max(0,Date.parse(e)-Date.now());const d=Math.floor(m/864e5),hh=Math.floor(m%864e5/36e5),mm=Math.floor(m%36e5/6e4);return d?d+' يوم '+hh+' س':hh+' س '+mm+' د'}
+ $('g').innerHTML=L.slice(0,n).map(x=>{const s=S.find(u=>u.id===x.store)||{};const aff=x.aff;const gl=s.group==='global';
+ const ctry=x.country||(gl?t('cGl'):t('cEg'));
+ return `<div class="card"><span class="s ${gl?'g':''}">${esc(sname(s)||x.store)}</span><img src="${esc(x.img)}" alt="${esc(title(x))}" loading="lazy"><div class="b"><div class="t">${esc(title(x))}</div><div class="p">${x.price===null?`<span style="font-size:15px">${t('see')}</span>`:f(x.price)+' '+esc(x.cur||'ج.م')}${x.was?`<span class="w">${f(x.was)}</span>`:''}</div>${x.disc?`<div class="d">${t('off')}${x.disc}%</div>`:''}<div class="cc">${esc(ctry)}</div><a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">${t('open')}${esc(sname(s)||'')}</a>${x.exp?`<div class="exp">${t('ends')}${left(x.exp)}</div>`:''}<div class="nt">${aff?t('aff'):t('plain')}</div><div class="act"><button data-a="fav" data-id="${esc(x.id)}" class="${FAV.has(x.id)?'on':''}">${FAV.has(x.id)?'❤':'♡'}</button><button data-a="shr" data-id="${esc(x.id)}">↗</button><button data-a="tr" data-id="${esc(x.id)}">${TR[x.id]?t('trOn'):t('tr')}</button><button data-a="rep" data-id="${esc(x.id)}">🚩</button></div></div></div>`}).join('');ui()}
+function left(e){let m=Math.max(0,Date.parse(e)-Date.now());const d=Math.floor(m/864e5),hh=Math.floor(m%864e5/36e5),mm=Math.floor(m%36e5/6e4);return d?d+t('day')+hh+t('h'):hh+t('h')+' '+mm+t('m')}
 function track(ev,id){if(!CFG.endpoint)return;try{navigator.sendBeacon(CFG.endpoint,JSON.stringify({kind:'event',event:ev,id:id||'',t:Date.now()}))}catch(e){}}
 function post(o){return fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}
-$('g').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,x=ALL.find(t=>t.id===id);
- if(b.dataset.a==='fav'){FAV.has(id)?FAV.delete(id):FAV.add(id);localStorage.setItem('fav',JSON.stringify([...FAV]));track('fav',id);draw()}
- if(b.dataset.a==='shr'){const u=x.link,t=x.title+' - '+x.price+' ج.م\n'+u;track('share',id);if(navigator.share)navigator.share({title:x.title,text:t});else window.open('https://wa.me/?text='+encodeURIComponent(t))}
- if(b.dataset.a==='rep'){$('smt').textContent='بلّغ عن لينك مش شغال';$('sty').value='broken_link';$('spr').value=id+' | '+x.link;$('smg').value='اللينك ده مش شغال: '+x.title;$('sm').classList.add('show')}};
-document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)track('click',(ALL.find(t=>t.link===a.getAttribute('href'))||{}).id)});
-$('dm').onclick=()=>{document.body.classList.toggle('dk');localStorage.setItem('dk',document.body.classList.contains('dk')?1:0)};
+async function translate(x){if(TR[x.id]){delete TR[x.id];draw();return}
+ const to=LG==='en'?'en':'ar',from=to==='en'?'ar':'en',src=x.title;
+ if(LG==='en'&&x.ten){TR[x.id]=x.ten;draw();return}if(LG==='ar'&&x.tar){TR[x.id]=x.tar;draw();return}
+ try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(src.slice(0,300))+'&langpair='+(/[\u0600-\u06FF]/.test(src)?'ar':'en')+'|'+to);const j=await r.json();const o=j&&j.responseData&&j.responseData.translatedText;if(o&&typeof o==='string'&&!/MYMEMORY|QUERY LENGTH/i.test(o)){TR[x.id]=o.slice(0,250);draw()}}catch(e){}}
+$('g').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,x=ALL.find(u=>u.id===id);
+ if(b.dataset.a==='fav'){FAV.has(id)?FAV.delete(id):FAV.add(id);localStorage.setItem('fav',JSON.stringify([...FAV]));track('fav',id);if(window.favSync)window.favSync([...FAV]);draw()}
+ if(b.dataset.a==='tr')translate(x);
+ if(b.dataset.a==='shr'){const u=x.link,tx=title(x)+(x.price!==null?' - '+x.price+' '+(x.cur||'ج.م'):'')+'\n'+u;track('share',id);if(navigator.share)navigator.share({title:x.title,text:tx});else window.open('https://wa.me/?text='+encodeURIComponent(tx))}
+ if(b.dataset.a==='rep')openRep(t('rep'),'broken_link',id+' | '+x.link,'اللينك ده مش شغال: '+x.title)};
+function openRep(tt,ty,ref,msg){closeMenu();$('smt').textContent=tt;$('sty').value=ty;$('spr').value=ref;$('smg').value=msg;$('sm').classList.add('show')}
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)track('click',(ALL.find(u=>u.link===a.getAttribute('href'))||{}).id)});
+function setDark(v){document.body.classList.toggle('dk',v);localStorage.setItem('dk',v?1:0);$('swDk').classList.toggle('on',v)}
+$('dm').onclick=()=>setDark(!document.body.classList.contains('dk'));$('swDk').onclick=$('dm').onclick;
 if(localStorage.getItem('dk')==='1'||(localStorage.getItem('dk')===null&&matchMedia('(prefers-color-scheme:dark)').matches))document.body.classList.add('dk');
-$('sup').onclick=()=>{$('smt').textContent='ابعتلنا مشكلة أو اقتراح';$('sty').value='bug';$('spr').value='';$('sm').classList.add('show')};
+let SZ=Number(localStorage.getItem('sz')||16);function setSz(v){SZ=Math.max(13,Math.min(22,v));localStorage.setItem('sz',SZ);document.documentElement.style.fontSize=SZ+'px';document.body.style.zoom=SZ/16}setSz(SZ);
+$('sz1').onclick=()=>setSz(SZ-1);$('sz2').onclick=()=>setSz(SZ+1);
+$('lAr').onclick=()=>{LG='ar';localStorage.setItem('lg','ar');TR={};draw()};$('lEn').onclick=()=>{LG='en';localStorage.setItem('lg','en');TR={};draw()};
+function openMenu(){$('dr').classList.add('show');$('ov').classList.add('show')}function closeMenu(){$('dr').classList.remove('show');$('ov').classList.remove('show')}
+$('mb').onclick=openMenu;$('ov').onclick=closeMenu;
+$('mName').onclick=()=>{const v=prompt(t('askname'),USERNAME);if(v!==null){USERNAME=v.trim().slice(0,40);localStorage.setItem('uname',USERNAME);if(window.nameSync)window.nameSync(USERNAME);ui()}};
+$('mFav').onclick=()=>{favOnly=true;store='all';n=BATCH;closeMenu();draw();scrollTo(0,0)};
+$('mAbout').onclick=()=>{$('abt').hidden=!$('abt').hidden};
+$('mRep').onclick=()=>openRep(t('smt'),'bug','','');
+$('mShare').onclick=()=>{const u='https://inmu175-commits.github.io/egypt-deals/';track('share_app');if(navigator.share)navigator.share({title:'Egypt Deals Guide',url:u});else window.open('https://wa.me/?text='+encodeURIComponent(u))};
+$('mRef').onclick=()=>{closeMenu();refresh()};$('rf').onclick=()=>refresh();
+$('sup').onclick=()=>openRep(t('smt'),'bug','','');
 $('sclose').onclick=()=>$('sm').classList.remove('show');
-$('ssend').onclick=async()=>{const m=$('smg').value.trim();if(m.length<3){$('sres').textContent='اكتب رسالتك الأول';return}
+$('ssend').onclick=async()=>{const m=$('smg').value.trim();if(m.length<3){$('sres').textContent='...';return}
  if($('shp').value)return;if(!CFG.endpoint){$('sres').textContent='خدمة الرسائل لسه بتتجهز. جرب كمان شوية أو كلمنا على تيليجرام.';return}
- $('sres').textContent='جاري الإرسال...';try{await post({kind:'report',type:$('sty').value,name:$('snm').value.slice(0,80),contact:$('sct').value.slice(0,120),message:m.slice(0,1500),ref:$('spr').value.slice(0,300),ua:navigator.userAgent.slice(0,120)});$('sres').textContent='وصلتنا رسالتك، شكرا!';$('smg').value=''}catch(e){$('sres').textContent='حصلت مشكلة، حاول تاني'}};
+ $('sres').textContent='...';try{await post({kind:'report',type:$('sty').value,name:$('snm').value.slice(0,80)||name(),contact:$('sct').value.slice(0,120),message:m.slice(0,1500),ref:$('spr').value.slice(0,300),ua:navigator.userAgent.slice(0,120)});$('sres').textContent=t('sent');$('smg').value=''}catch(e){$('sres').textContent='Error'}};
 setInterval(()=>{if(ALL.some(x=>x.exp))draw()},60000);
 $('more').onclick=()=>{n+=BATCH;draw()};
 $('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();n=BATCH;draw()};
-fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json()).then(async ix=>{
- C=ix.categories;S=ix.stores;CFG=ix.support||{};if(!/^https:\/\/script\.google\.com\/macros\/s\//.test(CFG.endpoint||''))CFG={};
+async function load(bust){const q=bust?'?v='+Date.now():'';
+ const ix=await fetch('data/index.json'+q,{cache:'no-store'}).then(r=>r.json());
+ C=ix.categories;S=ix.stores;UPD=ix.updated||'';CFG=ix.support||{};if(!/^https:\/\/script\.google\.com\/macros\/s\//.test(CFG.endpoint||''))CFG={};
  $('soc').innerHTML=(ix.social||[]).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="background:${esc(s.color||'#555')}"><i>${esc(s.icon||'')}</i>${esc(s.name)}</a>`).join('');
- const res=await Promise.all(S.map(s=>fetch(s.file,{cache:'no-cache'}).then(r=>r.json()).catch(()=>({items:[]}))));
- res.forEach((r,i)=>{const s=S[i];(Array.isArray(r.items)?r.items:[]).slice(0,500).forEach(x0=>{const x=clean(x0);if(!x||!x.id)return;
+ const res=await Promise.all(S.map(s=>fetch(s.file+q,{cache:'no-store'}).then(r=>r.json()).catch(()=>({items:[]}))));
+ const out=[],seen=new Set();
+ res.forEach((r,i)=>{const s=S[i];(Array.isArray(r.items)?r.items:[]).slice(0,500).forEach(x0=>{const x=clean(x0);if(!x||!x.id||seen.has(x.id))return;seen.add(x.id);
   const link=x.link||'';
-  // affiliate only if the store is joined AND the link is a real tagged/short link
   const ok=s.affiliate&&(s.id==='jumia'?/^https:\/\/jmia\.io\//.test(link):s.id==='amazon'?/[?&]tag=egyptdeals0be-21/.test(link):true);
-  ALL.push(Object.assign({},x,{store:s.id,cat:x.cat||'other',aff:ok}))})});
- draw()});
+  if(!C.some(c=>c.id===x.cat))x.cat='other';
+  out.push(Object.assign({},x,{store:s.id,aff:ok}))})});
+ ALL=out;if(store!=='all'&&!S.some(s=>s.id===store))store='all';draw()}
+let busy=false;async function refresh(){if(busy)return;busy=true;const p=$('ptr');p.style.top='12px';p.classList.add('spin');$('rf').textContent='…';
+ try{if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}await load(true)}catch(e){}
+ p.classList.remove('spin');p.style.top='-50px';$('rf').textContent='⟳';busy=false}
+let y0=null;addEventListener('touchstart',e=>{y0=(scrollY<=0&&!$('dr').classList.contains('show'))?e.touches[0].clientY:null},{passive:true});
+addEventListener('touchmove',e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;if(d>0)$('ptr').style.top=Math.min(d/2,60)-40+'px'},{passive:true});
+addEventListener('touchend',e=>{if(y0===null)return;const d=e.changedTouches[0].clientY-y0;y0=null;if(d>110)refresh();else $('ptr').style.top='-50px'});
+ui();load(false).catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
