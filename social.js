@@ -41,7 +41,7 @@ async function build(box,id){
   try{await fs.setDoc(fs.doc(db,'votes',sid+'_'+uid()),{deal:sid,uid:uid(),v,ts:fs.serverTimestamp()});await load()}catch(e){msg.textContent=t('err')}};
  bOk.onclick=()=>vote(1);bNo.onclick=()=>vote(0);
  send.onclick=async()=>{if(!uid()){msg.textContent=t('login');openLogin();return}const tx=inp.value.trim();if(tx.length<2)return;if(BAD.test(tx)){msg.textContent=t('nolink');return}
-  const u=m.auth.currentUser;let nm=u.displayName||'';if(!nm){try{const d=await fs.getDoc(fs.doc(db,'users',u.uid));nm=(d.exists()&&d.data().name)||''}catch(e){}}nm=(nm||(ar()?'مستخدم ':'User ')+u.uid.slice(0,4)).slice(0,40);send.disabled=true;msg.textContent='';
+  const u=m.auth.currentUser;let nm=u.displayName||'';nm=(nm||(ar()?'مستخدم ':'User ')+u.uid.slice(0,4)).slice(0,40);send.disabled=true;msg.textContent='';
   try{await fs.addDoc(fs.collection(db,'comments'),{deal:sid,uid:u.uid,name:nm,text:tx.slice(0,200),ts:fs.serverTimestamp(),rc:0});inp.value='';await loadC()}catch(e){msg.textContent=t('err')}send.disabled=false};
  load();loadC()}
 function attach(){const sb=document.querySelector('#shc .sb');if(!sb||sb.querySelector('.s2'))return;
