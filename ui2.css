@@ -156,3 +156,18 @@ body.dk footer,body.dk .nt{color:#8e8e98}body.dk .modal>div{background:#1a1a1f;c
 #dab{margin:0 16px 10px;display:grid;gap:8px}#dab>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;font-size:13.5px;font-weight:600}
 #dab .dr1{background:linear-gradient(135deg,#ff8a3d,#ff5a00);color:#fff}#dab .dr2{background:rgba(255,106,0,.1);border:1px dashed rgba(255,106,0,.45)}
 #dab button{border:0;border-radius:10px;padding:7px 13px;font:700 12.5px inherit;font-family:inherit;background:#fff;color:#e24e00}
+/* recommendations slider (Other recommendations) */
+.recoWrap{margin-top:10px;border-top:1px dashed #ddd;padding-top:2px;background:linear-gradient(#00000005,transparent 60px)}
+.recoH{padding-top:12px}
+.recoSub{display:block;font-size:11.5px;font-weight:500;color:#888;margin-top:2px}
+.reco{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:4px 16px 12px;scrollbar-width:none}
+.reco::-webkit-scrollbar{display:none}
+.rc{flex:none;width:158px;scroll-snap-align:start;border:1px solid #eee;border-radius:14px;background:#fff;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 4px #0001}
+.rc img{width:40px;height:40px;object-fit:contain;border-radius:10px;background:#fff}
+.rc b{font-size:13px;line-height:1.3}
+.rc p{margin:0;font-size:11.5px;color:#777;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc .rw{font-size:10.5px;color:#157a3b;background:#e7f7ec;border-radius:99px;padding:2px 8px;align-self:flex-start;font-weight:700}
+.rc a{margin-top:auto;display:block;text-align:center;background:#FF6A00;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;padding:8px;border-radius:9px}
+body.dk .recoWrap{border-top-color:#444;background:linear-gradient(#ffffff08,transparent 60px)}
+body.dk .recoSub{color:#999}
+body.dk .rc{background:#1e1e1e;border-color:#333}body.dk .rc p{color:#aaa}body.dk .rc img{background:#fff}
