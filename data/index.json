@@ -76,5 +76,28 @@
    "note": "رابط عادي، بدون عمولة",
    "file": "data/aliexpress.json"
   }
+ ],
+ "social": [
+  {
+   "id": "facebook",
+   "name": "فيسبوك",
+   "url": "https://www.facebook.com/egyptdealsguide",
+   "icon": "f",
+   "color": "#1877f2"
+  },
+  {
+   "id": "telegram",
+   "name": "تيليجرام",
+   "url": "https://t.me/egyptdealsg",
+   "icon": "✈",
+   "color": "#229ed9"
+  },
+  {
+   "id": "blog",
+   "name": "المدونة",
+   "url": "https://egyptdealsguide.blogspot.com",
+   "icon": "✎",
+   "color": "#ff6a00"
+  }
  ]
 }
