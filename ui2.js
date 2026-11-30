@@ -27,9 +27,14 @@ acc:'<circle cx="12" cy="8" r="4.4" fill="#3B82F6"/><path d="M3.8 21c.4-4.4 3.9-
 function tabsHtml(a){return [['home'],['cats'],['coup'],['favs'],['acc']].map(([k])=>`<button data-k="${k}" class="${a===k?'on':''}"><i><svg class="ic tic" viewBox="0 0 24 24" aria-hidden="true">${TIC[k]}</svg></i><em>${l(k)}</em></button>`).join('')}
 function isHome(){return store==='all'&&cat==='all'&&!qs&&!favOnly&&!coupView}
 function dotd(){const now=new Date(Date.now()+72e5),day=Math.floor(now.getTime()/864e5);
- const E=ALL.filter(x=>x.price!==null&&x.disc>=25&&x.disc<=90&&x.img&&parseFloat(x.stars||0)>=4&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>(b.disc*parseFloat(b.stars))-(a.disc*parseFloat(a.stars))||(a.id<b.id?-1:1)).slice(0,30);
+ const E=ALL.filter(x=>x.price!==null&&x.disc>=25&&x.disc<=90&&x.img&&parseFloat(x.stars||0)>=4&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>(b.disc*(1+(parseFloat(b.stars)||3.5)/10))-(a.disc*(1+(parseFloat(a.stars)||3.5)/10))||(a.id<b.id?-1:1)).slice(0,30);
  if(!E.length)return '';const x=E[day%E.length],ar=LG==='ar';
  return `<div class="dd hb" tabindex="0" role="button" data-id="${esc(x.id)}" style="--bgi:url('${esc(x.img)}')"><img src="${esc(x.img)}" alt=""><div><span class="ddt">${ar?'🔥 صفقة النهارده':'🔥 Deal of the day'}</span><b>${esc(title(x))}</b><em>-${x.disc}%</em><span>${f(x.price)} ${esc(x.cur||'ج.م')}${x.was?` <s>${f(x.was)}</s>`:''}</span><small>${ar?'بتتغير كل يوم':'Changes daily'}</small></div></div>`}
+function picksHtml(){const day=Math.floor((Date.now()+72e5)/864e5),dd=dotd().match(/data-id="([^"]*)"/),skip=dd?dd[1]:'';
+ const E=ALL.filter(x=>x.id!==skip&&x.price!==null&&x.price>=30&&x.img&&x.disc>=30&&x.disc<=85&&x.was>x.price&&(!x.stars||parseFloat(x.stars)>=4)&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>(b.disc*(1+(parseFloat(b.stars)||3.5)/10))-(a.disc*(1+(parseFloat(a.stars)||3.5)/10))||(a.id<b.id?-1:1)).slice(0,40);
+ if(E.length<4)return '';const cnt={},P=[];for(let k=0;k<E.length&&P.length<8;k++){const x=E[(k+day*3)%E.length];if(P.includes(x)||(cnt[x.store]||0)>=2)continue;cnt[x.store]=(cnt[x.store]||0)+1;P.push(x)}
+ const ar=LG!=='en';
+ return `<div class="sec">${ar?'ترشيحاتنا':'Our picks'}<small class="recoSub">${ar?'أقوى خصومات مقارنة بالسعر السابق':'Biggest drops vs the previous price'}</small></div><div class="picks">${P.map(x=>`<div class="pk" tabindex="0" role="button" data-id="${esc(x.id)}"><div class="pi"><img src="${esc(x.img)}" alt="" loading="lazy"><em>-${x.disc}%</em></div><b>${esc(title(x))}</b><span>${f(x.price)} ${esc(x.cur||'ج.م')}${x.stars?' · ★ '+esc(x.stars):''}</span></div>`).join('')}</div>`}
 function heroHtml(){const H=ALL.filter(x=>x.price!==null&&x.disc&&x.img).sort((a,b)=>b.disc-a.disc).slice(0,7);
  return `<div class="hero" id="hero">${H.map(x=>`<div class="hb" tabindex="0" role="button" data-id="${esc(x.id)}" style="animation-delay:${H.indexOf(x)*60}ms"><img src="${esc(x.img)}" alt=""><div><span>${esc(sname(S.find(s=>s.id===x.store)||{})||'')}</span><b>${esc(title(x))}</b><em>-${x.disc}%</em><span>${f(x.price)} ${esc(x.cur||'ج.م')}</span></div></div>`).join('')}</div><div class="dots" id="dots">${H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
 function catsHtml(){const cs=C.filter(c=>ALL.some(x=>x.cat===c.id));return `<div class="cats">${cs.map(c=>`<button class="cg ${cat===c.id?'on':''}" data-c="${c.id}"><i>${CI[c.id]||ic('coup')}</i>${esc(cname(c))}</button>`).join('')}</div>`}
@@ -37,7 +42,7 @@ function storesHtml(){return `<div class="stores">${S.map(s=>`<button class="stl
 function recoHtml(){return `<div class="reco">${RECO.map(r=>`<div class="rc"><img src="${esc(r.logo||'icons/icon-192.png')}" alt="" loading="lazy"><b>${esc(r.name)}</b><p>${esc(r.description||'')}</p>${r.reward?`<span class="rw">${esc(r.reward)}</span>`:''}<a href="${esc(r.url)}" target="_blank" rel="sponsored noopener">${l('visit')}</a></div>`).join('')}</div>`}
 function render(){
  const act=coupView?'coup':favOnly?'favs':isHome()?'home':'';tabs.innerHTML=tabsHtml(act);
- if(isHome()){const hh=`${dotd()?'<div class="ddw">'+dotd()+'</div>':''}${heroHtml()}<div class="sec">${l('stores')}</div>${storesHtml()}${RECO.length?`<div class="recoWrap"><div class="sec recoH"><span>${l('reco')}<small class="recoSub">${l('recoSub')}</small></span></div>${recoHtml()}</div>`:''}<div class="sec">${l('catT')}</div>${catsHtml()}<div class="sec">${l('all')}</div>`;if(window.__hh!==hh||!home.children.length){window.__hh=hh;home.innerHTML=hh;startHero()}}
+ if(isHome()){const hh=`${dotd()?'<div class="ddw">'+dotd()+'</div>':''}${heroHtml()}${picksHtml()}<div class="sec">${l('stores')}</div>${storesHtml()}${RECO.length?`<div class="recoWrap"><div class="sec recoH"><span>${l('reco')}<small class="recoSub">${l('recoSub')}</small></span></div>${recoHtml()}</div>`:''}<div class="sec">${l('catT')}</div>${catsHtml()}<div class="sec">${l('all')}</div>`;if(window.__hh!==hh||!home.children.length){window.__hh=hh;home.innerHTML=hh;startHero()}}
  else{window.__hh=null;const cs=C.find(c=>c.id===cat),ss=S.find(s=>s.id===store);const ttl=coupView?'🎟 '+l('coup'):favOnly?'❤ '+l('favs'):qs?'🔎 '+qs:[ss?sname(ss):'',cs?cname(cs):''].filter(Boolean).join(' · ')||l('all');
   home.innerHTML=`<div class="fbar"><button id="bk">${LG==='ar'?'→':'←'}</button><span>${esc(ttl)}</span></div>${store!=='all'||cat!=='all'?'':''}${(store!=='all')?catsHtml():''}`}
  $('ctl').style.display=coupView?'none':'';
@@ -51,7 +56,7 @@ function ER(on){const e=$('err');e.hidden=!on;if(on)e.innerHTML='<div>'+l('err')
 setTimeout(()=>{if(!ALL.length){$('g').innerHTML='';ER(true);const r=$('rt');if(r)r.onclick=()=>{$('g').innerHTML='<div class="sk"></div><div class="sk"></div>';ER(false);load(true)}}},9000);
 // navigation
 function go(fn){fn();n=BATCH;draw();scrollTo({top:0,behavior:'smooth'})}
-home.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),c=e.target.closest('[data-c]'),h=e.target.closest('.hb'),b=e.target.closest('#bk');
+home.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),c=e.target.closest('[data-c]'),h=e.target.closest('.hb,.pk'),b=e.target.closest('#bk');
  if(s)go(()=>{store=store===s.dataset.s?'all':s.dataset.s});else if(c)go(()=>{cat=cat===c.dataset.c?'all':c.dataset.c});else if(h)openSheet(h.dataset.id);else if(b)go(()=>{store='all';cat='all';qs='';inp.value='';favOnly=false;coupView=false})});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
  if(k==='home')go(()=>{store='all';cat='all';qs='';inp.value='';favOnly=false;coupView=false});
@@ -173,4 +178,4 @@ function rcount(){const d=document.getElementById('dch');if(!d)return;let r=docu
 const od5=draw;draw=function(){od5();discChips();rcount();alerts()};discChips();alerts();
 })();
 
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card,.hb')){e.preventDefault();e.target.click()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card,.hb,.pk')){e.preventDefault();e.target.click()}});
