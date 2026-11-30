@@ -22,15 +22,15 @@ function catsHtml(){const cs=C.filter(c=>ALL.some(x=>x.cat===c.id));return `<div
 function storesHtml(){return `<div class="stores">${S.map(s=>`<button class="stl ${store===s.id?'on':''}" data-s="${s.id}"><i style="background:${SC[s.id]||'#555'};${s.id==='noon'?'color:#222':''}">${esc((SE[s.id]||s.name||'?')[0])}</i>${esc(sname(s))}</button>`).join('')}</div>`}
 function render(){
  const act=coupView?'coup':favOnly?'favs':isHome()?'home':'';tabs.innerHTML=tabsHtml(act);
- if(isHome()){home.innerHTML=`${heroHtml()}<div class="sec">${l('stores')}</div>${storesHtml()}<div class="sec">${l('catT')}</div>${catsHtml()}<div class="sec">${l('all')}</div>`;startHero()}
- else{const cs=C.find(c=>c.id===cat),ss=S.find(s=>s.id===store);const ttl=coupView?'🎟 '+l('coup'):favOnly?'❤ '+l('favs'):qs?'🔎 '+qs:[ss?sname(ss):'',cs?cname(cs):''].filter(Boolean).join(' · ')||l('all');
+ if(isHome()){const hh=`${heroHtml()}<div class="sec">${l('stores')}</div>${storesHtml()}<div class="sec">${l('catT')}</div>${catsHtml()}<div class="sec">${l('all')}</div>`;if(window.__hh!==hh||!home.children.length){window.__hh=hh;home.innerHTML=hh;startHero()}}
+ else{window.__hh=null;const cs=C.find(c=>c.id===cat),ss=S.find(s=>s.id===store);const ttl=coupView?'🎟 '+l('coup'):favOnly?'❤ '+l('favs'):qs?'🔎 '+qs:[ss?sname(ss):'',cs?cname(cs):''].filter(Boolean).join(' · ')||l('all');
   home.innerHTML=`<div class="fbar"><button id="bk">${LG==='ar'?'→':'←'}</button><span>${esc(ttl)}</span></div>${store!=='all'||cat!=='all'?'':''}${(store!=='all')?catsHtml():''}`}
  $('ctl').style.display=coupView?'none':'';
  $('empty').textContent=qs?l('empty'):t('empty');
 }
 let HT=null;function startHero(){clearInterval(HT);const h=$('hero');if(!h||!h.children.length)return;let i=0;const d=[...$('dots').children];
  h.onscroll=()=>{const k=Math.round(Math.abs(h.scrollLeft)/(h.children[0].offsetWidth+12));d.forEach((e,j)=>e.classList.toggle('on',j===k));i=k};
- HT=setInterval(()=>{if(!document.contains(h)||document.hidden)return;i=(i+1)%h.children.length;h.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},4200)}
+ HT=setInterval(()=>{if(!document.contains(h)||document.hidden)return;i=(i+1)%h.children.length;const c=h.children[i],hr=h.getBoundingClientRect(),cr=c.getBoundingClientRect();h.scrollTo({left:h.scrollLeft+(cr.left-hr.left)-(hr.width-cr.width)/2,behavior:'smooth'})},4200)}
 const od=draw;draw=function(){od();render();$('g').classList.remove('fx');void $('g').offsetWidth;ER(false)};
 function ER(on){const e=$('err');e.hidden=!on;if(on)e.innerHTML='<div>'+l('err')+'</div><button id="rt">'+l('retry')+'</button>'}
 setTimeout(()=>{if(!ALL.length){$('g').innerHTML='';ER(true);const r=$('rt');if(r)r.onclick=()=>{$('g').innerHTML='<div class="sk"></div><div class="sk"></div>';ER(false);load(true)}}},9000);
