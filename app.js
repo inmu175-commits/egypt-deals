@@ -44,7 +44,7 @@ if(coupView){chips($('st'),[{id:'cp',name:'🎟 '+t('coup')},{id:'back',name:t('
  $('lab').textContent=t('nc')+(cur&&LG==='ar'?' · '+cur.note:'');
  let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||(x.title+' '+x.tar+' '+x.ten).toLowerCase().includes(qs))&&(!MAXP||x.price===null||x.price<=MAXP)&&(!MIND||(x.disc||0)>=MIND));
  L.sort((a,b)=>(a.price===null)-(b.price===null)||(SORT==='l'?a.price-b.price:SORT==='h'?b.price-a.price:SORT==='n'?(a.i-b.i):((b._b||0)-(a._b||0))||((a._r||0)-(b._r||0))));
- hot(L);
+ hot(L);window.__LC=L.length;
  $('empty').hidden=L.length>0;$('more').hidden=L.length<=n;
  let i0=0;$('g').innerHTML=L.slice(0,n).map(x=>{const s=S.find(u=>u.id===x.store)||{};const aff=x.aff;const gl=s.group==='global';
  const ctry=x.country?esc(x.country):(gl?GLB+esc(t('cGl')):FLG+esc(t('cEg')));
