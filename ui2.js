@@ -1,6 +1,6 @@
 (function(){
-const L2={ar:{home:'الرئيسية',cats:'الأقسام',coup:'كوبونات',favs:'المفضلة',acc:'حسابي',top:'أقوى العروض',stores:'المتاجر',catT:'الأقسام',all:'كل العروض',back:'رجوع',sim:'عروض مشابهة',save:'وفّرت ',err:'مقدرناش نحمّل العروض. اتأكد من النت وجرّب تاني.',retry:'جرّب تاني',empty:'مفيش نتيجة لبحثك. جرّب كلمة تانية.',all2:'الكل',reco:'ترشيحات أخرى',recoSub:'مواقع وخدمات مفيدة خارج العروض',visit:'زيارة'},
-en:{home:'Home',cats:'Categories',coup:'Coupons',favs:'Favorites',acc:'Account',top:'Top deals',stores:'Stores',catT:'Categories',all:'All deals',back:'Back',sim:'Similar deals',save:'You save ',err:'Could not load deals. Check your connection and retry.',retry:'Retry',empty:'No results. Try another word.',all2:'All',reco:'Other recommendations',recoSub:'Useful sites and services beyond the deals',visit:'Visit'}};
+const L2={ar:{home:'الرئيسية',cats:'الأقسام',coup:'كوبونات',favs:'المفضلة',acc:'حسابي',top:'أقوى العروض',stores:'المتاجر',catT:'الأقسام',all:'كل العروض',back:'رجوع',sim:'عروض مشابهة',save:'وفّرت ',err:'مقدرناش نحمّل العروض. اتأكد من النت وجرّب تاني.',retry:'جرّب تاني',empty:'مفيش نتيجة لبحثك. جرّب كلمة تانية.',all2:'الكل',reco:'ترشيحات أخرى',recoSub:'مواقع وخدمات مفيدة خارج العروض',visit:'زيارة',recent:'بحث سابق',clr:'امسح السجل',seeAll:'عرض كل النتائج',clrq:'امسح البحث',off:'مفيش نت، بنعرض آخر العروض المحفوظة'},
+en:{home:'Home',cats:'Categories',coup:'Coupons',favs:'Favorites',acc:'Account',top:'Top deals',stores:'Stores',catT:'Categories',all:'All deals',back:'Back',sim:'Similar deals',save:'You save ',err:'Could not load deals. Check your connection and retry.',retry:'Retry',empty:'No results. Try another word.',all2:'All',reco:'Other recommendations',recoSub:'Useful sites and services beyond the deals',visit:'Visit',recent:'Recent searches',clr:'Clear history',seeAll:'See all results',clrq:'Clear search',off:'Offline: showing last saved deals'}};
 const l=k=>(L2[LG]||L2.ar)[k];
 const IC={home:'M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z',cats:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',coup:'M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z',favs:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',acc:'M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5z',share:'M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 8.04 14.19l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z',rep:'M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z',card:'M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 6.5A1.5 1.5 0 1 1 7 8a1.5 1.5 0 0 1 1.5-1.5zM5 18l4.5-6 3.5 4.5L17 11l4 7z',phone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 16.5h4V20h-4z',shirt:'M12 3c1.4 0 2.6.4 3.6 1.1L21 7l-3 4-2-1.2V21H8V9.8L6 11l-3-4 5.4-2.9C9.4 3.4 10.6 3 12 3z',drop:'M12 2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z',star:'M12 2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17l-6 3.4 1.3-6.7-5-4.7 6.8-.8z',ball:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 4.5a10 10 0 0 1 0 15M18.5 4.5a10 10 0 0 0 0 15" fill="none" stroke="currentColor" stroke-width="1.8"/>',cart:'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IC[k][0]==='<'?IC[k]:`<path d="${IC[k]}"/>`}</svg>`;
@@ -12,7 +12,9 @@ const q=s=>document.querySelector(s);
 // structure
 const hdr=q('header'),inp=$('q');
 const h1=q('header h1');if(h1&&!h1.querySelector('img'))h1.insertAdjacentHTML('afterbegin','<img src="icons/icon-192.png" alt="">');
-const w=document.createElement('div');w.id='sw';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);w.insertAdjacentHTML('beforeend','<div id="sg"></div>');
+const w=document.createElement('div');w.id='sw';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+// suggestions live outside the header: header has overflow:hidden, which used to clip the panel
+const sgd=document.createElement('div');sgd.id='sg';document.body.appendChild(sgd);
 const home=document.createElement('div');home.id='home';$('lab').after(home);
 $('g').innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>';
 document.body.insertAdjacentHTML('beforeend','<nav id="tabs"></nav><div id="sh"><div id="shc"></div></div><div id="err" hidden></div>');
@@ -52,12 +54,12 @@ function render(){
  else{window.__hh=null;const cs=C.find(c=>c.id===cat),ss=S.find(s=>s.id===store);const ttl=coupView?'🎟 '+l('coup'):favOnly?'❤ '+l('favs'):qs?'🔎 '+qs:[ss?sname(ss):'',cs?cname(cs):''].filter(Boolean).join(' · ')||l('all');
   home.innerHTML=`<div class="fbar"><button id="bk">${LG==='ar'?'→':'←'}</button><span>${esc(ttl)}</span></div>${store!=='all'||cat!=='all'?'':''}${(store!=='all')?catsHtml():''}`}
  $('ctl').style.display=coupView?'none':'';
- $('empty').textContent=qs?l('empty'):t('empty');
+ if(qs){$('empty').innerHTML='<div>'+esc(l('empty'))+'</div><button class="lnk" id="clrq" style="margin-top:10px">'+esc(l('clrq'))+'</button>'}else $('empty').textContent=t('empty');
 }
 let HT=null;function startHero(){clearInterval(HT);const h=$('hero');if(!h||!h.children.length)return;let i=0;const d=[...$('dots').children];
  h.onscroll=()=>{const k=Math.round(Math.abs(h.scrollLeft)/(h.children[0].offsetWidth+12));d.forEach((e,j)=>e.classList.toggle('on',j===k));i=k};
  HT=setInterval(()=>{if(!document.contains(h)||document.hidden)return;i=(i+1)%h.children.length;const c=h.children[i],hr=h.getBoundingClientRect(),cr=c.getBoundingClientRect();h.scrollTo({left:h.scrollLeft+(cr.left-hr.left)-(hr.width-cr.width)/2,behavior:'smooth'})},4200)}
-const od=draw;draw=function(){od();render();$('g').classList.remove('fx');void $('g').offsetWidth;ER(false);if(!window.__dl&&ALL.length){window.__dl=1;const dp=new URLSearchParams(location.search).get('d');if(dp&&ALL.some(u=>u.id===dp))openSheet(dp)}};
+const od=draw;draw=function(){od();render();try{netbar()}catch(e){}$('g').classList.remove('fx');void $('g').offsetWidth;ER(false);if(!window.__dl&&ALL.length){window.__dl=1;const dp=new URLSearchParams(location.search).get('d');if(dp&&ALL.some(u=>u.id===dp))openSheet(dp)}};
 function ER(on){const e=$('err');e.hidden=!on;if(on)e.innerHTML='<div>'+l('err')+'</div><button id="rt">'+l('retry')+'</button>'}
 setTimeout(()=>{if(!ALL.length){$('g').innerHTML='';ER(true);const r=$('rt');if(r)r.onclick=()=>{$('g').innerHTML='<div class="sk"></div><div class="sk"></div>';ER(false);load(true)}}},9000);
 // navigation
@@ -70,12 +72,40 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  if(k==='coup')go(()=>{coupView=true;favOnly=false});
  if(k==='favs')go(()=>{favOnly=true;coupView=false;store='all'});
  if(k==='acc')openMenu()});
-// search suggestions
-inp.addEventListener('input',()=>{const v=inp.value.trim().toLowerCase(),g=$('sg');if(v.length<2){g.classList.remove('show');return}
- const M=ALL.filter(x=>(x.title+' '+x.tar+' '+x.ten).toLowerCase().includes(v)).slice(0,5);
- g.innerHTML=M.map(x=>`<button data-id="${esc(x.id)}"><img src="${esc(x.img)}" alt=""><span>${esc(title(x)).slice(0,70)}</span></button>`).join('');g.classList.toggle('show',M.length>0)});
-$('sg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('sg').classList.remove('show');openSheet(b.dataset.id)}});
-document.addEventListener('click',e=>{if(!e.target.closest('#sw'))$('sg').classList.remove('show')});
+// search suggestions: normalized matching + recent searches
+const NZ2=s=>typeof NZ==='function'?NZ(s):String(s).toLowerCase();
+const RKEY='rs';
+const recents=()=>{try{const a=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,5):[]}catch(e){return[]}};
+function saveRecent(v){v=String(v||'').trim();if(v.length<2)return;const a=recents().filter(x=>NZ2(x)!==NZ2(v));a.unshift(v.slice(0,60));try{localStorage.setItem(RKEY,JSON.stringify(a.slice(0,5)))}catch(e){}}
+const CLK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>';
+function sgHtml(v){
+ if(!v){const r=recents();if(!r.length)return '';
+  return `<div class="sgh">${esc(l('recent'))}</div>`+r.map(q2=>`<button data-q="${esc(q2)}">${CLK}<span>${esc(q2)}</span></button>`).join('')+`<button class="sgc" data-clr="1">${esc(l('clr'))}</button>`}
+ const n=NZ2(v),M=n?ALL.filter(x=>NZ2(x.title+' '+x.tar+' '+x.ten).includes(n)):[];
+ const rows=M.slice(0,5).map(x=>`<button data-id="${esc(x.id)}"><img src="${esc(x.img)}" alt=""><span>${esc(title(x)).slice(0,70)}</span></button>`);
+ const more=M.length>5?`<button class="sga" data-all="1">${esc(l('seeAll'))} (${M.length})</button>`:(M.length?`<button class="sga" data-all="1">${esc(l('seeAll'))}</button>`:'');
+ return rows.join('')+more;
+}
+function sgPos(){const g=$('sg');if(!g.classList.contains('show'))return;const r=inp.getBoundingClientRect();g.style.top=(r.bottom+6)+'px';g.style.left=r.left+'px';g.style.width=r.width+'px'}
+function sgDraw(){const g=$('sg'),h=sgHtml(inp.value.trim());g.innerHTML=h;const on=!!h;g.classList.toggle('show',on);inp.setAttribute('aria-expanded',on?'true':'false');if(on)sgPos()}
+addEventListener('scroll',sgPos,{passive:true});addEventListener('resize',sgPos);
+inp.addEventListener('input',sgDraw);
+inp.addEventListener('focus',()=>{if(!inp.value.trim())sgDraw()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){saveRecent(inp.value);$('sg').classList.remove('show');inp.setAttribute('aria-expanded','false')}});
+$('sg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=$('sg');
+ if(b.dataset.id){g.classList.remove('show');saveRecent(inp.value);openSheet(b.dataset.id);return}
+ if(b.dataset.q!==undefined){inp.value=b.dataset.q;g.classList.remove('show');inp.dispatchEvent(new Event('input'));inp.blur();return}
+ if(b.dataset.all){saveRecent(inp.value);g.classList.remove('show');inp.blur();return}
+ if(b.dataset.clr){try{localStorage.removeItem(RKEY)}catch(e){}sgDraw();return}});
+document.addEventListener('click',e=>{if(!e.target.closest('#sw')&&!e.target.closest('#sg')){$('sg').classList.remove('show');inp.setAttribute('aria-expanded','false')}});
+// offline banner
+function netbar(){const off=!navigator.onLine;let b=$('nbar');
+ if(!b){if(!off)return;b=document.createElement('div');b.id='nbar';b.setAttribute('role','status');b.setAttribute('aria-live','polite');document.body.appendChild(b)}
+ b.textContent=off?l('off'):'';b.classList.toggle('show',off)}
+addEventListener('online',()=>{netbar();try{if(!ALL.length&&typeof load==='function')load(true)}catch(e){}});
+addEventListener('offline',netbar);
+netbar();
+document.addEventListener('click',e=>{if(e.target.closest('#clrq')){inp.value='';inp.dispatchEvent(new Event('input'));inp.focus()}});
 // sheet
 let CUR=null;
 function openSheet(id){const x=ALL.find(u=>u.id===id);if(!x)return;CUR=id;const s=S.find(u=>u.id===x.store)||{},aff=x.aff;
