@@ -159,6 +159,7 @@ function merged(id){const m={};(H[id]||[]).forEach(p=>m[p[0]]=p[1]);(RH[id]||[])
 function spark(id){const it=ALL.find(u=>u.id===id);const a=it&&it.key?merged(it.key):[];const tx=LG==='en'?{t:'Price history',s:'Tracking started. A chart appears after the price is seen on 2 different days.',lo:'Lowest seen ',now:'Now '}:{t:'تاريخ السعر',s:'بدأنا نتابع السعر. الرسم هيظهر بعد ما نشوفه في يومين مختلفين.',lo:'أقل سعر شفناه ',now:'دلوقتي '};
  if(a.length<2)return `<div class="spk"><b>${tx.t}</b><br><small>${tx.s}</small></div>`;
  const ps=a.map(p=>p[1]),mn=Math.min(...ps),mx=Math.max(...ps),r=mx-mn||1,W=300,Hh=44;
+ if(mx===mn&&mn>0){const n=a.length;return `<div class="spk"><b>${tx.t}</b><br><small>${LG==='en'?'Price unchanged for '+n+' days of tracking: '+f(mn):'السعر ثابت طول '+n+' يوم متابعة: '+f(mn)}</small></div>`}
  if(mn<=0||mx/mn>3)return `<div class="spk"><b>${tx.t}</b><br><small>${LG==='en'?'Price history is being verified for this item.':'بنراجع تاريخ السعر للمنتج ده.'}</small></div>`;
  const pts=ps.map((p,i)=>[(i/(ps.length-1))*W,Hh-4-((p-mn)/r)*(Hh-10)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
  const last=pts[pts.length-1];
