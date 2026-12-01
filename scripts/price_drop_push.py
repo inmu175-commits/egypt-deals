@@ -4,10 +4,12 @@ APP='a881d099-0cf9-4a67-8e13-0a0497efd9e8'
 h=json.load(open('data/history.json'))
 today=h.get('updated')
 titles={}
+ids={}
 for f in glob.glob('data/*.json'):
     if f.endswith(('index.json','history.json')):continue
     try:
-        for it in json.load(open(f)).get('items',[]):titles[it['id']]=it.get('title','')
+        for it in json.load(open(f)).get('items',[]):
+            k=it.get('key') or it['id'];titles[k]=it.get('title','');ids[k]=it['id']
     except Exception:pass
 drops=[]
 for i,s in h.get('h',{}).items():
@@ -15,13 +17,14 @@ for i,s in h.get('h',{}).items():
     (d1,p1),(d0,p0)=s[-1],s[-2]
     if d1!=today or p1>=p0:continue
     if (p0-p1)/p0<0.05:continue
+    if i not in ids or max(p0,p1)/max(1,min(p0,p1))>3:continue
     drops.append((p0-p1)/p0,) if False else drops.append(((p0-p1)/p0,i,p0,p1))
 drops.sort(reverse=True)
 print('drops',len(drops))
 sent=0
 for pct,i,p0,p1 in drops[:20]:
     body={'app_id':APP,'target_channel':'push',
-      'filters':[{'field':'tag','key':'f_'+i.replace('_','_'),'relation':'=','value':'1'}],
+      'filters':[{'field':'tag','key':'f_'+ids[i],'relation':'=','value':'1'}],
       'headings':{'en':'Price drop','ar':'نزل السعر'},
       'contents':{'en':'%s: %s EGP (was %s)'%(titles.get(i,i)[:60],p1,p0),'ar':'%s: دلوقتي %s ج.م (كان %s)'%(titles.get(i,i)[:60],p1,p0)},
       'url':'https://inmu175-commits.github.io/egypt-deals/'}
