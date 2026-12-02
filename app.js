@@ -77,7 +77,7 @@ function draw(){
 try{localStorage.setItem('pf',JSON.stringify({s:SORT,p:MAXP,d:MIND,st:store,ct:cat}))}catch(e){}
 if(coupView){chips($('st'),[{id:'cp',name:t('coup')},{id:'back',name:t('all')}],'cp',id=>{coupView=false;draw()});drawCoupons();ui();return}
  const inS=ALL.filter(x=>(store==='all'||x.store===store)&&(!favOnly||FAV.has(x.id))&&!(x.exp&&Date.parse(x.exp)<Date.now()));
- chips($('st'),[{id:'fav',name:t('fav')+' ('+FAV.size+')',ic:IC.heart},{id:'cp',name:t('coup')},{id:'all',name:t('all')}].concat(S.map(s=>({id:s.id,name:sname(s),g:s.group==='global',ic:s.group==='global'?GLB:''}))),store,id=>{if(id==='cp'){coupView=true;draw();return}if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
+ chips($('st'),[{id:'fav',name:t('fav')+' ('+FAV.size+')',ic:IC.heart},{id:'cp',name:t('coup')},{id:'all',name:t('all')}].concat(S.filter(s=>!s.hidden).map(s=>({id:s.id,name:sname(s),g:s.group==='global',ic:s.group==='global'?GLB:''}))),store,id=>{if(id==='cp'){coupView=true;draw();return}if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
  const cs=C.filter(c=>inS.some(x=>x.cat===c.id));
  chips($('ct'),[{id:'all',name:t('allc')}].concat(cs.map(c=>({id:c.id,name:cname(c)}))),cat,id=>{cat=id;n=BATCH;draw()});
  const cur=S.find(s=>s.id===store);
