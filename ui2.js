@@ -257,14 +257,14 @@ function open2(){const xs=[...CMP].map(id=>ALL.find(u=>u.id===id)).filter(Boolea
  const disc=x=>x.disc?'<span class="ch'+(x.disc===maxD?' best':'')+'">-'+x.disc+'%</span>':'<span class="mut">—</span>';
  const was=x=>x.was&&x.price!==null&&x.was>x.price?'<s class="mut">'+f(x.was)+'</s>':'<span class="mut">—</span>';
  const save=x=>x.was&&x.price!==null&&x.was>x.price?'<span>'+f(x.was-x.price)+' '+esc(x.cur||'ج.م')+'</span>':'<span class="mut">—</span>';
- const store=x=>esc(sname(S.find(s=>s.id===x.store)||{})||'');
+ const store=x=>'<span>'+esc(sname(S.find(s=>s.id===x.store)||{})||'')+'</span>';
  ov.innerHTML='<div class="cmpin"><div class="cmph"><b>'+(ar()?'مقارنة العروض':'Compare deals')+'</b><button id="cmpx" aria-label="'+(ar()?'إغلاق':'Close')+'">×</button></div>'
  +'<div class="cmpt" style="--n:'+xs.length+'">'
  +row('',img)
  +row(ar()?'المنتج':'Item',x=>'<b class="t2">'+esc(title(x))+'</b>')
  +row(ar()?'السعر':'Price',price)
  +row(ar()?'الخصم':'Discount',disc)
- +row(ar()?'قبل الخصم':'Was',was)
+ +row(ar()?'كان':'Was',was)
  +row(ar()?'بتوفر':'You save',save)
  +row(ar()?'المتجر':'Store',store)
  +row(ar()?'الشحن':'Shipping',()=>'<span class="mut">'+(ar()?'مش معروف':'Not listed')+'</span>')
