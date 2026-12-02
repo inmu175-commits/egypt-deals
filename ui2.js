@@ -147,7 +147,7 @@ async function shareCard(id){const x=ALL.find(u=>u.id===id);if(!x)return;const s
   if(navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:title(x)})}catch(e){}}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fl.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}},'image/png')}
 sh.addEventListener('click',e=>{if(e.target===sh){closeSheet();return}const m=e.target.closest('[data-sim]');if(m){openSheet(m.dataset.sim);shc.scrollTop=0;return}
- const b=e.target.closest('button[data-a]');if(b){const a=b.dataset.a;if(a==='crd'){shareCard(b.dataset.id);return}$('g').onclick({target:b});if(a==='fav'){b.textContent=FAV.has(b.dataset.id)?'❤':'♡'}if(a==='rep')closeSheet()}});
+ const b=e.target.closest('button[data-a]');if(b){const a=b.dataset.a;if(a==='crd'){shareCard(b.dataset.id);return}$('g').onclick({target:b});if(a==='fav'){b.innerHTML=FAV.has(b.dataset.id)?(window.IC?IC.heart:'♥'):(window.IC?IC.heartO:'♡')}if(a==='rep')closeSheet()}});
 $('g').addEventListener('click',e=>{if(e.target.closest('button[data-a],button[data-cp],a'))return;const c=e.target.closest('.card');if(c&&c.dataset.id)openSheet(c.dataset.id)},true);
 addEventListener('popstate',()=>{if(sh.classList.contains('show'))closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
