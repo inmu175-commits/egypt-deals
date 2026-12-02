@@ -36,7 +36,9 @@ let COUP=[],coupView=false,SORT='d',MAXP=0,MIND=0,SEEN=JSON.parse(localStorage.g
 const PF=(()=>{try{return JSON.parse(localStorage.getItem('pf')||'{}')}catch(e){return{}}})();
 try{SORT=PF.s||'d';MAXP=PF.p||0;MIND=PF.d||0;store=PF.st||'all';cat=PF.ct||'all'}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const iso=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9&'’.,:+\-\/ ]*[A-Za-z0-9]|[A-Za-z0-9]/g,m=>'\u2066'+m+'\u2069');
+const isoPh="[A-Za-z][A-Za-z0-9&'\u2019.,:+()\\-\\/]*(?:\\s+[A-Za-z0-9&'\u2019.,:+()\\-\\/]+)*";
+const isoList=s=>String(s).replace(new RegExp('('+isoPh+')(\\s+\u0648\\s+('+isoPh+'))+','g'),m=>'\u2066'+m+'\u2069');
+const iso=s=>isoList(String(s)).replace(new RegExp(isoPh,'g'),m=>'\u2066'+m+'\u2069');
 const sname=s=>LG==='en'?(SE[s.id]||s.name):s.name,cname=c=>LG==='en'?(CE[c.id]||c.ar):c.ar;
 function title(x){if(TR[x.id])return TR[x.id];if(LG==='en'&&x.ten)return x.ten;if(LG==='ar'&&x.tar)return x.tar;return x.title}
 function chips(el,arr,cur,fn){el.innerHTML=arr.map(a=>`<button class="chip ${a.g?'g':''} ${cur===a.id?'on':''}" data-id="${a.id}">${a.ic||''}${esc(a.name)}</button>`).join('');
