@@ -6,8 +6,8 @@ async function load(){if(M)return M;const cfg=await fetch('fbcfg.json').then(r=>
  const app=a.initializeApp(cfg),auth=au.getAuth(app),db=fs.getFirestore(app);M={a,au,fs,auth,db};
  au.onAuthStateChanged(auth,async u=>{U=u;localStorage.setItem('wasin',u?'1':'0');
   if(u){const nm=u.displayName||(u.email||'').split('@')[0];window.APP.setUser({name:nm,photo:u.photoURL||'',email:u.email||'',uid:u.uid});
-   try{const ref=fs.doc(db,'users',u.uid),sn=await fs.getDoc(ref);const d=sn.exists()?sn.data():{};window.APP.mergeFav(d.favs);
-    const all=window.APP.getFav();await fs.setDoc(ref,{name:(d.name||nm).slice(0,60),photo:(u.photoURL||d.photo||'').slice(0,400),favs:all.slice(0,300),lang:window.APP.lang},{merge:true});
+   try{const ref=fs.doc(db,'users',u.uid),sn=await fs.getDoc(ref);const d=sn.exists()?sn.data():{};window.APP.mergeFav(d.favs,d.favrm);
+    const all=window.APP.getFav();await fs.setDoc(ref,{name:(d.name||nm).slice(0,60),photo:(u.photoURL||d.photo||'').slice(0,400),favs:all.slice(0,300),favrm:(window.APP.getRm?window.APP.getRm():[]).slice(0,300),lang:window.APP.lang},{merge:true});
     if(d.name&&!u.displayName)window.APP.setUser({name:d.name,photo:u.photoURL||'',email:u.email||'',uid:u.uid})}catch(e){}}
   else window.APP.setUser(null);authUI()});
  return M}
@@ -18,7 +18,7 @@ function authUI(){const el=$('mAuth');if(!el)return;
  else{el.innerHTML='<button class="mi" id="mIn">'+window.IC.lock+' '+T('signin')+'</button>';$('mIn').onclick=()=>{$('am').classList.add('show');labels()};$('av').innerHTML=window.IC.user;$('pe').textContent=''}}
 function labels(){$('amt').textContent=T('guest');$('aG').textContent=T('gg');$('aE').placeholder=T('email');$('aP').placeholder=T('pass');$('aSi').textContent=T('si');$('aSu').textContent=T('su');$('aRs').textContent=T('reset');$('aX').textContent=T('cancel')}
 window.authUI=authUI;
-window.favSync=async f=>{if(!U||!M)return;try{await M.fs.setDoc(M.fs.doc(M.db,'users',U.uid),{favs:f.slice(0,300)},{merge:true})}catch(e){}};
+window.favSync=async f=>{if(!U||!M)return;try{await M.fs.setDoc(M.fs.doc(M.db,'users',U.uid),{favs:f.slice(0,300),favrm:(window.APP.getRm?window.APP.getRm():[]).slice(0,300)},{merge:true})}catch(e){}};
 window.nameSync=async n=>{if(!U||!M)return;try{await M.fs.setDoc(M.fs.doc(M.db,'users',U.uid),{name:n.slice(0,60)},{merge:true});window.APP.setUser({name:n,photo:U.photoURL||'',email:U.email||'',uid:U.uid})}catch(e){}};
 const msg=t=>{$('aR').textContent=t};
 $('aX').onclick=()=>$('aXX').click();
