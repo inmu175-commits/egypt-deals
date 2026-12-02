@@ -31,7 +31,7 @@ function isHome(){return store==='all'&&cat==='all'&&!qs&&!favOnly&&!coupView}
 function dotd(){const now=new Date(Date.now()+72e5),day=Math.floor(now.getTime()/864e5);
  const E=ALL.filter(x=>!x.ph&&x.price!==null&&x.disc>=25&&x.disc<=90&&x.img&&parseFloat(x.stars||0)>=4&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>(b.disc*(1+(parseFloat(b.stars)||3.5)/10))-(a.disc*(1+(parseFloat(a.stars)||3.5)/10))||(a.id<b.id?-1:1)).slice(0,30);
  if(!E.length)return '';const x=E[day%E.length],ar=LG==='ar';
- return `<div class="dd hb" tabindex="0" role="button" data-id="${esc(x.id)}" style="--bgi:url('${esc(x.img)}')"><img src="${esc(x.img)}" alt=""><div><span class="ddt">${ar?'🔥 صفقة النهارده':'🔥 Deal of the day'}</span><b>${esc(title(x))}</b><em>-${x.disc}%</em><span>${f(x.price)} ${esc(x.cur||'ج.م')}${x.was?` <s>${f(x.was)}</s>`:''}</span><small>${ar?'بتتغير كل يوم':'Changes daily'}</small></div></div>`}
+ return `<div class="dd hb" tabindex="0" role="button" data-id="${esc(x.id)}" style="--bgi:url('${esc(x.img)}')"><img src="${esc(x.img)}" alt=""><div><span class="ddt">${ar?'صفقة النهارده':'Deal of the day'}</span><b>${esc(title(x))}</b><em>-${x.disc}%</em><span>${f(x.price)} ${esc(x.cur||'ج.م')}${x.was?` <s>${f(x.was)}</s>`:''}</span><small>${ar?'بتتغير كل يوم':'Changes daily'}</small></div></div>`}
 function picksHtml(){const day=Math.floor((Date.now()+72e5)/864e5),dd=dotd().match(/data-id="([^"]*)"/),skip=dd?dd[1]:'';
  const E=ALL.filter(x=>x.id!==skip&&!x.ph&&x.price!==null&&x.price>=30&&x.img&&x.disc>=30&&x.disc<=85&&x.was>x.price&&(!x.stars||parseFloat(x.stars)>=4)&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>(b.disc*(1+(parseFloat(b.stars)||3.5)/10))-(a.disc*(1+(parseFloat(a.stars)||3.5)/10))||(a.id<b.id?-1:1)).slice(0,40);
  if(E.length<4)return '';const cnt={},P=[];for(let k=0;k<E.length&&P.length<8;k++){const x=E[(k+day*3)%E.length];if(P.includes(x)||(cnt[x.store]||0)>=2)continue;cnt[x.store]=(cnt[x.store]||0)+1;P.push(x)}
@@ -51,7 +51,7 @@ function recoHtml(){return `<div class="reco">${RECO.map(r=>`<div class="rc"><im
 function render(){
  const act=coupView?'coup':favOnly?'favs':isHome()?'home':'';tabs.innerHTML=tabsHtml(act);
  if(isHome()){const hh=`${dotd()?'<div class="ddw">'+dotd()+'</div>':''}${heroHtml()}${picksHtml()}<div class="sec">${l('stores')}</div>${storesHtml()}${RECO.length?`<div class="recoWrap"><div class="sec recoH"><span>${l('reco')}<small class="recoSub">${l('recoSub')}</small></span></div>${recoHtml()}</div>`:''}<div class="sec">${l('catT')}</div>${catsHtml()}${inviteHtml()}<div class="sec">${l('all')}</div>`;if(window.__hh!==hh||!home.children.length){window.__hh=hh;home.innerHTML=hh;startHero()}}
- else{window.__hh=null;const cs=C.find(c=>c.id===cat),ss=S.find(s=>s.id===store);const ttl=coupView?'🎟 '+l('coup'):favOnly?'❤ '+l('favs'):qs?'🔎 '+qs:[ss?sname(ss):'',cs?cname(cs):''].filter(Boolean).join(' · ')||l('all');
+ else{window.__hh=null;const cs=C.find(c=>c.id===cat),ss=S.find(s=>s.id===store);const ttl=coupView?l('coup'):favOnly?l('favs'):qs?qs:[ss?sname(ss):'',cs?cname(cs):''].filter(Boolean).join(' · ')||l('all');
   home.innerHTML=`<div class="fbar"><button id="bk">${LG==='ar'?'→':'←'}</button><span>${esc(ttl)}</span></div>${store!=='all'||cat!=='all'?'':''}${(store!=='all')?catsHtml():''}`}
  $('ctl').style.display=coupView?'none':'';
  if(qs){$('empty').innerHTML='<div>'+esc(l('empty'))+'</div><button class="lnk" id="clrq" style="margin-top:10px">'+esc(l('clrq'))+'</button>'}
@@ -114,7 +114,7 @@ let CUR=null;
 function openSheet(id){const x=ALL.find(u=>u.id===id);if(!x)return;CUR=id;const s=S.find(u=>u.id===x.store)||{},aff=x.aff;
  const sv=x.was&&x.price!==null&&x.was>x.price?f(x.was-x.price)+' '+(x.cur||'ج.م'):'';
  const sim=ALL.filter(u=>u.cat===x.cat&&u.id!==x.id&&u.img).slice(0,8);
- shc.innerHTML=`<div class="grab"></div><div class="sim"><img src="${esc(x.img)}" alt="">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<button class="hrt" data-a="fav" data-id="${esc(x.id)}" aria-label="fav">${FAV.has(x.id)?'❤':'♡'}</button></div>
+ shc.innerHTML=`<div class="grab"></div><div class="sim"><img src="${esc(x.img)}" alt="">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<button class="hrt" data-a="fav" data-id="${esc(x.id)}" aria-label="fav">${FAV.has(x.id)?(window.IC?IC.heart:'♥'):(window.IC?IC.heartO:'♡')}</button></div>
  <div class="sb"><div class="cc">${esc(sname(s)||'')} · ${x.country?esc(x.country):(s.group==='global'?GLB+esc(t('cGl')):FLG+esc(t('cEg')))}</div><h2>${esc(title(x))}</h2>
  <div class="pr">${x.price===null?`<span>${t('see')}</span>`:`<span class="big">${f(x.price)} ${esc(x.cur||'ج.م')}</span>`}${x.was?`<s>${f(x.was)}</s>`:''}</div>${sv?`<div class="sv">${l('save')}${sv}</div>`:''}${x.exp?`<div class="exp">${t('ends')}${left(x.exp)}</div>`:''}
  <a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">${t('open')}${esc(sname(s)||'')}</a><div class="nt">${aff?t('aff'):t('plain')}</div>
