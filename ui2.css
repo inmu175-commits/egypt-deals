@@ -257,7 +257,7 @@ body.dk #cmpclr{background:#242424;color:#eee}
 body.dk .cmpin{background:#141414;color:#eee}
 .cmph{display:flex;justify-content:space-between;align-items:center;font:800 17px system-ui,-apple-system,sans-serif;margin-bottom:12px}
 .cmph button{border:0;background:transparent;font-size:24px;line-height:1;color:inherit;cursor:pointer}
-.cmpt{display:grid;grid-template-columns:74px repeat(var(--n),minmax(108px,1fr));gap:10px 8px;align-items:start;font:13px/1.45 system-ui,-apple-system,sans-serif}
+.cmpt{display:grid;direction:rtl;grid-template-columns:64px repeat(var(--n),minmax(0,1fr));gap:10px 8px;align-items:start;font:13px/1.45 system-ui,-apple-system,sans-serif}
 .cl{color:#8a8a8a;font-weight:600;padding-top:6px}
 .ci{position:relative;background:#f6f6f6;border-radius:12px;padding:6px;height:104px;display:flex;align-items:center;justify-content:center}
 body.dk .ci{background:#1d1d1d}
@@ -269,5 +269,5 @@ body.dk .ci{background:#1d1d1d}
 .ch{display:inline-block;background:#fff1e6;color:#d84f00;border-radius:8px;padding:2px 6px;font-weight:700;font-size:12px}
 .ch.best{background:#e7f7ec;color:#15803d}
 .mut{color:#8a8a8a}
-.cmpo{display:block;width:100%;text-align:center;background:#FF6A00;color:#fff;border:0;border-radius:10px;padding:9px 6px;font:700 12.5px system-ui,-apple-system,sans-serif;cursor:pointer}
+.cmpo{display:block;width:100%;text-align:center;background:#FF6A00;color:#fff;border:0;border-radius:10px;padding:10px 4px;font:700 12.5px system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmpn{color:#8a8a8a;font-size:11.5px;margin-top:14px;line-height:1.5}
