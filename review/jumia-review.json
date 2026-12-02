@@ -1,0 +1,177 @@
+{
+ "store": "jumia",
+ "updated": "2026-12-02",
+ "note": "Items whose page price jumped more than 2x versus the last recorded price. Kept out of the feed until the same pack/size is confirmed. Page price is recorded as shown, never estimated.",
+ "items": [
+  {
+   "id": "jumia-47",
+   "title": "Midea 9 Litres Wide Max Series With HeatXpress Technology - MF-CY85WK",
+   "cat": "home",
+   "price": 16199,
+   "was": 23500,
+   "disc": 31,
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/63/7040431/1.jpg?0906",
+   "link": "https://www.jumia.com.eg/midea-9-litres-wide-max-series-with-heatxpress-technology-mf-cy85wk-134040736.html",
+   "key": "89b86492b6",
+   "review": {
+    "prev_price": 5664.0,
+    "today_price": 16199,
+    "ratio": 2.86,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-48",
+   "title": "PALMER'S Coconut Oil Treatment – Jar-150g",
+   "cat": "beauty",
+   "price": 345,
+   "was": 498,
+   "disc": 31,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/07/1065331/1.jpg?8328",
+   "link": "https://www.jumia.com.eg/palmers-coconut-oil-treatment-jar-150g-133560170.html",
+   "key": "8dd0139c20",
+   "review": {
+    "prev_price": 149.0,
+    "today_price": 345,
+    "ratio": 2.32,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-50",
+   "title": "Taha Offer Fast Drying Hair Towel Bonnet in Bow Shape - 1 Piece",
+   "cat": "beauty",
+   "price": 131,
+   "was": 187,
+   "disc": 30,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/50/640104/1.jpg?7837",
+   "link": "https://www.jumia.com.eg/generic-taha-offer-fast-drying-hair-towel-bonnet-in-bow-shape-1-piece-40104605.html",
+   "key": "db1200a495",
+   "review": {
+    "prev_price": 28.49,
+    "today_price": 131,
+    "ratio": 4.6,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-52",
+   "title": "Nolaver Cream 50 gm",
+   "cat": "beauty",
+   "price": 147,
+   "was": 195,
+   "disc": 25,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/04/4165331/1.jpg?8095",
+   "link": "https://www.jumia.com.eg/nolaver-cream-50-gm-133561440.html",
+   "key": "9a9aef3627",
+   "review": {
+    "prev_price": 62.0,
+    "today_price": 147,
+    "ratio": 2.37,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-57",
+   "title": "Kamena Hair Conditioner - 400 ml",
+   "cat": "beauty",
+   "price": 149,
+   "was": 206,
+   "disc": 28,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/25/7542921/1.jpg?1770",
+   "link": "https://www.jumia.com.eg/kamena-hair-conditioner-400-ml-129245752.html",
+   "key": "f305a9e93d",
+   "review": {
+    "prev_price": 60.0,
+    "today_price": 149,
+    "ratio": 2.48,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-58",
+   "title": "Eva One Hair Rremoval Cream Enriched With Chamomile For Sensitive Skin 40 Gm",
+   "cat": "beauty",
+   "price": 120,
+   "was": 160,
+   "disc": 25,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/82/510233/1.jpg?1490",
+   "link": "https://www.jumia.com.eg/eva-one-hair-rremoval-cream-enriched-with-chamomile-for-sensitive-skin-40-gm-33201528.html",
+   "key": "0b30d5b46b",
+   "review": {
+    "prev_price": 23.0,
+    "today_price": 120,
+    "ratio": 5.22,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-72",
+   "title": "Taha Offer A Pair Of Rubber Gloves For Washing Dishes - 1 Pcs",
+   "cat": "grocery",
+   "price": 79,
+   "was": 111,
+   "disc": 29,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/96/685769/1.jpg?1582",
+   "link": "https://www.jumia.com.eg/generic-taha-offer-a-pair-of-rubber-gloves-for-washing-dishes-1-pcs-96758669.html",
+   "key": "f68e89d665",
+   "review": {
+    "prev_price": 19.16,
+    "today_price": 79,
+    "ratio": 4.12,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-73",
+   "title": "Taha Offer Marble Glass Wiper - 1 Piece",
+   "cat": "grocery",
+   "price": 246,
+   "was": 351,
+   "disc": 30,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/38/8428031/1.jpg?0574",
+   "link": "https://www.jumia.com.eg/generic-taha-offer-marble-glass-wiper-1-piece-130824883.html",
+   "key": "b1b0e531af",
+   "review": {
+    "prev_price": 28.49,
+    "today_price": 246,
+    "ratio": 8.63,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-76",
+   "title": "Taha Microfiber Mop Replacement - 1 Piece",
+   "cat": "grocery",
+   "price": 285,
+   "was": 330,
+   "disc": 14,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/79/861819/1.jpg?5055",
+   "link": "https://www.jumia.com.eg/generic-taha-microfiber-mop-replacement-1-piece-91816897.html",
+   "key": "5332ed2d82",
+   "review": {
+    "prev_price": 23.74,
+    "today_price": 285,
+    "ratio": 12.01,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  },
+  {
+   "id": "jumia-94",
+   "title": "Superkids Kids Strawberry Milkshake Shampoo 300 ml",
+   "cat": "kids",
+   "price": 429,
+   "was": 532,
+   "disc": 19,
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/78/2010031/1.jpg?6470",
+   "link": "https://www.jumia.com.eg/superkids-kids-strawberry-milkshake-shampoo-300-ml-130010287.html",
+   "key": "8ad63e8f2c",
+   "review": {
+    "prev_price": 108.0,
+    "today_price": 429,
+    "ratio": 3.97,
+    "reason": "price jumped >2x vs last recorded; same-size/pack not confirmed"
+   }
+  }
+ ]
+}
