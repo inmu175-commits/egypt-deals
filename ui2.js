@@ -118,7 +118,7 @@ function openSheet(id){const x=ALL.find(u=>u.id===id);if(!x)return;CUR=id;const 
  <div class="sb"><div class="cc">${esc(sname(s)||'')} · ${x.country?esc(x.country):(s.group==='global'?GLB+esc(t('cGl')):FLG+esc(t('cEg')))}</div><h2>${esc(title(x))}</h2>
  <div class="pr">${x.price===null?`<span>${t('see')}</span>`:`<span class="big">${f(x.price)} ${esc(x.cur||'ج.م')}</span>`}${x.was?`<s>${f(x.was)}</s>`:''}</div>${sv?`<div class="sv">${l('save')}${sv}</div>`:''}${x.exp?`<div class="exp">${t('ends')}${left(x.exp)}</div>`:''}
  <a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">${t('open')}${esc(sname(s)||'')}</a><div class="nt">${aff?t('aff'):t('plain')}</div>
- <div class="sa"><button data-a="shr" data-id="${esc(x.id)}" aria-label="share">${ic('share')}</button><button data-a="crd" data-id="${esc(x.id)}" aria-label="share card">${ic('card')}</button><button data-a="tr" data-id="${esc(x.id)}">${TR[x.id]?t('trOn'):t('tr')}</button><button data-a="rep" data-id="${esc(x.id)}" aria-label="report">${ic('rep')}</button></div></div>
+ <div class="sa"><button data-a="cmp" data-id="${esc(x.id)}" class="${CMP.has(x.id)?'on':''}">${CMP.has(x.id)?(LG==='en'?'In compare':'في المقارنة'):(LG==='en'?'Compare':'قارن')}</button><button data-a="shr" data-id="${esc(x.id)}" aria-label="share">${ic('share')}</button><button data-a="crd" data-id="${esc(x.id)}" aria-label="share card">${ic('card')}</button><button data-a="tr" data-id="${esc(x.id)}">${TR[x.id]?t('trOn'):t('tr')}</button><button data-a="rep" data-id="${esc(x.id)}" aria-label="report">${ic('rep')}</button></div></div>
  ${sim.length?`<div class="sec">${l('sim')}</div><div class="simr">${sim.map(u=>`<div data-sim="${esc(u.id)}"><img src="${esc(u.img)}" alt=""><b>${u.price!==null?f(u.price):''}</b></div>`).join('')}</div>`:''}`;
  sh.classList.add('show');requestAnimationFrame(()=>sh.classList.add('in'));document.body.style.overflow='hidden';if(history.pushState)history.pushState({sh:1},'')}
 function closeSheet(pop){sh.classList.remove('in');document.body.style.overflow='';setTimeout(()=>sh.classList.remove('show'),250)}
@@ -142,12 +142,12 @@ async function shareCard(id){const x=ALL.find(u=>u.id===id);if(!x)return;const s
  y=Math.max(y+30,1060);
  g.fillStyle='#555';g.font='36px Cairo,Arial';g.fillText(sname(s)||'',W/2,y);
  if(lg)g.drawImage(lg,W/2-52,H-150,104,104);else{g.fillStyle='#FF6A00';rrp(g,W/2-52,H-150,104,104,26);g.fill();g.fillStyle='#fff';g.font='bold 64px Arial';g.fillText('%',W/2,H-76)}
- g.fillStyle='#8a6d3b';g.font='30px Cairo,Arial';g.fillText('egypt-deals · الرابط في التطبيق',W/2,H-14);
+ g.fillStyle='#8a6d3b';g.font='30px Cairo,Arial';g.fillText('inmu175-commits.github.io/egypt-deals',W/2,H-14);
  cv.toBlob(async bl=>{if(!bl)return;const fl=new File([bl],'deal-'+x.id+'.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:title(x)})}catch(e){}}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fl.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}},'image/png')}
 sh.addEventListener('click',e=>{if(e.target===sh){closeSheet();return}const m=e.target.closest('[data-sim]');if(m){openSheet(m.dataset.sim);shc.scrollTop=0;return}
- const b=e.target.closest('button[data-a]');if(b){const a=b.dataset.a;if(a==='crd'){shareCard(b.dataset.id);return}$('g').onclick({target:b});if(a==='fav'){b.innerHTML=FAV.has(b.dataset.id)?(window.IC?IC.heart:'♥'):(window.IC?IC.heartO:'♡')}if(a==='rep')closeSheet()}});
+ const b=e.target.closest('button[data-a]');if(b){const a=b.dataset.a;if(a==='crd'){shareCard(b.dataset.id);return}if(a==='cmp'){const on=cmpToggle(b.dataset.id);b.className=on?'on':'';b.textContent=on?(LG==='en'?'In compare':'في المقارنة'):(LG==='en'?'Compare':'قارن');return}$('g').onclick({target:b});if(a==='fav'){b.innerHTML=FAV.has(b.dataset.id)?(window.IC?IC.heart:'♥'):(window.IC?IC.heartO:'♡')}if(a==='rep')closeSheet()}});
 $('g').addEventListener('click',e=>{if(e.target.closest('button[data-a],button[data-cp],a'))return;const c=e.target.closest('.card');if(c&&c.dataset.id)openSheet(c.dataset.id)},true);
 addEventListener('popstate',()=>{if(sh.classList.contains('show'))closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
@@ -227,3 +227,49 @@ const od5=draw;draw=function(){od5();discChips();rcount();alerts()};discChips();
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card,.hb,.pk')){e.preventDefault();e.target.click()}});
 
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&!i.dataset.fb&&i.closest('.card,.pk,.hb,#sh')){i.dataset.fb=1;i.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1f1f4"/><path d="M30 38h40l-4 30H34z" fill="none" stroke="#c4c4cc" stroke-width="4" stroke-linejoin="round"/><path d="M40 38c0-12 20-12 20 0" fill="none" stroke="#c4c4cc" stroke-width="4"/></svg>')}},true);
+/* ---- compare deals + share card link (v51) ---- */
+(function(){
+const ar=()=>LG!=='en';
+function bar(){let b=document.getElementById('cmpb');const n=CMP.size;
+ if(n<2){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='cmpb';document.body.appendChild(b);
+  b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+   if(t.id==='cmpgo')open2();
+   else if(t.id==='cmpclr'){CMP.clear();saveCmp();bar()}})}
+ b.innerHTML='<button id="cmpgo">'+(ar()?'قارن العروض ('+n+')':'Compare deals ('+n+')')+'</button><button id="cmpclr" aria-label="'+(ar()?'مسح المقارنة':'Clear compare')+'">×</button>'}
+window.cmpBar=bar;
+window.cmpFull=()=>{if(typeof tst==='function')tst(ar()?'المقارنة بتاخد 3 عروض بس':'Compare holds 3 deals at most')};
+function open2(){const xs=[...CMP].map(id=>ALL.find(u=>u.id===id)).filter(Boolean);
+ if(xs.length<2){bar();return}
+ const priced=xs.filter(x=>x.price!==null);
+ const minP=priced.length?Math.min.apply(null,priced.map(x=>x.price)):null;
+ const maxD=Math.max.apply(null,xs.map(x=>x.disc||0));
+ let ov=document.getElementById('cmpv');
+ if(!ov){ov=document.createElement('div');ov.id='cmpv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.addEventListener('click',e=>{if(e.target===ov){ov.classList.remove('show');return}
+   const r=e.target.closest('[data-cx]');if(r){CMP.delete(r.dataset.cx);saveCmp();bar();if(CMP.size<2){ov.classList.remove('show')}else{open2()}return}
+   if(e.target.closest('#cmpx')){ov.classList.remove('show');return}
+   const o=e.target.closest('[data-co]');if(o){ov.classList.remove('show');openSheet(o.dataset.co)}});
+  document.body.appendChild(ov)}
+ const img=x=>'<div class="ci"><img src="'+esc(x.img)+'" alt="" loading="lazy"><button class="cx" data-cx="'+esc(x.id)+'" aria-label="'+(ar()?'شيل من المقارنة':'Remove')+'">×</button></div>';
+ const row=(label,fn)=>'<div class="cl">'+label+'</div>'+xs.map(fn).join('');
+ const price=x=>x.price===null?'<span class="mut">'+(ar()?'في المتجر':'On store')+'</span>':'<span class="pv'+(minP!==null&&x.price===minP?' best':'')+'">'+f(x.price)+' '+esc(x.cur||'ج.م')+'</span>';
+ const disc=x=>x.disc?'<span class="ch'+(x.disc===maxD?' best':'')+'">-'+x.disc+'%</span>':'<span class="mut">—</span>';
+ const was=x=>x.was&&x.price!==null&&x.was>x.price?'<s class="mut">'+f(x.was)+'</s>':'<span class="mut">—</span>';
+ const save=x=>x.was&&x.price!==null&&x.was>x.price?'<span>'+f(x.was-x.price)+' '+esc(x.cur||'ج.م')+'</span>':'<span class="mut">—</span>';
+ const store=x=>esc(sname(S.find(s=>s.id===x.store)||{})||'');
+ ov.innerHTML='<div class="cmpin"><div class="cmph"><b>'+(ar()?'مقارنة العروض':'Compare deals')+'</b><button id="cmpx" aria-label="'+(ar()?'إغلاق':'Close')+'">×</button></div>'
+ +'<div class="cmpt" style="--n:'+xs.length+'">'
+ +row('',img)
+ +row(ar()?'المنتج':'Item',x=>'<b class="t2">'+esc(title(x))+'</b>')
+ +row(ar()?'السعر':'Price',price)
+ +row(ar()?'الخصم':'Discount',disc)
+ +row(ar()?'قبل الخصم':'Was',was)
+ +row(ar()?'بتوفر':'You save',save)
+ +row(ar()?'المتجر':'Store',store)
+ +row(ar()?'الشحن':'Shipping',()=>'<span class="mut">'+(ar()?'مش معروف':'Not listed')+'</span>')
+ +row('',x=>'<button class="cmpo" data-co="'+esc(x.id)+'">'+(ar()?'افتح العرض':'Open deal')+'</button>')
+ +'</div><div class="cmpn">'+(ar()?'الشحن مش موجود في بيانات العروض، فالمقارنة على السعر والخصم والمتجر. الأخضر هو الأفضل في صفه.':'Shipping is not in the deal data, so this compares price, discount and store. Green marks the best in its row.')+'</div></div>';
+ ov.classList.add('show')}
+bar();
+})();
