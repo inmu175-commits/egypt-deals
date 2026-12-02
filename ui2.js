@@ -46,7 +46,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.invb');if
 function heroHtml(){const H=ALL.filter(x=>!x.ph&&x.price!==null&&x.disc&&x.img).sort((a,b)=>b.disc-a.disc).slice(0,7);
  return `<div class="hero" id="hero">${H.map(x=>`<div class="hb" tabindex="0" role="button" data-id="${esc(x.id)}" style="animation-delay:${H.indexOf(x)*60}ms"><img src="${esc(x.img)}" alt=""><div><span>${esc(sname(S.find(s=>s.id===x.store)||{})||'')}</span><b>${esc(title(x))}</b><em>-${x.disc}%</em><span>${f(x.price)} ${esc(x.cur||'ج.م')}</span></div></div>`).join('')}</div><div class="dots" id="dots">${H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
 function catsHtml(){const cs=C.filter(c=>ALL.some(x=>x.cat===c.id));return `<div class="cats">${cs.map(c=>`<button class="cg ${cat===c.id?'on':''}" aria-pressed="${cat===c.id}" data-c="${c.id}"><i>${CI[c.id]||ic('coup')}</i>${esc(cname(c))}</button>`).join('')}</div>`}
-function storesHtml(){return `<div class="stores">${S.filter(s=>!s.hidden).map(s=>`<button class="stl ${store===s.id?'on':''}" aria-pressed="${store===s.id}" data-s="${s.id}"><i style="background:${SC[s.id]||'#555'};${s.id==='noon'?'color:#222':''}">${esc((SE[s.id]||s.name||'?')[0])}</i>${esc(sname(s))}</button>`).join('')}</div>`}
+function storesHtml(){return `<div class="stores">${S.map(s=>`<button class="stl ${store===s.id?'on':''}" aria-pressed="${store===s.id}" data-s="${s.id}"><i style="background:${SC[s.id]||'#555'};${s.id==='noon'?'color:#222':''}">${esc((SE[s.id]||s.name||'?')[0])}</i>${esc(sname(s))}</button>`).join('')}</div>`}
 function recoHtml(){return `<div class="reco">${RECO.map(r=>`<div class="rc"><img src="${esc(r.logo||'icons/icon-192.png')}" alt="" loading="lazy"><b>${esc(r.name)}</b><p>${esc(r.description||'')}</p>${r.reward?`<span class="rw">${esc(r.reward)}</span>`:''}<a href="${esc(r.url)}" target="_blank" rel="sponsored noopener">${l('visit')}</a></div>`).join('')}</div>`}
 function render(){
  const act=coupView?'coup':favOnly?'favs':isHome()?'home':'';tabs.innerHTML=tabsHtml(act);
@@ -273,4 +273,90 @@ function open2(){const xs=[...CMP].map(id=>ALL.find(u=>u.id===id)).filter(Boolea
  +'</div><div class="cmpn">'+(ar()?'الشحن مش موجود في بيانات العروض، فالمقارنة على السعر والخصم والمتجر. الأخضر هو الأفضل في صفه.':'Shipping is not in the deal data, so this compares price, discount and store. Green marks the best in its row.')+'</div></div>';
  ov.classList.add('show')}
 bar();
+})();
+
+/* ---- earning programs page (v60): reads data/programs.json ---- */
+(function(){
+const ar=()=>LG!=='en';
+const ICO='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2.6"/><path d="M3 11h18"/><circle cx="16.8" cy="15.2" r="1.25" fill="currentColor" stroke="none"/></svg>';
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let DATA=null,BUSY=false,ERR=false;
+
+function label(){const b=document.getElementById('mProg');if(b)b.innerHTML=ICO+' '+(ar()?'برامج الربح':'Earning programs')}
+
+function stMap(s){const k=String(s||'').toLowerCase().trim();
+ if(k==='active'||k==='live')return{c:'ok',t:ar()?'شغّال':'Active'};
+ if(k==='approved')return{c:'ok',t:ar()?'مقبول':'Approved'};
+ if(/^(pending|under review|in review|review|applied)/.test(k))return{c:'wait',t:ar()?'قيد المراجعة':'In review'};
+ if(/reject|closed|denied|ended|stopped|paused/.test(k))return{c:'off',t:ar()?'موقوف':'Closed'};
+ return{c:'wait',t:s||'—'}}
+
+function dt(d){try{const p=String(d||'').split('-');if(p.length<3)return String(d||'');
+ const D=new Date(+p[0],+p[1]-1,+p[2]);if(isNaN(D))return String(d);
+ return ar()?D.getDate()+' '+MONTHS[D.getMonth()]+' '+D.getFullYear():D.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][D.getMonth()]+' '+D.getFullYear()}catch(e){return String(d||'')}}
+
+function okU(u){return typeof u==='string'&&/^https:\/\/[^\s]+$/i.test(u)}
+
+function card(p){
+ const s=stMap(p.status);
+ return '<div class="pgc"><div class="pgtop"><b>'+esc(p.name||p.id||'')+'</b><span class="pgst '+s.c+'">'+esc(s.t)+'</span></div>'
+  +(()=>{const f=[];
+   if(p.code)f.push('<button class="pgcode" data-cp="'+esc(p.code)+'" aria-label="'+(ar()?'انسخ الكود':'Copy code')+'">'+esc(p.code)+'</button>');
+   if(okU(p.link))f.push('<a class="pgopen" href="'+esc(p.link)+'" target="_blank" rel="noopener sponsored">'+(ar()?'افتح':'Open')+'</a>');
+   if(okU(p.source))f.push('<a class="pgopen alt" href="'+esc(p.source)+'" target="_blank" rel="noopener">'+(ar()?'المصدر':'Source')+'</a>');
+   return f.length?'<div class="pgfoot">'+f.join('')+'</div>':''})()
+  +'</div>'}
+
+function body(){
+ if(ERR)return '<div class="pgerr">'+(ar()?'مقدرناش نحمّل قائمة البرامج. اتأكد من النت وجرّب تاني.':'Could not load the programs list. Check your connection and retry.')+' <button class="pgopen" id="pgrty">'+(ar()?'جرّب تاني':'Retry')+'</button></div>';
+ if(!DATA)return '<div class="pgload">'+(ar()?'بنجهّز القائمة…':'Loading…')+'</div>';
+ const ps=Array.isArray(DATA.programs)?DATA.programs.filter(p=>p&&(p.name||p.id)):[];
+ if(!ps.length)return '<div class="pgerr">'+(ar()?'مفيش برامج مسجلة لسه.':'No programs recorded yet.')+'</div>';
+ const eg=ps.filter(p=>p.group==='egypt'),gl=ps.filter(p=>p.group!=='egypt');
+ let h='';
+ if(eg.length)h+='<div class="pgsec">'+(ar()?'مصر':'Egypt')+'</div>'+eg.map(card).join('');
+ if(gl.length)h+='<div class="pgsec">'+(ar()?'عالمي':'Global')+'</div>'+gl.map(card).join('');
+ return h}
+
+function sub(){
+ const c=DATA&&Array.isArray(DATA.programs)?DATA.programs.length:0;
+ const n=c?(ar()?(c===1?'برنامج واحد':c===2?'برنامجين':c+' برامج'):(c+' program'+(c===1?'':'s'))):'';
+ const u=DATA&&DATA.updated?(ar()?'آخر تحديث: '+dt(DATA.updated):'Last updated '+dt(DATA.updated)):'';
+ const intro=ar()?'البرامج اللي بناخد منها عمولة، وحالتها آخر مرة اتشيكت.':'Programs we earn from, with the status as last checked.';
+ const meta=[n,u].filter(Boolean).join(' · ');
+ return esc(intro)+(meta?'<span class="pgsep">'+esc(meta)+'</span>':'')}
+
+function repaint(){const b=document.getElementById('pgb');if(b)b.innerHTML=body();const s=document.querySelector('#pgv .pgsub');if(s)s.innerHTML=sub()}
+
+function load(){if(BUSY)return;BUSY=true;ERR=false;repaint();
+ fetch('data/programs.json?v='+Math.floor(Date.now()/3600000),{cache:'no-store'})
+  .then(r=>r.ok?r.json():null)
+  .then(j=>{BUSY=false;if(j&&Array.isArray(j.programs)){DATA=j;ERR=false}else{ERR=true}repaint()})
+  .catch(()=>{BUSY=false;ERR=true;repaint()})}
+
+function close(){const v=document.getElementById('pgv');if(!v)return;v.classList.remove('show');document.body.style.overflow=''}
+
+function open(){
+ let v=document.getElementById('pgv');
+ if(!v){v=document.createElement('div');v.id='pgv';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
+  v.addEventListener('click',e=>{
+   if(e.target===v){close();return}
+   if(e.target.closest('#pgx')){close();return}
+   if(e.target.closest('#pgrty')){DATA=null;load();return}
+   const c=e.target.closest('[data-cp]');
+   if(c){const code=c.dataset.cp;
+    try{navigator.clipboard.writeText(code).then(()=>{if(typeof tst==='function')tst(ar()?'اتنسخ الكود: '+code:'Code copied: '+code)},()=>{prompt('',code)})}catch(_){prompt('',code)}}
+   return});
+  document.body.appendChild(v)}
+ v.setAttribute('aria-label',ar()?'برامج الربح':'Earning programs');
+ v.innerHTML='<div class="pgin"><div class="pgh"><b>'+(ar()?'برامج الربح':'Earning programs')+'</b><button id="pgx" aria-label="'+(ar()?'إغلاق':'Close')+'">×</button></div>'
+  +'<div class="pgsub">'+sub()+'</div><div id="pgb">'+body()+'</div>'
+  +'<div class="pgn">'+(ar()?'بعض اللينكات هنا روابط إحالة بتاعتنا، وممكن نجيب منها عمولة من غير أي تكلفة إضافية عليك.':'Some links here are our referral links; we may earn a commission at no extra cost to you.')+'</div></div>';
+ v.classList.add('show');document.body.style.overflow='hidden';
+ if(!DATA&&!BUSY)load()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('#mProg');if(!b)return;e.preventDefault();try{closeMenu()}catch(_){}open()});
+document.addEventListener('keydown',e=>{const v=document.getElementById('pgv');if(v&&v.classList.contains('show')&&e.key==='Escape')close()});
+try{const _ui=window.ui;if(typeof _ui==='function')window.ui=function(){_ui.apply(this,arguments);label();const v=document.getElementById('pgv');if(v&&v.classList.contains('show')){v.setAttribute('aria-label',ar()?'برامج الربح':'Earning programs');const t=v.querySelector('.pgh b');if(t)t.textContent=ar()?'برامج الربح':'Earning programs';repaint()}}}catch(e){}
+label();
 })();
