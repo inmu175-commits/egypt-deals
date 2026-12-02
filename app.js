@@ -16,13 +16,15 @@ let LG=localStorage.getItem('lg')||'ar';const t=k=>(T[LG]||T.ar)[k];
 const FLG='<svg class="ic fl" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.4" fill="#ce1126"/><rect y="5.4" width="24" height="5.3" fill="#fff"/><rect y="10.7" width="24" height="5.3" fill="#000"/></svg>';
 const GLB='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.5 12h17"/></svg>';
 let COUP=[],coupView=false,SORT='d',MAXP=0,MIND=0,SEEN=JSON.parse(localStorage.getItem('seen')||'null'),PH=JSON.parse(localStorage.getItem('ph')||'{}'),NEWIDS=new Set(),DROPS=new Set(),S=[],C=[],ALL=[],store='all',cat='all',n=BATCH,qs='',CFG={},UPD='',FAV=new Set(JSON.parse(localStorage.getItem('fav')||'[]')),favOnly=false,TR={},USERNAME=localStorage.getItem('uname')||'',USER=null;
+const PF=(()=>{try{return JSON.parse(localStorage.getItem('pf')||'{}')}catch(e){return{}}})();
+try{SORT=PF.s||'d';MAXP=PF.p||0;MIND=PF.d||0;store=PF.st||'all';cat=PF.ct||'all'}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sname=s=>LG==='en'?(SE[s.id]||s.name):s.name,cname=c=>LG==='en'?(CE[c.id]||c.ar):c.ar;
 function title(x){if(TR[x.id])return TR[x.id];if(LG==='en'&&x.ten)return x.ten;if(LG==='ar'&&x.tar)return x.tar;return x.title}
 function chips(el,arr,cur,fn){el.innerHTML=arr.map(a=>`<button class="chip ${a.g?'g':''} ${cur===a.id?'on':''}" data-id="${a.id}">${esc(a.name)}</button>`).join('');
 el.onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.id)}}}
 function name(){return (USER&&USER.name)||USERNAME}
-function ui(){$('tSort').textContent=t('sort');$('tMax').textContent=t('maxp');const o=$('so').options;o[0].text=t('sD');o[1].text=t('sL');o[2].text=t('sH');o[3].text=t('sN');$('mAboutP').textContent='ℹ️ '+(LG==='ar'?'عن الموقع':'About the site');$('mGuides').textContent='📚 '+(LG==='ar'?'أدلة الشراء':'Buying guides');$('mInst').textContent='⬇ '+t('inst');$('ob1').textContent='🛍 '+t('ob1');$('ob2').textContent='❤ '+t('ob2');$('ob3').textContent='🔔 '+t('ob3');$('obg').textContent=t('go');document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';
+function ui(){$('tSort').textContent=t('sort');$('tMax').textContent=t('maxp');const o=$('so').options;o[0].text=t('sD');o[1].text=t('sL');o[2].text=t('sH');o[3].text=t('sN');$('mAboutP').textContent='ℹ️ '+(LG==='ar'?'عن الموقع':'About the site');$('mGuides').textContent='📚 '+(LG==='ar'?'أدلة الشراء':'Buying guides');$('mInst').textContent='⬇ '+t('inst');$('ob1').textContent='🛍 '+t('ob1');$('ob2').textContent='❤ '+t('ob2');$('ob3').textContent='🔔 '+t('ob3');$('obg').textContent=t('go');document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';const _sk=document.querySelector('.skip');if(_sk)_sk.textContent=LG==='ar'?'تخطي إلى العروض':'Skip to offers';
  $('q').placeholder=t('search');$('gr').textContent=name()?t('hiN')+name():t('hi');
  $('more').textContent=t('more');$('empty').textContent=t('empty');$('foot').textContent=t('foot');document.querySelector('.soch').textContent=t('soch');
 $('sup').textContent=t('rep');$('fPriv').textContent=t('priv');$('fDisc').textContent=t('disc');if($('fAbout'))$('fAbout').textContent=LG==='ar'?'عن الموقع':'About';if($('fGui'))$('fGui').textContent=LG==='ar'?'أدلة الشراء':'Guides';
@@ -38,15 +40,17 @@ function liveCoupons(){return COUP.filter(function(c){if(!c.expires)return true;
 function drawCoupons(){const g=$('g');$('more').hidden=true;$('hot').hidden=true;$('empty').hidden=true;$('ct').innerHTML='';$('lab').textContent=t('coupT');
  const LC=liveCoupons();g.innerHTML=LC.length?LC.map((c,i)=>{const s=S.find(u=>u.id===c.store)||{};return `<div class="card cp"><div class="b"><div class="t">${esc(c.title||'')}</div><div class="cc">${esc(s.name?sname(s):c.store||'')}</div><div class="cpc">${esc(c.code)}</div><div class="nt">${esc(c.desc||'')}</div>${c.expires?`<div class="exp">${t('ends')}${esc(c.expires)}</div>`:''}<button class="btn" data-cp="${i}" style="border:0;font:inherit">${t('copy')}</button>${c.link?`<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link.replace('https://',''))}</a>`:''}</div></div>`}).join(''):`<div id="empty" style="grid-column:1/-1">${t('coupE')}</div>`}
 function draw(){
+try{localStorage.setItem('pf',JSON.stringify({s:SORT,p:MAXP,d:MIND,st:store,ct:cat}))}catch(e){}
 if(coupView){chips($('st'),[{id:'cp',name:'🎟 '+t('coup')},{id:'back',name:t('all')}],'cp',id=>{coupView=false;draw()});drawCoupons();ui();return}
  const inS=ALL.filter(x=>(store==='all'||x.store===store)&&(!favOnly||FAV.has(x.id))&&!(x.exp&&Date.parse(x.exp)<Date.now()));
  chips($('st'),[{id:'fav',name:'❤ '+t('fav')+' ('+FAV.size+')'},{id:'cp',name:'🎟 '+t('coup')},{id:'all',name:t('all')}].concat(S.map(s=>({id:s.id,name:sname(s)+(s.group==='global'?' 🌍':''),g:s.group==='global'}))),store,id=>{if(id==='cp'){coupView=true;draw();return}if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
  const cs=C.filter(c=>inS.some(x=>x.cat===c.id));
  chips($('ct'),[{id:'all',name:t('allc')}].concat(cs.map(c=>({id:c.id,name:cname(c)}))),cat,id=>{cat=id;n=BATCH;draw()});
  const cur=S.find(s=>s.id===store);
- $('lab').textContent=t('nc')+(cur&&LG==='ar'?' · '+cur.note:'');
  let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||NZ(x.title+' '+x.tar+' '+x.ten).includes(NZ(qs)))&&(!MAXP||x.price===null||x.price<=MAXP)&&(!MIND||(x.disc||0)>=MIND));
  L.sort((a,b)=>(a.price===null)-(b.price===null)||(SORT==='l'?a.price-b.price:SORT==='h'?b.price-a.price:SORT==='n'?(a.i-b.i):((b._b||0)-(a._b||0))||((a._r||0)-(b._r||0))));
+ const _c=(LG==='ar'?L.length+' عرض':L.length+' offers');
+ $('lab').textContent=t('nc')+' · '+_c+(cur&&LG==='ar'?' · '+cur.note:'');
  hot(L);window.__LC=L.length;
  $('empty').hidden=L.length>0;$('more').hidden=L.length<=n;
  let i0=0;$('g').innerHTML=L.slice(0,n).map(x=>{const s=S.find(u=>u.id===x.store)||{};const aff=x.aff;const gl=s.group==='global';
@@ -118,6 +122,7 @@ let busy=false;async function refresh(){if(busy)return;busy=true;const p=$('ptr'
 let y0=null;addEventListener('touchstart',e=>{y0=(scrollY<=0&&!$('dr').classList.contains('show'))?e.touches[0].clientY:null},{passive:true});
 addEventListener('touchmove',e=>{if(y0===null)return;const d=e.touches[0].clientY-y0;if(d>0)$('ptr').style.top=Math.min(d/2,60)-40+'px'},{passive:true});
 addEventListener('touchend',e=>{if(y0===null)return;const d=e.changedTouches[0].clientY-y0;y0=null;if(d>110)refresh();else $('ptr').style.top='-50px'});
+try{$('so').value=SORT;if(MAXP)$('mp').value=MAXP;const _l=$('lab');if(_l)_l.setAttribute('aria-live','polite')}catch(e){}
 ui();(function(){let c=null,cs='';try{cs=localStorage.getItem('fc')||'';c=cs?JSON.parse(cs):null}catch(e){c=null}
  if(c&&c.ix&&c.res){try{build(c)}catch(e){c=null}}
  getData(false).then(d=>{const ns=JSON.stringify(d);if(!c||ns!==cs){try{localStorage.setItem('fc',ns)}catch(e){}build(d)}}).catch(()=>{if(!c)hideSpl()})})();
