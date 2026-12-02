@@ -255,7 +255,7 @@ function open2(){const xs=[...CMP].map(id=>ALL.find(u=>u.id===id)).filter(Boolea
  const row=(label,fn)=>'<div class="cl">'+label+'</div>'+xs.map(fn).join('');
  const price=x=>x.price===null?'<span class="mut">'+(ar()?'في المتجر':'On store')+'</span>':'<span class="pv'+(minP!==null&&x.price===minP?' best':'')+'">'+f(x.price)+' '+esc(x.cur||'ج.م')+'</span>';
  const disc=x=>x.disc?'<span class="ch'+(x.disc===maxD?' best':'')+'">-'+x.disc+'%</span>':'<span class="mut">—</span>';
- const was=x=>x.was&&x.price!==null&&x.was>x.price?'<s class="mut">'+f(x.was)+' '+esc(x.cur||'ج.م')+'</s>':'<span class="mut">—</span>';
+ const was=x=>x.was&&x.price!==null&&x.was>x.price?'<s class="mut">'+f(x.was)+'</s> <span class="mut">'+esc(x.cur||'ج.م')+'</span>':'<span class="mut">—</span>';
  const save=x=>x.was&&x.price!==null&&x.was>x.price?'<span>'+f(x.was-x.price)+' '+esc(x.cur||'ج.م')+'</span>':'<span class="mut">—</span>';
  const store=x=>'<span>'+esc(sname(S.find(s=>s.id===x.store)||{})||'')+'</span>';
  ov.innerHTML='<div class="cmpin"><div class="cmph"><b>'+(ar()?'مقارنة العروض':'Compare deals')+'</b><button id="cmpx" aria-label="'+(ar()?'إغلاق':'Close')+'">×</button></div>'
