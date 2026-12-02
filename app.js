@@ -58,9 +58,9 @@ function drawCoupons(){const g=$('g');$('more').hidden=true;$('hot').hidden=true
  const LC=liveCoupons();g.innerHTML=LC.length?LC.map((c,i)=>{const s=S.find(u=>u.id===c.store)||{};return `<div class="card cp"><div class="b"><div class="t">${esc(c.title||'')}</div><div class="cc">${esc(s.name?sname(s):c.store||'')}</div><div class="cpc">${esc(c.code)}</div><div class="nt">${esc(c.desc||'')}</div>${c.expires?`<div class="exp">${t('ends')}${esc(c.expires)}</div>`:''}<button class="btn" data-cp="${i}" style="border:0;font:inherit">${t('copy')}</button>${c.link?`<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link.replace('https://',''))}</a>`:''}</div></div>`}).join(''):`<div id="empty" style="grid-column:1/-1">${t('coupE')}</div>`}
 function draw(){
 try{localStorage.setItem('pf',JSON.stringify({s:SORT,p:MAXP,d:MIND,st:store,ct:cat}))}catch(e){}
-if(coupView){chips($('st'),[{id:'cp',name:t('coup'),ic:IC.ticket},{id:'back',name:t('all')}],'cp',id=>{coupView=false;draw()});drawCoupons();ui();return}
+if(coupView){chips($('st'),[{id:'cp',name:t('coup')},{id:'back',name:t('all')}],'cp',id=>{coupView=false;draw()});drawCoupons();ui();return}
  const inS=ALL.filter(x=>(store==='all'||x.store===store)&&(!favOnly||FAV.has(x.id))&&!(x.exp&&Date.parse(x.exp)<Date.now()));
- chips($('st'),[{id:'fav',name:t('fav')+' ('+FAV.size+')',ic:IC.heart},{id:'cp',name:t('coup'),ic:IC.ticket},{id:'all',name:t('all')}].concat(S.map(s=>({id:s.id,name:sname(s),g:s.group==='global',ic:s.group==='global'?GLB:''}))),store,id=>{if(id==='cp'){coupView=true;draw();return}if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
+ chips($('st'),[{id:'fav',name:t('fav')+' ('+FAV.size+')',ic:IC.heart},{id:'cp',name:t('coup')},{id:'all',name:t('all')}].concat(S.map(s=>({id:s.id,name:sname(s),g:s.group==='global',ic:s.group==='global'?GLB:''}))),store,id=>{if(id==='cp'){coupView=true;draw();return}if(id==='fav'){favOnly=!favOnly;store='all'}else{favOnly=false;store=id}n=BATCH;draw()});
  const cs=C.filter(c=>inS.some(x=>x.cat===c.id));
  chips($('ct'),[{id:'all',name:t('allc')}].concat(cs.map(c=>({id:c.id,name:cname(c)}))),cat,id=>{cat=id;n=BATCH;draw()});
  const cur=S.find(s=>s.id===store);
