@@ -238,3 +238,9 @@ body.dk .rc{background:#1e1e1e;border-color:#333}body.dk .rc p{color:#aaa}body.d
 body.dk #nbar{background:#e9e9ef;color:#111}
 
 #sg{position:fixed;inset-inline:auto;top:0;left:0;width:auto;margin-top:0;max-height:62vh;overflow-y:auto;overscroll-behavior:contain}
+
+.sec2{flex-wrap:wrap;row-gap:0}
+.sec2 .recoSub{flex:1 0 100%;margin-top:2px}
+#dch{display:block;padding:0}
+#dch .drow{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
+#dch .drow::-webkit-scrollbar{display:none}
