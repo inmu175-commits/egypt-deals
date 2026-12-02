@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "categories": [
   {
    "id": "electronics",
@@ -63,14 +63,6 @@
    "affiliate": false,
    "note": "رابط عادي، لسه مش مشترك في برنامج الأفلييت",
    "file": "data/noon.json"
-  },
-  {
-   "id": "temu",
-   "name": "تيمو",
-   "group": "global",
-   "affiliate": false,
-   "note": "رابط عادي، بدون عمولة",
-   "file": "data/temu.json"
   },
   {
    "id": "aliexpress",
