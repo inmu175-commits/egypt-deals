@@ -1,0 +1,61 @@
+{
+ "updated": "2026-12-02",
+ "note": "Tracked affiliate and earning programs. Status as last seen.",
+ "programs": [
+  {
+   "id": "tallaby",
+   "name": "Tallaby (طلبي)",
+   "type": "sell-online referral",
+   "status": "active",
+   "group": "egypt",
+   "link": "https://www.tallaby.com/?ref=3P6FRXF",
+   "code": "3P6FRXF",
+   "payout": "EGP 100 per referred seller who tops up $5 within 60 days. Withdrawal from EGP 500 by bank or Vodafone Cash.",
+   "note": "Pays on referred sellers, not shoppers. Belongs with sell-online content, not the deals feed.",
+   "source": "https://www.tallaby.com/en/affiliates"
+  },
+  {
+   "id": "jumia",
+   "name": "Jumia Egypt",
+   "status": "active",
+   "group": "egypt"
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon Associates Egypt",
+   "status": "active",
+   "group": "egypt",
+   "code": "egyptdeals0be-21"
+  },
+  {
+   "id": "aliexpress",
+   "name": "AliExpress (Admitad)",
+   "status": "approved",
+   "group": "global"
+  },
+  {
+   "id": "alibaba",
+   "name": "Alibaba (Admitad)",
+   "status": "approved",
+   "group": "global"
+  },
+  {
+   "id": "noon",
+   "name": "Noon",
+   "status": "pending",
+   "group": "egypt"
+  },
+  {
+   "id": "boostiny",
+   "name": "Boostiny (ArabyAds)",
+   "status": "pending review (applied Dec 2, reply expected within 5 working days)",
+   "group": "egypt"
+  },
+  {
+   "id": "buyegypt",
+   "name": "Buy Egypt",
+   "status": "under review",
+   "group": "egypt"
+  }
+ ]
+}
