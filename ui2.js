@@ -36,7 +36,7 @@ function picksHtml(){const day=Math.floor((Date.now()+72e5)/864e5),dd=dotd().mat
  const E=ALL.filter(x=>x.id!==skip&&!x.ph&&x.price!==null&&x.price>=30&&x.img&&x.disc>=30&&x.disc<=85&&x.was>x.price&&(!x.stars||parseFloat(x.stars)>=4)&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>(b.disc*(1+(parseFloat(b.stars)||3.5)/10))-(a.disc*(1+(parseFloat(a.stars)||3.5)/10))||(a.id<b.id?-1:1)).slice(0,40);
  if(E.length<4)return '';const cnt={},P=[];for(let k=0;k<E.length&&P.length<8;k++){const x=E[(k+day*3)%E.length];if(P.includes(x)||(cnt[x.store]||0)>=2)continue;cnt[x.store]=(cnt[x.store]||0)+1;P.push(x)}
  const ar=LG!=='en';
- return `<div class="sec">${ar?'ترشيحاتنا':'Our picks'}<small class="recoSub">${ar?'أقوى خصومات مقارنة بالسعر السابق':'Biggest drops vs the previous price'}</small></div><div class="picks">${P.map(x=>`<div class="pk" tabindex="0" role="button" data-id="${esc(x.id)}"><div class="pi"><img src="${esc(x.img)}" alt="" loading="lazy"><em>-${x.disc}%</em></div><b>${esc(title(x))}</b><span>${f(x.price)} ${esc(x.cur||'ج.م')}${x.stars?' · ★ '+esc(x.stars):''}</span></div>`).join('')}</div>`}
+ return `<div class="sec sec2"><span>${ar?'ترشيحاتنا':'Our picks'}</span><small class="recoSub">${ar?'أقوى خصومات مقارنة بالسعر السابق':'Biggest drops vs the previous price'}</small></div><div class="picks">${P.map(x=>`<div class="pk" tabindex="0" role="button" data-id="${esc(x.id)}"><div class="pi"><img src="${esc(x.img)}" alt="" loading="lazy"><em>-${x.disc}%</em></div><b>${esc(title(x))}</b><span>${f(x.price)} ${esc(x.cur||'ج.م')}${x.stars?' · ★ '+esc(x.stars):''}</span></div>`).join('')}</div>`}
 function inviteHtml(){const ar=LG!=='en';return `<div class="inv"><b>${ar?'عجبك التطبيق؟ ابعته لصحابك':'Like the app? Share it'}</b><span>${ar?'عروض مصر في مكان واحد: جوميا ونون وأمازون وعلي إكسبريس':'Egypt deals in one place: Jumia, Noon, Amazon, AliExpress'}</span><div class="ivr"><button class="invb" data-k="wa">WhatsApp</button><button class="invb" data-k="fb">Facebook</button><button class="invb" data-k="cp">${ar?'نسخ الرابط':'Copy link'}</button></div></div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('.invb');if(!b)return;const u='https://inmu175-commits.github.io/egypt-deals/',ar=LG!=='en',tx=ar?'لقيت تطبيق بيجمّع عروض وخصومات جوميا ونون وأمازون في مكان واحد، جربه: ':'Found an app collecting Egypt deals in one place: ';
  try{if(typeof track==='function')track('share_app_'+b.dataset.k)}catch(_){}
@@ -201,8 +201,13 @@ if('serviceWorker'in navigator){document.addEventListener('visibilitychange',()=
 
 (function(){
 const ar=()=>LG!=='en';
-function discChips(){const c=document.getElementById('ctl');if(!c)return;let w=document.getElementById('dch');if(!w){w=document.createElement('div');w.id='dch';c.after(w);w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MIND=+b.dataset.m;n=BATCH;draw()})}
- const L=[0,20,30,50,70];const h=L.map(m=>`<button data-m="${m}" class="${MIND===m?'on':''}">${m?(ar()?'خصم '+m+'%+':m+'%+ off'):(ar()?'كل الخصومات':'All discounts')}</button>`).join('');if(w.dataset.h!==h+LG){w.dataset.h=h+LG;w.innerHTML=h}}
+function discChips(){const c=document.getElementById('ctl');if(!c)return;let w=document.getElementById('dch');
+ if(!w){w=document.createElement('div');w.id='dch';c.after(w);w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p!==undefined){MAXP=+b.dataset.p;const mp=document.getElementById('mp');if(mp)mp.value=MAXP||'';n=BATCH;draw();return}
+  MIND=+b.dataset.m;n=BATCH;draw()})}
+ const L=[0,20,30,50,70];const h=L.map(m=>`<button data-m="${m}" class="${MIND===m?'on':''}">${m?(ar()?'خصم \u2066'+m+'%+\u2069':m+'%+ off'):(ar()?'كل الخصومات':'All discounts')}</button>`).join('');
+ const P=[0,250,500,1000,2000];const ph=P.map(p2=>`<button data-p="${p2}" class="${(MAXP||0)===p2?'on':''}">${p2?(ar()?'تحت '+p2+' ج.م':'Under '+p2):(ar()?'أي سعر':'Any price')}</button>`).join('');
+ const key=h+ph+LG;if(w.dataset.h!==key){w.dataset.h=key;w.innerHTML='<div class="drow">'+h+'</div><div class="drow">'+ph+'</div>'}}
 function alerts(){if(!ALL.length)return;const ids=[...DROPS].filter(i=>FAV.has(i));let b=document.getElementById('dab');
  const can='Notification'in window;const perm=can?Notification.permission:'denied';
  if(!ids.length&&perm!=='default'){if(b)b.remove();return}
