@@ -16,7 +16,7 @@ for s in stores:
     except Exception as e: print('skip',s,e); continue
     for it in d.get('items',[]):
         pr=it.get('price')
-        k=it.get('key') or ikey(it)
+        k=it.get('key') or ikey(it,s)
         if isinstance(pr,(int,float)) and k: cur[k]=pr
 try: old,sha=get('data/history.json')
 except Exception: old,sha={"h":{}},None
