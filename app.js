@@ -36,9 +36,8 @@ let COUP=[],coupView=false,SORT='d',MAXP=0,MIND=0,SEEN=JSON.parse(localStorage.g
 const PF=(()=>{try{return JSON.parse(localStorage.getItem('pf')||'{}')}catch(e){return{}}})();
 try{SORT=PF.s||'d';MAXP=PF.p||0;MIND=PF.d||0;store=PF.st||'all';cat=PF.ct||'all'}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const isoPh="[A-Za-z][A-Za-z0-9&'\u2019.,:+()\\-\\/]*(?:\\s+[A-Za-z0-9&'\u2019.,:+()\\-\\/]+)*";
-const isoList=s=>String(s).replace(new RegExp('('+isoPh+')(\\s+\u0648\\s+('+isoPh+'))+','g'),m=>'\u2066'+m+'\u2069');
-const iso=s=>isoList(String(s)).replace(new RegExp(isoPh,'g'),m=>'\u2066'+m+'\u2069');
+const bdiRe=/([A-Za-z][A-Za-z0-9&'\u2019.,:+()\\-\\/]*(?:\\s+[A-Za-z0-9&'\u2019.,:+()\\-\\/]+)*)/g;
+const bdi=s=>String(s).split(bdiRe).map((p,k)=>k%2?'<bdi dir="ltr">'+esc(p)+'</bdi>':esc(p)).join('');
 const sname=s=>LG==='en'?(SE[s.id]||s.name):s.name,cname=c=>LG==='en'?(CE[c.id]||c.ar):c.ar;
 function title(x){if(TR[x.id])return TR[x.id];if(LG==='en'&&x.ten)return x.ten;if(LG==='ar'&&x.tar)return x.tar;return x.title}
 function chips(el,arr,cur,fn){el.innerHTML=arr.map(a=>`<button class="chip ${a.g?'g':''} ${cur===a.id?'on':''}" data-id="${a.id}">${a.ic||''}${esc(a.name)}</button>`).join('');
@@ -58,7 +57,7 @@ $('sup').textContent=t('rep');$('fPriv').textContent=t('priv');$('fDisc').textCo
 function hot(L){const el=$('hot');if(!el)return;const H=(store==='all'&&cat==='all'&&!qs&&!MAXP&&!favOnly)?ALL.filter(x=>!x.ph&&x.price!==null&&x.disc&&!(x.exp&&Date.parse(x.exp)<Date.now())).sort((a,b)=>b.disc-a.disc).slice(0,8):[];el.hidden=!H.length;el.innerHTML=H.length?'<div class="hh">'+IC.flame+' '+t('hot')+'</div><div class="hs">'+H.map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener sponsored" class="hc"><img src="${esc(x.img)}" alt="" loading="lazy"><b>${x.disc}%</b><span>${f(x.price)}</span></a>`).join('')+'</div>':''}
 function liveCoupons(){return COUP.filter(function(c){if(!c.expires)return true;var s=String(c.expires),m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);var ts=NaN;if(m){var y=+m[3];if(y<100)y+=2000;ts=new Date(y,+m[2]-1,+m[1]).getTime()}else ts=Date.parse(s);return isNaN(ts)||ts>=Date.now()-864e5})}
 function drawCoupons(){const g=$('g');$('more').hidden=true;$('hot').hidden=true;$('empty').hidden=true;$('ct').innerHTML='';$('lab').textContent=t('coupT');
- const LC=liveCoupons();g.innerHTML=LC.length?LC.map((c,i)=>{const s=S.find(u=>u.id===c.store)||{};return `<div class="card cp"><div class="b"><div class="t">${esc(c.title||'')}</div><div class="cc">${esc(s.name?sname(s):c.store||'')}</div><div class="cpc">${esc(c.code)}</div><div class="nt">${esc(c.desc||'')}</div>${c.expires?`<div class="exp">${t('ends')}${esc(c.expires)}</div>`:''}<button class="btn" data-cp="${i}" style="border:0;font:inherit">${t('copy')}</button>${c.link?`<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link.replace('https://',''))}</a>`:''}</div></div>`}).join(''):`<div id="empty" style="grid-column:1/-1">${t('coupE')}</div>`}
+ const LC=liveCoupons();g.innerHTML=LC.length?LC.map((c,i)=>{const s=S.find(u=>u.id===c.store)||{};return `<div class="card cp"><div class="b"><div class="t">${bdi(c.title||'')}</div><div class="cc">${esc(s.name?sname(s):c.store||'')}</div><div class="cpc">${esc(c.code)}</div><div class="nt">${bdi(c.desc||'')}</div>${c.expires?`<div class="exp">${t('ends')}${esc(c.expires)}</div>`:''}<button class="btn" data-cp="${i}" style="border:0;font:inherit">${t('copy')}</button>${c.link?`<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link.replace('https://',''))}</a>`:''}</div></div>`}).join(''):`<div id="empty" style="grid-column:1/-1">${t('coupE')}</div>`}
 function draw(){
 try{localStorage.setItem('pf',JSON.stringify({s:SORT,p:MAXP,d:MIND,st:store,ct:cat}))}catch(e){}
 if(coupView){chips($('st'),[{id:'cp',name:t('coup')},{id:'back',name:t('all')}],'cp',id=>{coupView=false;draw()});drawCoupons();ui();return}
