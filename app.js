@@ -14,6 +14,8 @@ en:{search:'Search products...',hi:'Welcome',hiN:'Hello, ',all:'All stores',allc
 const CE={electronics:'Electronics',home:'Home & Kitchen',fashion:'Fashion',beauty:'Beauty & Care',kids:'Kids & Toys',sports:'Sports',grocery:'Grocery',other:'Other'},SE={jumia:'Jumia Egypt',amazon:'Amazon Egypt',noon:'Noon',temu:'Temu',aliexpress:'AliExpress',alibaba:'Alibaba'};
 let LG=localStorage.getItem('lg')||'ar';const t=k=>(T[LG]||T.ar)[k];
 Object.assign(T.ar,{favL:'رابط المفضلة',favLc:'اتعمل نسخ للرابط ✓ افتحه على أي جهاز',favLn:'مفيش مفضلة لسه، دوس على القلب في أي عرض',favLi:'اتضاف {n} عرض للمفضلة'});
+Object.assign(T.ar,{down:'خدمة الرسائل مش شغالة دلوقتي. ابعتلنا على تيليجرام @egyptdealsg وهنرد عليك.'});
+Object.assign(T.en,{down:'The message service is down right now. Ping us on Telegram @egyptdealsg and we will reply.'});
 Object.assign(T.en,{favL:'Favorites link',favLc:'Link copied ✓ open it on any device',favLn:'No favorites yet, tap the heart on any deal',favLi:'{n} deals added to favorites'});
 const FLG='<svg class="ic fl" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.4" fill="#ce1126"/><rect y="5.4" width="24" height="5.3" fill="#fff"/><rect y="10.7" width="24" height="5.3" fill="#000"/></svg>';
 const GLB='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.5 12h17"/></svg>';
@@ -85,6 +87,7 @@ if(coupView){chips($('st'),[{id:'cp',name:t('coup')},{id:'back',name:t('all')}],
 function left(e){let m=Math.max(0,Date.parse(e)-Date.now());const d=Math.floor(m/864e5),hh=Math.floor(m%864e5/36e5),mm=Math.floor(m%36e5/6e4);return d?d+t('day')+hh+t('h'):hh+t('h')+' '+mm+t('m')}
 function track(ev,id){if(!CFG.endpoint)return;try{navigator.sendBeacon(CFG.endpoint,JSON.stringify({kind:'event',event:ev,id:id||'',t:Date.now()}))}catch(e){}}
 function post(o){return fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}
+async function alive(){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),4500);const r=await fetch(CFG.endpoint,{mode:'cors',cache:'no-store',signal:c.signal});clearTimeout(to);const x=await r.text();return !!r.ok&&/^\s*ok/i.test(x)}catch(e){return false}}
 async function translate(x){if(TR[x.id]){delete TR[x.id];draw();return}
  const to=LG==='en'?'en':'ar',from=to==='en'?'ar':'en',src=x.title;
  if(LG==='en'&&x.ten){TR[x.id]=x.ten;draw();return}if(LG==='ar'&&x.tar){TR[x.id]=x.tar;draw();return}
@@ -116,7 +119,8 @@ $('sup').onclick=()=>openRep(t('smt'),'bug','','');
 $('sclose').onclick=()=>$('sm').classList.remove('show');
 $('ssend').onclick=async()=>{const m=$('smg').value.trim();if(m.length<3){$('sres').textContent='...';return}
  if($('shp').value)return;if(!CFG.endpoint){$('sres').textContent='خدمة الرسائل لسه بتتجهز. جرب كمان شوية أو كلمنا على تيليجرام.';return}
- $('sres').textContent='...';try{await post({kind:'report',type:$('sty').value,name:$('snm').value.slice(0,80)||name(),contact:$('sct').value.slice(0,120),message:m.slice(0,1500),ref:$('spr').value.slice(0,300),ua:navigator.userAgent.slice(0,120)});$('sres').textContent=t('sent');$('smg').value=''}catch(e){$('sres').textContent='Error'}};
+ $('sres').textContent='...';if(!(await alive())){$('sres').textContent=t('down');return}
+ try{await post({kind:'report',type:$('sty').value,name:$('snm').value.slice(0,80)||name(),contact:$('sct').value.slice(0,120),message:m.slice(0,1500),ref:$('spr').value.slice(0,300),ua:navigator.userAgent.slice(0,120)});$('sres').textContent=t('sent');$('smg').value=''}catch(e){$('sres').textContent='Error'}};
 setInterval(()=>{if(ALL.some(x=>x.exp))draw()},60000);
 $('more').onclick=()=>{n+=BATCH;draw()};
 $('q').oninput=e=>{qs=e.target.value.trim().toLowerCase();n=BATCH;draw()};
