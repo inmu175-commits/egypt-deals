@@ -1,4 +1,5 @@
 
+try{if(window.top!==window.self){window.top.location.replace(location.href)}}catch(e){try{document.documentElement.style.visibility='hidden'}catch(_){}}
 const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com|rayashop\.com|dream2000\.com|rzekl\.com))$/i;
 const OKI=/^https:\/\//i;
 const NOIMG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1f1f4"/><path d="M30 38h40l-4 30H34z" fill="none" stroke="#c4c4cc" stroke-width="4" stroke-linejoin="round"/><path d="M40 38c0-12 20-12 20 0" fill="none" stroke="#c4c4cc" stroke-width="4"/></svg>');
@@ -161,7 +162,7 @@ try{$('so').value=SORT;if(MAXP)$('mp').value=MAXP;const _l=$('lab');if(_l)_l.set
 ui();(function(){let c=null,cs='';try{cs=localStorage.getItem('fc')||'';c=cs?JSON.parse(cs):null}catch(e){c=null}
  if(c&&c.ix&&c.res){try{build(c)}catch(e){c=null}}
  getData(false).then(d=>{const ns=JSON.stringify(d);if(!c||ns!==cs){try{localStorage.setItem('fc',ns)}catch(e){}build(d)}}).catch(()=>{if(!c)hideSpl()})})();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'});
 setTimeout(()=>{const s=document.getElementById('spl');if(s)s.remove()},4500);
 
 $('so').onchange=e=>{SORT=e.target.value;n=BATCH;draw()};$('mp').oninput=e=>{MAXP=Number(e.target.value)||0;n=BATCH;draw()};
