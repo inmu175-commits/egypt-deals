@@ -85,7 +85,7 @@ header.sm{padding-top:8px;padding-bottom:8px}header.sm .gr{display:none}
 .rib.hi{animation:rp 1.8s ease-in-out infinite}@keyframes rp{50%{filter:brightness(1.25);transform:scale(1.06)}}
 #tabs{background:color-mix(in srgb,var(--cd) 78%,transparent);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border:1px solid #fff3;position:fixed}
 #tabs button{position:relative}#tabs button.on::before{content:"";position:absolute;top:-6px;width:28px;height:4px;border-radius:0 0 6px 6px;background:var(--o);box-shadow:0 4px 12px var(--o)}
-.sec{position:relative}.sec::before{content:"";width:5px;height:18px;border-radius:4px;background:linear-gradient(var(--o),#ff3d00);margin-inline-end:8px;display:inline-block;vertical-align:middle}
+.sec{position:relative}.sec::before{display:none}
 .sec{justify-content:flex-start}
 .cg{box-shadow:0 6px 14px #0001,0 1px 0 #fff8 inset}.cg i{filter:drop-shadow(0 4px 4px #0003)}
 .stl i{background-image:linear-gradient(160deg,#fff4,#0002)}
