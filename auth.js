@@ -14,8 +14,8 @@ async function load(){if(M)return M;const cfg=await fetch('fbcfg.json').then(r=>
 window.FBX={load,user:()=>U};
 function authUI(){const el=$('mAuth');if(!el)return;
  if(U){el.innerHTML='<button class="mi" id="mOut">⎋ '+T('signout')+'</button>';$('mOut').onclick=async()=>{const m=await load();await m.au.signOut(m.auth)};
-  const av=$('av'),p=U.photoURL;if(p&&/^https:\/\//.test(p)){av.innerHTML='';const i=document.createElement('img');i.src=p;i.alt='';av.appendChild(i)}else av.textContent='👤';$('pe').textContent=U.email||''}
- else{el.innerHTML='<button class="mi" id="mIn">🔐 '+T('signin')+'</button>';$('mIn').onclick=()=>{$('am').classList.add('show');labels()};$('av').textContent='👤';$('pe').textContent=''}}
+  const av=$('av'),p=U.photoURL;if(p&&/^https:\/\//.test(p)){av.innerHTML='';const i=document.createElement('img');i.src=p;i.alt='';av.appendChild(i)}else av.innerHTML=(window.IC&&window.IC.user)||'';$('pe').textContent=U.email||''}
+ else{el.innerHTML='<button class="mi" id="mIn">'+window.IC.lock+' '+T('signin')+'</button>';$('mIn').onclick=()=>{$('am').classList.add('show');labels()};$('av').innerHTML=window.IC.user;$('pe').textContent=''}}
 function labels(){$('amt').textContent=T('guest');$('aG').textContent=T('gg');$('aE').placeholder=T('email');$('aP').placeholder=T('pass');$('aSi').textContent=T('si');$('aSu').textContent=T('su');$('aRs').textContent=T('reset');$('aX').textContent=T('cancel')}
 window.authUI=authUI;
 window.favSync=async f=>{if(!U||!M)return;try{await M.fs.setDoc(M.fs.doc(M.db,'users',U.uid),{favs:f.slice(0,300)},{merge:true})}catch(e){}};
