@@ -27,6 +27,11 @@ const IC={
  flag:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3v18"/><path d="M6 4.5h11l-2 4 2 4H6"/></svg>',
  pen:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16Z"/></svg>',
  info:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>'};
+IC.lock='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+IC.refresh='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4.5V10h-5.5"/></svg>';
+IC.out='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5 10.5 13.5"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
+IC.user='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.9-5.2 7-5.2s5.8 1.6 7 5.2"/></svg>';
+window.IC=IC;
 let COUP=[],coupView=false,SORT='d',MAXP=0,MIND=0,SEEN=JSON.parse(localStorage.getItem('seen')||'null'),PH=JSON.parse(localStorage.getItem('ph')||'{}'),NEWIDS=new Set(),DROPS=new Set(),S=[],C=[],ALL=[],store='all',cat='all',n=BATCH,qs='',CFG={},UPD='',FAV=new Set(JSON.parse(localStorage.getItem('fav')||'[]')),favOnly=false,TR={},USERNAME=localStorage.getItem('uname')||'',USER=null;
 const PF=(()=>{try{return JSON.parse(localStorage.getItem('pf')||'{}')}catch(e){return{}}})();
 try{SORT=PF.s||'d';MAXP=PF.p||0;MIND=PF.d||0;store=PF.st||'all';cat=PF.ct||'all'}catch(e){}
@@ -40,9 +45,9 @@ function ui(){$('tSort').textContent=t('sort');$('tMax').textContent=t('maxp');c
  $('q').placeholder=t('search');$('gr').textContent=name()?t('hiN')+name():t('hi');
  $('more').textContent=t('more');$('empty').textContent=t('empty');$('foot').textContent=t('foot');document.querySelector('.soch').textContent=t('soch');
 $('sup').textContent=t('rep');$('fPriv').textContent=t('priv');$('fDisc').textContent=t('disc');if($('fAbout'))$('fAbout').textContent=LG==='ar'?'عن الموقع':'About';if($('fGui'))$('fGui').textContent=LG==='ar'?'أدلة الشراء':'Guides';
- $('mName').innerHTML=IC.pen+' '+t('myname');$('mFav').innerHTML=IC.heart+' '+t('favs')+' ('+FAV.size+')';$('mRef').textContent='⟳ '+t('refresh');
+ $('mName').innerHTML=IC.pen+' '+t('myname');$('mFav').innerHTML=IC.heart+' '+t('favs')+' ('+FAV.size+')';$('mRef').innerHTML=IC.refresh+' '+t('refresh');
  $('tDark').textContent=t('dark');$('tSize').textContent=t('size');$('tLang').textContent=t('lang');$('mNot').innerHTML=IC.bell+' '+t('notif');$('mNot').href='https://t.me/egyptdealsg';
- $('tPages').textContent=t('pages');$('mAbout').innerHTML=IC.info+' '+t('about');$('abt').textContent=t('aboutT');$('mRep').innerHTML=IC.flag+' '+t('rep');$('mShare').textContent='↗ '+t('share');
+ $('tPages').textContent=t('pages');$('mAbout').innerHTML=IC.info+' '+t('about');$('abt').textContent=t('aboutT');$('mRep').innerHTML=IC.flag+' '+t('rep');$('mShare').innerHTML=IC.out+' '+t('share');
  $('mPriv').textContent=t('priv');$('mDisc').textContent=t('disc');$('ver').textContent=t('ver')+VER+(UPD?' · '+t('upd')+UPD:'');
  $('pn').textContent=name()||t('hi');$('swDk').classList.toggle('on',document.body.classList.contains('dk'));$('smt').textContent=t('smt');{const o=$('sty').options;o[0].text=t('rBug');o[1].text=t('rSug');o[2].text=t('rLink');o[3].text=t('rOther');$('snm').placeholder=t('rName');$('sct').placeholder=t('rContact');$('smg').placeholder=t('rMsg');$('ssend').textContent=t('send');$('sclose').textContent=t('close')}
  $('lAr').style.fontWeight=LG==='ar'?'800':'400';$('lEn').style.fontWeight=LG==='en'?'800':'400';
