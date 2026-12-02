@@ -187,8 +187,9 @@ const day=()=>new Date().toISOString().slice(0,10);
 function record(){if(!ALL.length)return;const d=day();let ch=false;ALL.forEach(x=>{if(x.price===null||!x.key)return;const a=H[x.key]||(H[x.key]=[]);const last=a[a.length-1];if(!last||last[0]!==d){a.push([d,x.price]);if(a.length>30)a.shift();ch=true}else if(last[1]!==x.price){last[1]=x.price;ch=true}});
  if(ch){const ks=Object.keys(H);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>delete H[k]);try{localStorage.setItem(KEY,JSON.stringify(H))}catch(e){}}}
 const od3=draw;draw=function(){od3();record()};record();
-let RH={};try{fetch('data/history.json?v='+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.h&&j.keyed_by==='key')RH=j.h}).catch(()=>{})}catch(e){}
+let RH={};try{fetch('data/history.json?v='+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.h&&j.keyed_by==='key')RH=j.h;try{if(window.lowestFor)draw()}catch(e){}}).catch(()=>{})}catch(e){}
 function merged(id){const m={};(H[id]||[]).forEach(p=>m[p[0]]=p[1]);(RH[id]||[]).forEach(p=>m[p[0]]=p[1]);return Object.keys(m).sort().slice(-30).map(k=>[k,m[k]])}
+window.lowestFor=function(id){try{const it=ALL.find(u=>u.id===id);if(!it||it.price===null||!it.key)return false;const a=merged(it.key);if(a.length<3)return false;let mn=Infinity;a.forEach(p=>{if(p[1]<mn)mn=p[1]});return it.price<=mn+0.01}catch(e){return false}};
 function spark(id){const it=ALL.find(u=>u.id===id);const a=it&&it.key?merged(it.key):[];const tx=LG==='en'?{t:'Price history',s:'Tracking started. A chart appears after the price is seen on 2 different days.',lo:'Lowest seen ',now:'Now '}:{t:'تاريخ السعر',s:'بدأنا نتابع السعر. الرسم هيظهر بعد ما نشوفه في يومين مختلفين.',lo:'أقل سعر شفناه ',now:'دلوقتي '};
  if(a.length<2)return `<div class="spk"><b>${tx.t}</b><br><small>${tx.s}</small></div>`;
  const ps=a.map(p=>p[1]),mn=Math.min(...ps),mx=Math.max(...ps),r=mx-mn||1,W=300,Hh=44;
