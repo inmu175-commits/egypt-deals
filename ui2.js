@@ -268,7 +268,7 @@ function open2(){const xs=[...CMP].map(id=>ALL.find(u=>u.id===id)).filter(Boolea
  +row(ar()?'بتوفر':'You save',save)
  +row(ar()?'المتجر':'Store',store)
  +row(ar()?'الشحن':'Shipping',()=>'<span class="mut">'+(ar()?'مش معروف':'Not listed')+'</span>')
- +row('',x=>'<button class="cmpo" data-co="'+esc(x.id)+'">'+(ar()?'افتح العرض':'Open deal')+'</button>')
+ +row('',x=>'<button class="cmpo" data-co="'+esc(x.id)+'">'+(ar()?'افتح':'Open')+'</button>')
  +'</div><div class="cmpn">'+(ar()?'الشحن مش موجود في بيانات العروض، فالمقارنة على السعر والخصم والمتجر. الأخضر هو الأفضل في صفه.':'Shipping is not in the deal data, so this compares price, discount and store. Green marks the best in its row.')+'</div></div>';
  ov.classList.add('show')}
 bar();
