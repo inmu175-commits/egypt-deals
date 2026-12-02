@@ -65,6 +65,15 @@
    "file": "data/noon.json"
   },
   {
+   "id": "temu",
+   "name": "تيمو",
+   "group": "global",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/temu.json",
+   "hidden": true
+  },
+  {
    "id": "aliexpress",
    "name": "علي إكسبرس",
    "group": "global",
