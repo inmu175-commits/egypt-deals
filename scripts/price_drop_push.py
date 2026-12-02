@@ -6,7 +6,7 @@ today=h.get('updated')
 titles={}
 ids={}
 for f in glob.glob('data/*.json'):
-    if f.endswith(('index.json','history.json')):continue
+    if f.endswith(('index.json','history.json')) or f.split('/')[-1].startswith('review-'):continue
     try:
         for it in json.load(open(f)).get('items',[]):
             k=it.get('key') or it['id'];titles[k]=it.get('title','');ids[k]=it['id']
@@ -39,7 +39,7 @@ print('sent',sent)
 # ---- daily category alert: best deal per category, to subscribers of tag c_<cat> ----
 cats={}
 for f in glob.glob('data/*.json'):
-    if f.endswith(('index.json','history.json','coupons.json','recommendations.json')):continue
+    if f.endswith(('index.json','history.json','coupons.json','recommendations.json')) or f.split('/')[-1].startswith('review-'):continue
     try:
         for it in json.load(open(f)).get('items',[]):
             p,w=it.get('price'),it.get('was')
