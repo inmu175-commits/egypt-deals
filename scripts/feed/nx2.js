@@ -1,0 +1,2 @@
+for(let y=0;y<8;y++){window.scrollTo(0,y*900);await new Promise(r=>setTimeout(r,500))}
+const seen=new Set();const out=[];document.querySelectorAll('a[href*="/p/"]').forEach(a=>{const l=a.href.split("?")[0];if(seen.has(l))return;seen.add(l);const im=a.querySelector("img");out.push({l,i:im&&(im.currentSrc||im.src),t:a.innerText.split("\n").map(s=>s.trim()).filter(Boolean).join(" | ")})});return JSON.stringify(out.slice(0,30))
