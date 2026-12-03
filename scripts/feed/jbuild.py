@@ -5,7 +5,11 @@ cur=json.load(urllib.request.urlopen("https://inmu175-commits.github.io/egypt-de
 keep=[i for i in cur if "jmia.io" in i["link"]]
 def num(s):
     m=re.search(r"[\d,]+(?:\.\d+)?",s or ""); return float(m.group().replace(",","")) if m else None
-plan=[("electronics","mobile-phones",8),("electronics","laptops",8),("electronics","televisions",8),("home","home-kitchen",12),("beauty","health-beauty",12),("fashion","womens-fashion",6),("fashion","mens-fashion",6),("grocery","groceries",12),("kids","baby-products",12),("sports","sporting-goods",12)]
+# Commission-led weighting (JForce grid, 2026-12-03): clothes/shoes/sports/school/books 7%,
+# accessories/computers/kids clothing 4%, home appliances/furniture/cameras 2%,
+# screens & audio 1.33%, phones 1%. Lead with 7% and 4%; phones and TVs are no longer scraped.
+plan=[("fashion","womens-fashion",14),("fashion","mens-fashion",14),("sports","sporting-goods",12),("kids","baby-products",10),("books","books",8),("office","school-supplies",8),("computing","laptops",8),("home","home-kitchen",8)]
+TIER={"fashion":0,"sports":0,"books":0,"office":0,"kids":1,"computing":1,"home":2,"beauty":3,"electronics":4,"grocery":5}
 out=list(keep);seen={i["link"] for i in keep};n=len(keep)
 for cat,s,k in plan:
     c=0
@@ -19,6 +23,7 @@ for cat,s,k in plan:
         it["key"]=ikey(it,"jumia"); it["id"]="jumia-"+it["key"]
         out.append(it)
         if c>=k: break
+out.sort(key=lambda i: TIER.get(i.get("cat"),3))
 for i in out:
     i["key"]=ikey(i,"jumia"); i["id"]="jumia-"+i["key"]
 json.dump({"store":"jumia","updated":datetime.date.today().isoformat(),"items":out},open("jumia_new.json","w"),ensure_ascii=False)
