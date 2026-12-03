@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else '/tmp')
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else '/tmp')
 from keyfn import ikey
 import hashlib,json,glob,base64,urllib.request,datetime
 p=open(glob.glob('/home/sandbox/.vault/github-egypt-deals-feed-token-*/password')[0]).read().strip()
