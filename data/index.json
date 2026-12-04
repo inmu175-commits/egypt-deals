@@ -54,7 +54,9 @@
    "group": "egypt",
    "affiliate": true,
    "note": "روابط أفلييت",
-   "file": "data/amazon.json"
+   "file": "data/amazon.json",
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
   },
   {
    "id": "noon",
@@ -71,7 +73,9 @@
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/temu.json",
-   "hidden": true
+   "hidden": true,
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
   },
   {
    "id": "aliexpress",
@@ -79,7 +83,9 @@
    "group": "global",
    "affiliate": true,
    "note": "رابط عمولة عبر Admitad",
-   "file": "data/aliexpress.json"
+   "file": "data/aliexpress.json",
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
   },
   {
    "id": "2b",
@@ -95,7 +101,9 @@
    "group": "global",
    "affiliate": true,
    "note": "رابط عمولة عبر Admitad",
-   "file": "data/alibaba.json"
+   "file": "data/alibaba.json",
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
   },
   {
    "id": "raya",
