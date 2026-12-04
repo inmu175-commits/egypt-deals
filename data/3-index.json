@@ -1,0 +1,159 @@
+{
+ "version": 2,
+ "updated": "2026-12-02",
+ "categories": [
+  {
+   "id": "electronics",
+   "ar": "إلكترونيات"
+  },
+  {
+   "id": "home",
+   "ar": "البيت والمطبخ"
+  },
+  {
+   "id": "fashion",
+   "ar": "موضة"
+  },
+  {
+   "id": "beauty",
+   "ar": "جمال وعناية"
+  },
+  {
+   "id": "kids",
+   "ar": "أطفال وألعاب"
+  },
+  {
+   "id": "sports",
+   "ar": "رياضة"
+  },
+  {
+   "id": "grocery",
+   "ar": "سوبر ماركت"
+  },
+  {
+   "id": "other",
+   "ar": "أخرى"
+  },
+  {
+   "id": "digital",
+   "ar": "كتب وملفات رقمية"
+  }
+ ],
+ "stores": [
+  {
+   "id": "jumia",
+   "name": "جوميا مصر",
+   "group": "egypt",
+   "affiliate": true,
+   "note": "روابط أفلييت",
+   "file": "data/jumia.json"
+  },
+  {
+   "id": "amazon",
+   "name": "أمازون مصر",
+   "group": "egypt",
+   "affiliate": true,
+   "note": "روابط أفلييت",
+   "file": "data/amazon.json",
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
+  },
+  {
+   "id": "noon",
+   "name": "نون",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، لسه مش مشترك في برنامج الأفلييت",
+   "file": "data/noon.json"
+  },
+  {
+   "id": "temu",
+   "name": "تيمو",
+   "group": "global",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/temu.json",
+   "hidden": true,
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
+  },
+  {
+   "id": "aliexpress",
+   "name": "علي إكسبرس",
+   "group": "global",
+   "affiliate": true,
+   "note": "رابط عمولة عبر Admitad",
+   "file": "data/aliexpress.json",
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
+  },
+  {
+   "id": "2b",
+   "name": "2B",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/2b.json"
+  },
+  {
+   "id": "alibaba",
+   "name": "علي بابا",
+   "group": "global",
+   "affiliate": true,
+   "note": "رابط عمولة عبر Admitad",
+   "file": "data/alibaba.json",
+   "browse_only": true,
+   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
+  },
+  {
+   "id": "raya",
+   "name": "راية شوب",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/raya.json"
+  },
+  {
+   "id": "dream2000",
+   "name": "دريم 2000",
+   "group": "egypt",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/dream2000.json"
+  },
+  {
+   "id": "scriptdollar",
+   "name": "ScriptDollar (كتب إنجليزية)",
+   "group": "global",
+   "affiliate": false,
+   "note": "منتجاتنا نحن، الدفع بالدولار",
+   "file": "data/scriptdollar.json"
+  }
+ ],
+ "social": [
+  {
+   "id": "facebook",
+   "name": "فيسبوك",
+   "url": "https://www.facebook.com/egyptdealsguide",
+   "icon": "f",
+   "color": "#1877f2"
+  },
+  {
+   "id": "telegram",
+   "name": "تيليجرام",
+   "url": "https://t.me/egyptdealsg",
+   "icon": "✈",
+   "color": "#229ed9"
+  },
+  {
+   "id": "blog",
+   "name": "المدونة",
+   "url": "https://egyptdealsguide.blogspot.com",
+   "icon": "✎",
+   "color": "#ff6a00"
+  }
+ ],
+ "support": {
+  "endpoint": "https://script.google.com/macros/s/AKfycbx-NS2SRRwYbIjAw2B5QVmpTfppWTbO4QSMxIyMgZLMZpBklaHGQePnxhmunWgINFbJ/exec"
+ }
+}
