@@ -1,7 +1,7 @@
 import json,subprocess,time
 L=open('/tmp/fr_l').read().split()[0]
 S=open('/tmp/nx2.js').read()
-plan=[("mobiles","electronics-and-mobiles/mobiles-and-accessories/mobiles-20905"),("laptops","electronics-and-mobiles/computers-and-accessories/laptops"),("tvs","electronics-and-mobiles/television-and-video/televisions")]
+plan=[("women","fashion/eg-fashion-women-cat"),("men","fashion/eg-fashion-men-cat"),("home","home-and-kitchen"),("baby","baby")]
 def run(a): return subprocess.run(["tools"]+a,capture_output=True,text=True,timeout=80).stdout
 for f,s in plan:
     run(["cloud_browser","navigate","--lease-id",L,"--url",f"https://www.noon.com/egypt-en/{s}/?sort%5Bby%5D=discount&sort%5Bdir%5D=desc"])
