@@ -13,7 +13,10 @@ TIER={"fashion":0,"sports":0,"books":0,"office":0,"kids":1,"computing":1,"access
 out=list(keep);seen={i["link"] for i in keep};n=len(keep)
 for cat,s,k in plan:
     c=0
-    for x in json.load(open(f"jum_{cat}_{s}.json")):
+    fp=f"jum_{cat}_{s}.json"
+    if not os.path.exists(fp):
+        print("skip missing",fp); continue
+    for x in json.load(open(fp)):
         p=num(x.get("p"));w=num(x.get("w"));d=num(x.get("d"))
         if not (p and x.get("l") and x.get("i")) or x["l"] in seen: continue
         link=x["l"].split("?")[0]
@@ -24,6 +27,10 @@ for cat,s,k in plan:
         out.append(it)
         if c>=k: break
 out.sort(key=lambda i: TIER.get(i.get("cat"),3))
+# FEED.md contract: cat must be one of the nine categories index.json defines.
+# Scrape-only cats are mapped after sorting, so the commission order is kept.
+CATMAP={"books":"digital","office":"other","computing":"electronics","accessories":"electronics"}
+for i in out: i["cat"]=CATMAP.get(i.get("cat"),i.get("cat"))
 for i in out:
     i["key"]=ikey(i,"jumia"); i["id"]="jumia-"+i["key"]
 json.dump({"store":"jumia","updated":datetime.date.today().isoformat(),"items":out},open("jumia_new.json","w"),ensure_ascii=False)
