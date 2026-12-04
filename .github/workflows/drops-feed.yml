@@ -1,0 +1,33 @@
+name: drops-feed
+
+# Free replacement for the OneSignal push job: rebuilds data/drops.json and
+# data/drops.xml from data/history.json and commits them. No secrets needed.
+
+on:
+  schedule:
+    - cron: '40 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  drops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build drops JSON and RSS from price history
+        run: python3 scripts/build_drops.py
+
+      - name: Commit the feed if it changed
+        run: |
+          git config user.name "egypt-deals feed"
+          git config user.email "inmu175-commits@users.noreply.github.com"
+          git add data/drops.json data/drops.xml
+          if git diff --cached --quiet; then
+            echo "no drops change today"
+          else
+            git commit -m "feed: refresh drops.json and drops.xml"
+            git push
+          fi
