@@ -8,8 +8,8 @@ def num(s):
 # Commission-led weighting (JForce grid, 2026-12-03): clothes/shoes/sports/school/books 7%,
 # accessories/computers/kids clothing 4%, home appliances/furniture/cameras 2%,
 # screens & audio 1.33%, phones 1%. Lead with 7% and 4%; phones and TVs are no longer scraped.
-plan=[("fashion","womens-fashion",14),("fashion","mens-fashion",14),("sports","sporting-goods",12),("kids","baby-products",10),("books","books",8),("office","school-supplies",8),("computing","laptops",8),("home","home-kitchen",8)]
-TIER={"fashion":0,"sports":0,"books":0,"office":0,"kids":1,"computing":1,"home":2,"beauty":3,"electronics":4,"grocery":5}
+plan=[("fashion","womens-fashion",14),("fashion","mens-fashion",14),("sports","sporting-goods",12),("kids","baby-products",10),("books","books",8),("office","school-supplies",8),("computing","laptops",8),("accessories","mobile-accessories",10),("home","home-kitchen",8)]
+TIER={"fashion":0,"sports":0,"books":0,"office":0,"kids":1,"computing":1,"accessories":1,"home":2,"beauty":3,"electronics":4,"grocery":5}
 out=list(keep);seen={i["link"] for i in keep};n=len(keep)
 for cat,s,k in plan:
     c=0
