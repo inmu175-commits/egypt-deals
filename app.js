@@ -1,4 +1,3 @@
-
 try{if(window.top!==window.self){window.top.location.replace(location.href)}}catch(e){try{document.documentElement.style.visibility='hidden'}catch(_){}}
 const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com|rayashop\.com|dream2000\.com|rzekl\.com))$/i;
 const OKI=/^https:\/\//i;
@@ -141,7 +140,7 @@ function build(d){const q='';const ix=d.ix,res=d.res;
  C=ix.categories;S=ix.stores;UPD=ix.updated||'';CFG=ix.support||{};if(!/^https:\/\/script\.google\.com\/macros\/s\//.test(CFG.endpoint||''))CFG={};
  $('soc').innerHTML=(ix.social||[]).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="background:${esc(s.color||'#555')}"><i>${esc(s.icon||'')}</i>${esc(s.name)}</a>`).join('');
  const out=[],seen=new Set();
- res.forEach((r,i)=>{const s=S[i];(Array.isArray(r.items)?r.items:[]).slice(0,500).forEach(x0=>{const x=clean(x0);if(!x||!x.id||seen.has(x.id))return;seen.add(x.id);
+ res.forEach((r,i)=>{const s=S[i];(Array.isArray(r.items)?r.items:[]).slice(0,500).forEach(x0=>{const x=clean(x0);if(!x||!x.id||seen.has(x.id))return;seen.add(x.id);if(s&&s.browse_only){x.price=null;x.was=null;x.disc=null;x.key=''}
   if(x.price!==null&&(!x.cur||x.cur==='ج.م'||x.cur==='EGP')&&(x.price<10||(x.was&&x.was>5*x.price)))return;
   const link=x.link||'';
   const ok=s.affiliate&&(s.id==='jumia'?/^https:\/\/jmia\.io\//.test(link):s.id==='amazon'?/[?&]tag=egyptdeals0be-21/.test(link):true);
