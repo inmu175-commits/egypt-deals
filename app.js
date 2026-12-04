@@ -1,3 +1,4 @@
+
 try{if(window.top!==window.self){window.top.location.replace(location.href)}}catch(e){try{document.documentElement.style.visibility='hidden'}catch(_){}}
 const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com|rayashop\.com|dream2000\.com|rzekl\.com))$/i;
 const OKI=/^https:\/\//i;
@@ -16,8 +17,8 @@ let LG=localStorage.getItem('lg')||'ar';const t=k=>(T[LG]||T.ar)[k];
 Object.assign(T.ar,{favL:'رابط المفضلة',favLc:'اتعمل نسخ للرابط ✓ افتحه على أي جهاز',favLn:'مفيش مفضلة لسه، دوس على القلب في أي عرض',favLi:'اتضاف {n} عرض للمفضلة'});
 Object.assign(T.ar,{down:'خدمة الرسائل مش شغالة دلوقتي. ابعتلنا على تيليجرام @egyptdealsg وهنرد عليك.'});
 Object.assign(T.en,{down:'The message service is down right now. Ping us on Telegram @egyptdealsg and we will reply.'});
-Object.assign(T.ar,{low:'أرخص سعر'});
-Object.assign(T.en,{low:'Lowest price'});
+Object.assign(T.ar,{low:'أقل سعر في آخر 30 يوم',lowWas:'آخر مرة أرخص: '});
+Object.assign(T.en,{low:'Lowest in 30 days',lowWas:'Last cheaper: '});
 Object.assign(T.en,{favL:'Favorites link',favLc:'Link copied ✓ open it on any device',favLn:'No favorites yet, tap the heart on any deal',favLi:'{n} deals added to favorites'});
 const FLG='<svg class="ic fl" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.4" fill="#ce1126"/><rect y="5.4" width="24" height="5.3" fill="#fff"/><rect y="10.7" width="24" height="5.3" fill="#000"/></svg>';
 const GLB='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.5 12h17"/></svg>';
@@ -72,6 +73,8 @@ function hot(L){const el=$('hot');if(!el)return;const H=(store==='all'&&cat==='a
 function liveCoupons(){return COUP.filter(function(c){if(!c.expires)return true;var s=String(c.expires),m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);var ts=NaN;if(m){var y=+m[3];if(y<100)y+=2000;ts=new Date(y,+m[2]-1,+m[1]).getTime()}else ts=Date.parse(s);return isNaN(ts)||ts>=Date.now()-864e5})}
 function drawCoupons(){const g=$('g');$('more').hidden=true;$('hot').hidden=true;$('empty').hidden=true;$('ct').innerHTML='';$('lab').textContent=t('coupT');
  const LC=liveCoupons();g.innerHTML=LC.length?LC.map((c,i)=>{const s=S.find(u=>u.id===c.store)||{};return `<div class="card cp"><div class="b"><div class="t">${bdi(c.title||'')}</div><div class="cc">${esc(s.name?sname(s):c.store||'')}</div><div class="cpc">${esc(c.code)}</div><div class="nt">${bdi(c.desc||'')}</div>${c.expires?`<div class="exp">${t('ends')}${esc(c.expires)}</div>`:''}<button class="btn" data-cp="${i}" style="border:0;font:inherit">${t('copy')}</button>${c.link?`<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.link.replace('https://',''))}</a>`:''}</div></div>`}).join(''):`<div id="empty" style="grid-column:1/-1">${t('coupE')}</div>`}
+function fmtDay(d){try{const x=new Date(d+'T12:00:00');const ar=LG==='ar';return x.toLocaleDateString(ar?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'long'})}catch(e){return d}}
+function lowBadge(x){try{const r=window.low30&&window.low30(x.id);if(!r)return '';if(r.atLow){const d=(r.when&&r.when!==r.last)?' · '+fmtDay(r.when):'';return '<div class="lbrow"><span class="nb lw">'+t('low')+d+'</span></div>'}if(r.when)return '<div class="lbrow"><span class="lw2">'+t('lowWas')+fmtDay(r.when)+'</span></div>';return ''}catch(e){return ''}}
 function draw(){
 try{localStorage.setItem('pf',JSON.stringify({s:SORT,p:MAXP,d:MIND,st:store,ct:cat}))}catch(e){}
 if(coupView){chips($('st'),[{id:'cp',name:t('coup')},{id:'back',name:t('all')}],'cp',id=>{coupView=false;draw()});drawCoupons();ui();return}
@@ -88,7 +91,7 @@ if(coupView){chips($('st'),[{id:'cp',name:t('coup')},{id:'back',name:t('all')}],
  $('empty').hidden=L.length>0;$('more').hidden=L.length<=n;
  let i0=0;$('g').innerHTML=L.slice(0,n).map(x=>{const s=S.find(u=>u.id===x.store)||{};const aff=x.aff;const gl=s.group==='global';
  const ctry=x.country?esc(x.country):(gl?GLB+esc(t('cGl')):FLG+esc(t('cEg')));
- return `<div class="card" tabindex="0" role="button" data-id="${esc(x.id)}" style="--i:${Math.min(i0++,12)}"><div class="im"><img src="${esc(x.img)}" alt="${esc(title(x))}" loading="lazy" decoding="async">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<span class="s ${gl?'g':''}">${esc(sname(s)||x.store)}</span><button class="hrt" data-a="fav" data-id="${esc(x.id)}" aria-label="${esc(t('fav'))}">${FAV.has(x.id)?IC.heart:IC.heartO}</button></div><div class="b"><div class="t">${esc(title(x))}</div><div class="pr">${x.price===null?`<span style="font-size:13px">${t('see')}</span>`:`<b>${f(x.price)} ${esc(x.cur||'ج.م')}</b>`}${x.was?`<s>${f(x.was)}</s>`:''}</div><div class="cc">${ctry}${NEWIDS.has(x.id)?' · <span class="nb">'+t('newb')+'</span>':''}${DROPS.has(x.id)?' · <span class="nb">'+t('drop')+'</span>':''}${(window.lowestFor&&window.lowestFor(x.id))?' · <span class="nb lw">'+t('low')+'</span>':''}</div><div class="nt">${aff?t('aff'):t('plain')}</div></div></div>`}).join('');ui()}
+ return `<div class="card" tabindex="0" role="button" data-id="${esc(x.id)}" style="--i:${Math.min(i0++,12)}"><div class="im"><img src="${esc(x.img)}" alt="${esc(title(x))}" loading="lazy" decoding="async">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<span class="s ${gl?'g':''}">${esc(sname(s)||x.store)}</span><button class="hrt" data-a="fav" data-id="${esc(x.id)}" aria-label="${esc(t('fav'))}">${FAV.has(x.id)?IC.heart:IC.heartO}</button></div><div class="b"><div class="t">${esc(title(x))}</div><div class="pr">${x.price===null?`<span style="font-size:13px">${t('see')}</span>`:`<b>${f(x.price)} ${esc(x.cur||'ج.م')}</b>`}${x.was?`<s>${f(x.was)}</s>`:''}</div><div class="cc">${ctry}${NEWIDS.has(x.id)?' · <span class="nb">'+t('newb')+'</span>':''}${DROPS.has(x.id)?' · <span class="nb">'+t('drop')+'</span>':''}</div>${lowBadge(x)}<div class="nt">${aff?t('aff'):t('plain')}</div></div></div>`}).join('');ui()}
 function left(e){let m=Math.max(0,Date.parse(e)-Date.now());const d=Math.floor(m/864e5),hh=Math.floor(m%864e5/36e5),mm=Math.floor(m%36e5/6e4);return d?d+t('day')+hh+t('h'):hh+t('h')+' '+mm+t('m')}
 function track(ev,id){if(!CFG.endpoint)return;try{navigator.sendBeacon(CFG.endpoint,JSON.stringify({kind:'event',event:ev,id:id||'',t:Date.now()}))}catch(e){}}
 function post(o){return fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}
