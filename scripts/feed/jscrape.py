@@ -1,7 +1,7 @@
 import json,subprocess,time
 L=open('/tmp/fr_l').read().split()[0]
 S=open('/tmp/jx.js').read()
-plan=[("fashion","womens-fashion"),("fashion","mens-fashion"),("sports","sporting-goods"),("kids","baby-products"),("books","books"),("office","school-supplies"),("computing","laptops"),("accessories","mobile-accessories"),("home","home-kitchen")]
+plan=[("fashion","womens-fashion"),("fashion","mens-fashion"),("sports","sporting-goods"),("kids","baby-products"),("books","books"),("office","school-supplies"),("computing","laptops"),("accessories","mobile-accessories"),("accessories","mobile-phones-car-accessories"),("accessories","tablet-accessories"),("home","home-kitchen")]
 def run(a):
     return subprocess.run(["tools"]+a,capture_output=True,text=True,timeout=60).stdout
 for cat,s in plan:
