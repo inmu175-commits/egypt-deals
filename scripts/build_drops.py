@@ -1,0 +1,155 @@
+"""Biggest price drops since yesterday -> data/drops.json + data/drops.xml (RSS).
+
+Free replacement for the OneSignal push lane: no key, no account, nothing to ask
+Hussein for. The app reads drops.json on open and shows a banner; the RSS feed is
+for anyone who wants to follow it in a reader or a Telegram auto-post.
+
+Only stores that actually carry prices are used (see PRICED). Amazon and
+AliExpress are browse-only: they have no price, so they can never appear here.
+
+Run from the app directory, after the feed refresh has written history.json:
+    python3 scripts/build_drops.py
+    python3 scripts/build_drops.py --min-pct 5 --max 20
+"""
+import glob
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from email.utils import format_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+SITE = "https://inmu175-commits.github.io/egypt-deals/"
+PRICED = ("jumia", "noon", "2b", "raya", "dream2000")
+MIN_PCT = 5.0
+MAX_ITEMS = 20
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return default
+
+
+def esc(s):
+    return (str(s or "").replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _num(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return str(v)
+    return str(int(f)) if f == int(f) else ("%.2f" % f).rstrip("0").rstrip(".")
+
+
+def main():
+    min_pct = MIN_PCT
+    max_items = MAX_ITEMS
+    args = sys.argv[1:]
+    for i, a in enumerate(args):
+        if a == "--min-pct" and i + 1 < len(args):
+            min_pct = float(args[i + 1])
+        if a == "--max" and i + 1 < len(args):
+            max_items = int(args[i + 1])
+
+    hist = load(os.path.join(DATA, "history.json"), {})
+    series = hist.get("h") or {}
+    today = hist.get("updated") or datetime.now(timezone.utc).date().isoformat()
+
+    items = {}
+    for path in glob.glob(os.path.join(DATA, "*.json")):
+        base = os.path.basename(path)
+        if base in ("index.json", "history.json", "drops.json", "programs.json",
+                    "recommendations.json"):
+            continue
+        doc = load(path, None)
+        if not isinstance(doc, dict) or "items" not in doc:
+            continue
+        store = doc.get("store") or base[:-5]
+        if store not in PRICED:
+            continue
+        for it in doc["items"]:
+            key = it.get("key")
+            if key and it.get("price") is not None:
+                items[key] = (store, it)
+
+    drops = []
+    for key, (store, it) in items.items():
+        s = series.get(key) or []
+        if len(s) < 2:
+            continue
+        # last point is today; compare with the most recent earlier point
+        if s[-1][0] == today:
+            cur = s[-1][1]
+            prev = None
+            for d, p in reversed(s[:-1]):
+                prev = p
+                break
+        else:
+            cur = s[-1][1]
+            prev = s[-2][1]
+        if not prev or not cur or cur >= prev:
+            continue
+        pct = round((prev - cur) / prev * 100, 1)
+        if pct < min_pct:
+            continue
+        drops.append({
+            "key": key,
+            "store": store,
+            "id": it.get("id"),
+            "title": it.get("title"),
+            "price": cur,
+            "was": prev,
+            "pct": pct,
+            "cur": it.get("cur") or "ج.م",
+            "img": it.get("img"),
+            "link": it.get("link"),
+            "cat": it.get("cat"),
+        })
+
+    drops.sort(key=lambda d: d["pct"], reverse=True)
+    drops = drops[:max_items]
+
+    payload = {"updated": today, "count": len(drops), "min_pct": min_pct, "drops": drops}
+    with open(os.path.join(DATA, "drops.json"), "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+
+    now = format_datetime(datetime.now(timezone.utc))
+    rows = []
+    for d in drops:
+        title = "%s: %s%% off (%s %s, was %s)" % (
+            d["title"][:90] if d["title"] else d["id"], _num(d["pct"]), _num(d["price"]), d["cur"], _num(d["was"]))
+        rows.append(
+            "  <item>\n"
+            "    <title>%s</title>\n"
+            "    <link>%s</link>\n"
+            "    <guid isPermaLink=\"false\">%s-%s</guid>\n"
+            "    <pubDate>%s</pubDate>\n"
+            "    <description>%s</description>\n"
+            "  </item>" % (esc(title), esc(d["link"]), esc(d["key"]), esc(today), now,
+                            esc("%s ج.م بدل %s ج.م" % (_num(d["price"]), _num(d["was"])))))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<rss version="2.0"><channel>\n'
+           '  <title>Egypt Deals Guide - biggest price drops</title>\n'
+           '  <link>%s</link>\n'
+           '  <description>أكبر انخفاضات الأسعار في المتاجر المتابعة، من Egypt Deals Guide</description>\n'
+           '  <language>ar</language>\n'
+           '  <lastBuildDate>%s</lastBuildDate>\n'
+           '%s\n'
+           '</channel></rss>\n') % (SITE, now, "\n".join(rows))
+    with open(os.path.join(DATA, "drops.xml"), "w", encoding="utf-8") as fh:
+        fh.write(xml)
+
+    print("drops=%d min_pct=%s updated=%s stores=%s" % (len(drops), min_pct, today, ",".join(PRICED)))
+    for d in drops[:5]:
+        print("  ", d["store"], d["pct"], "%", d["price"], "was", d["was"], (d["title"] or "")[:40])
+
+
+if __name__ == "__main__":
+    main()
