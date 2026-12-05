@@ -1,33 +1,46 @@
 {
- "updated": "2026-12-04",
- "count": 2,
+ "updated": "2026-12-05",
+ "count": 3,
  "min_pct": 5.0,
  "drops": [
   {
-   "key": "efbc636dd8",
+   "key": "4c3964df79",
    "store": "jumia",
-   "id": "jumia-efbc636dd8",
-   "title": "قميص من الكتان - بيج",
+   "id": "jumia-4c3964df79",
+   "title": "Defacto شورتات بمقاس قياسي فعلي",
    "price": 299.0,
-   "was": 899.0,
-   "pct": 66.7,
+   "was": 399.0,
+   "pct": 25.1,
    "cur": "ج.م",
-   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/94/4754431/1.jpg?2118",
-   "link": "https://www.jumia.com.eg/ar/generic-linen-shirt-beige-134457449.html",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/66/1353431/1.jpg?2835",
+   "link": "https://jmia.io/8zgX2aE",
    "cat": "fashion"
   },
   {
-   "key": "ba73c2ece1",
+   "key": "2f8606ce03",
    "store": "jumia",
-   "id": "jumia-ba73c2ece1",
-   "title": "Decathlon ديكاتلون باختصار F300 الأب SS15 الأسود",
-   "price": 289.0,
-   "was": 349.0,
-   "pct": 17.2,
+   "id": "jumia-2f8606ce03",
+   "title": "LC Waikiki بنطلون تشينو رجالي بقصة ضيقة من إل سي وايكيكي",
+   "price": 899.0,
+   "was": 1079.0,
+   "pct": 16.7,
    "cur": "ج.م",
-   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/34/085881/1.jpg?6444",
-   "link": "https://www.jumia.com.eg/ar/decathlon-adult-football-eco-design-shorts-f100-black-18858043.html",
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/14/3415431/1.jpg?1087",
+   "link": "https://jmia.io/gxiqcIE",
    "cat": "fashion"
+  },
+  {
+   "key": "99996bda4a",
+   "store": "jumia",
+   "id": "jumia-99996bda4a",
+   "title": "Anker سماعات أذن لاسلكية بلوتوث ساوند كور R60i للترجمة، مزودة بـ 6 ميكروفونات وتقنية إلغاء الضوضاء النشط التكيفي في الوقت الفعلي وصوت عالي الدقة ومدة تشغيل بطارية 50 ساعة من انكر، أسودhs",
+   "price": 1640.0,
+   "was": 1750.0,
+   "pct": 6.3,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/73/5696431/1.jpg?4534",
+   "link": "https://jmia.io/dDJrSIU",
+   "cat": "electronics"
   }
  ]
 }
