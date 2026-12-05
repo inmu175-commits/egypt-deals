@@ -8,9 +8,15 @@ m=json.load(open(mapf))['links']
 feed=json.loads(base64.b64decode(req(B+'jumia.json')['content']))
 items=feed['items']
 n=0
+import re as _re
 for it in items:
     lk=m.get(it.get('key'))
     if lk and it.get('link')!=lk:
+        cur=it.get('link','')
+        if 'jumia.com.eg' in cur and not it.get('product_url'):
+            it['product_url']=cur.split('?')[0]
+            _m=_re.search(r'-((?:mpg)?\d{6,})\.html',it['product_url'])
+            if _m: it['sku']=_m.group(1)
         it['link']=lk; n+=1
 ids=[i['id'] for i in items]; keys=[i['key'] for i in items]
 assert len(ids)==len(set(ids)), 'duplicate ids'
