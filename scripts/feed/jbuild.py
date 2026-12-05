@@ -24,6 +24,9 @@ for cat,s,k in plan:
         it={"id":f"jumia-{n}","title":x["t"].strip(),"cat":cat,"price":p,"was":w,"disc":int(d) if d else None,"img":x["i"].replace("300x300","680x680"),"link":link}
         if x.get("s"): it["stars"]=x["s"].split()[0]
         it["key"]=ikey(it,"jumia"); it["id"]="jumia-"+it["key"]
+        it["product_url"]=link
+        _m=re.search(r"-((?:mpg)?\d{6,})\.html",link)
+        if _m: it["sku"]=_m.group(1)
         out.append(it)
         if c>=k: break
 out.sort(key=lambda i: TIER.get(i.get("cat"),3))
