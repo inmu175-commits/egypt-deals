@@ -1,46 +1,46 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "count": 3,
  "min_pct": 5.0,
  "drops": [
   {
-   "key": "4c3964df79",
+   "key": "49f303dfef",
    "store": "jumia",
-   "id": "jumia-4c3964df79",
-   "title": "Defacto شورتات بمقاس قياسي فعلي",
-   "price": 299.0,
-   "was": 399.0,
-   "pct": 25.1,
+   "id": "jumia-49f303dfef",
+   "title": "Cougar كوجر 313 بينك مع كفر حماية مجاني",
+   "price": 3000.0,
+   "was": 4100,
+   "pct": 26.8,
    "cur": "ج.م",
-   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/66/1353431/1.jpg?2835",
-   "link": "https://jmia.io/8zgX2aE",
-   "cat": "fashion"
+   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/81/5405821/1.jpg?6105",
+   "link": "https://www.jumia.com.eg/ar/cougar-skateshoes-cr-313-pink-with-free-cover-128504518.html",
+   "cat": "sports"
   },
   {
-   "key": "2f8606ce03",
-   "store": "jumia",
-   "id": "jumia-2f8606ce03",
-   "title": "LC Waikiki بنطلون تشينو رجالي بقصة ضيقة من إل سي وايكيكي",
-   "price": 899.0,
-   "was": 1079.0,
-   "pct": 16.7,
+   "key": "3c0d601d0a",
+   "store": "dream2000",
+   "id": "dream2000-23",
+   "title": "Lenovo Legion R32qc-30 Monitor Gaming 31.5\" QHD 180Hz 67C8GAC1EU",
+   "price": 13899,
+   "was": 14999,
+   "pct": 7.3,
    "cur": "ج.م",
-   "img": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/14/3415431/1.jpg?1087",
-   "link": "https://jmia.io/gxiqcIE",
-   "cat": "fashion"
-  },
-  {
-   "key": "99996bda4a",
-   "store": "jumia",
-   "id": "jumia-99996bda4a",
-   "title": "Anker سماعات أذن لاسلكية بلوتوث ساوند كور R60i للترجمة، مزودة بـ 6 ميكروفونات وتقنية إلغاء الضوضاء النشط التكيفي في الوقت الفعلي وصوت عالي الدقة ومدة تشغيل بطارية 50 ساعة من انكر، أسودhs",
-   "price": 1640.0,
-   "was": 1750.0,
-   "pct": 6.3,
-   "cur": "ج.م",
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/73/5696431/1.jpg?4534",
-   "link": "https://jmia.io/dDJrSIU",
+   "img": "https://dream2000.com/cdn/shop/files/2025-12-07t181857.843_medium.jpg?v=1779605950",
+   "link": "https://dream2000.com/en/products/lenovo-legion-r32qc-30-monitor-gaming-31-5-qhd-180hz-67c8gac1eu-black",
    "cat": "electronics"
+  },
+  {
+   "key": "513fda3dd9",
+   "store": "raya",
+   "id": "raya-23",
+   "title": "تكييف سبليت هاير Smart Cool بارد، 1.5 حصان، ابيض - HSU-12KCROCC",
+   "price": 18900,
+   "was": 20185,
+   "pct": 6.4,
+   "cur": "ج.م",
+   "img": "https://prod-fastly.rayashop.com/media/catalog/product/cache/4e49ac3a70c0b98a165f3fa6633ffee1/n/9/n9ddw2i_wsuposp45izwvhvf_2_ubsnmc022equqenw_2_1_2_1_byrzg4rrcngmhduo_dlhbvt6j2c9g36e7_1.jpeg",
+   "link": "https://www.rayashop.com/ar/haier-smart-cool-split-air-conditioner-cooling-only-1-5-hp-white-hsu-12kcrocc-hsu-12kcrocc-in-hsu-12kcrocc-out-caboolyfor12k18k24k-acd-f01d53fa",
+   "cat": "home"
   }
  ]
 }
