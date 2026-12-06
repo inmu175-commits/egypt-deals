@@ -22,7 +22,8 @@ _j=json.load(open(src))
 
 # 1. ids and keys: id = <store>-<key>, key from the link. Never positional.
 for _i in _j['items']:
-    _i['key']=ikey(_i,store)
+    # never re-derive a key an item already has: a swapped affiliate link is not the identity
+    if not _i.get('key'): _i['key']=ikey(_i,store)
     _i['id']=f"{store}-{_i['key']}"
     _p,_w=_i.get('price'),_i.get('was')
     if _p and _w and _w>_p:
