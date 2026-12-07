@@ -1,6 +1,6 @@
 
 try{if(window.top!==window.self){window.top.location.replace(location.href)}}catch(e){try{document.documentElement.style.visibility='hidden'}catch(_){}}
-const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com|rayashop\.com|dream2000\.com|rzekl\.com))$/i;
+const OKH=/^(jmia\.io|amzn\.to|(.+\.)?(jumia\.com\.eg|amazon\.eg|noon\.com|temu\.com|aliexpress\.com|alibaba\.com|2b\.com\.eg|btech\.com|b\.tech|carrefouregypt\.com|shein\.com|gumroad\.com|payhip\.com|rayashop\.com|dream2000\.com|rzekl\.com|defacto\.com\.eg))$/i;
 const OKI=/^https:\/\//i;
 const NOIMG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1f1f4"/><path d="M30 38h40l-4 30H34z" fill="none" stroke="#c4c4cc" stroke-width="4" stroke-linejoin="round"/><path d="M40 38c0-12 20-12 20 0" fill="none" stroke="#c4c4cc" stroke-width="4"/></svg>');
 function NZ(s){return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
