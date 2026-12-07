@@ -192,13 +192,17 @@ window.APP={setUser(u){USER=u;ui()},getFav:()=>[...FAV],mergeFav(a,rm){(rm||[]).
  fetch('data/drops.json?v='+Math.floor(Date.now()/3600000)).then(r=>r.ok?r.json():null).then(function(j){
    if(!j||!j.drops||!j.drops.length) return;
    const ar=(localStorage.getItem('lg')||'ar')==='ar';
-   const head=ar?('⬇ نزل السعر النهاردة · '+j.drops.length+' عرض'):('⬇ Price drops today · '+j.drops.length+' deals');
-   el.innerHTML='<div class="dbh">'+head+'</div><div class="dbl">'+j.drops.slice(0,8).map(function(d){
+   /* paying drops first, then the rest; never empty the banner just because
+      a drop pays nothing - the builder decides when paying-only is safe */
+   const ds=j.drops.slice().sort(function(a,b){return (a.pays===true?0:1)-(b.pays===true?0:1)||b.pct-a.pct;});
+   const when=j.checked_at?(ar?' · آخر فحص ':' · checked ')+j.checked_at:'';
+   const head=(ar?('⬇ نزل السعر النهاردة · '+ds.length+' عرض'):('⬇ Price drops today · '+ds.length+' deals'))+when;
+   el.innerHTML='<div class="dbh">'+head+'</div><div class="dbl">'+ds.slice(0,8).map(function(d){
      const t=(d.title||'').slice(0,60);
      const price=Number(d.price).toLocaleString('en-US')+' '+(d.cur||'ج.م');
      return '<a class="db" href="'+String(d.link||'').replace(/"/g,'&quot;')+'" target="_blank" rel="noopener sponsored">'+
        '<img src="'+String(d.img||'').replace(/"/g,'&quot;')+'" alt="" loading="lazy">'+
-       '<b><bdi dir="ltr">-'+d.pct+'%</bdi></b><span>'+price+'</span>'+(d.was?'<span style="color:#888">'+Number(d.was).toLocaleString('en-US')+'</span>':'')+'<small>'+t.replace(/</g,'&lt;')+'</small></a>';
+       '<b><bdi dir="ltr">-'+d.pct+'%</bdi></b><span>'+price+'</span>'+(d.was?'<span style="color:#888">'+Number(d.was).toLocaleString('en-US')+'</span>':'')+'<small>'+t.replace(/</g,'&lt;')+'</small>'+(j.checked_at?'<small style="color:#0b6b3a">'+(ar?'آخر فحص ':'checked ')+j.checked_at.slice(11)+'</small>':'')+'</a>';
    }).join('')+'</div>';
    el.hidden=false;
  }).catch(function(){});

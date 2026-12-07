@@ -12,6 +12,7 @@ Run from the app directory, after the feed refresh has written history.json:
     python3 scripts/build_drops.py --min-pct 5 --max 20
 """
 import glob
+import re
 import json
 import os
 import sys
@@ -21,9 +22,10 @@ from email.utils import format_datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 SITE = "https://inmu175-commits.github.io/egypt-deals/"
-PRICED = ("jumia", "noon", "2b", "raya", "dream2000")
+PRICED = ("jumia", "noon", "2b", "defacto", "raya", "dream2000")
 MIN_PCT = 5.0
 MAX_ITEMS = 20
+PAYING_ONLY_MIN = 3
 
 
 def load(path, default):
@@ -39,6 +41,16 @@ def esc(s):
             .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+def pays(store, link):
+    """Same rule the app uses for its 'Affiliate link' badge."""
+    link = str(link or "")
+    if store == "jumia":
+        return bool(re.match(r"^https://jmia\.io/", link))
+    if store == "amazon":
+        return "tag=egyptdeals0be-21" in link
+    return False
+
+
 def _num(v):
     try:
         f = float(v)
@@ -50,13 +62,17 @@ def _num(v):
 def main():
     min_pct = MIN_PCT
     max_items = MAX_ITEMS
+    force_paying = False
     args = sys.argv[1:]
     for i, a in enumerate(args):
         if a == "--min-pct" and i + 1 < len(args):
             min_pct = float(args[i + 1])
         if a == "--max" and i + 1 < len(args):
             max_items = int(args[i + 1])
+        if a == "--paying-only":
+            force_paying = True
 
+    checked_at = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
     hist = load(os.path.join(DATA, "history.json"), {})
     series = hist.get("h") or {}
     today = hist.get("updated") or datetime.now(timezone.utc).date().isoformat()
@@ -110,12 +126,24 @@ def main():
             "img": it.get("img"),
             "link": it.get("link"),
             "cat": it.get("cat"),
+            "pays": pays(store, it.get("link")),
+            "checked_at": checked_at,
         })
 
-    drops.sort(key=lambda d: d["pct"], reverse=True)
+    # Best price first, but anything that actually pays us goes to the front.
+    # Paying-only is only allowed once a day's data can fill a banner with it;
+    # below that the banner keeps every real drop, because an empty banner on a
+    # live page reads as broken.
+    paying = sum(1 for d in drops if d["pays"])
+    paying_only = force_paying or paying >= PAYING_ONLY_MIN
+    if paying_only:
+        drops = [d for d in drops if d["pays"]]
+    drops.sort(key=lambda d: (not d["pays"], -d["pct"]))
     drops = drops[:max_items]
 
-    payload = {"updated": today, "count": len(drops), "min_pct": min_pct, "drops": drops}
+    payload = {"updated": today, "checked_at": checked_at, "count": len(drops),
+               "paying": sum(1 for d in drops if d["pays"]),
+               "paying_only": paying_only, "min_pct": min_pct, "drops": drops}
     with open(os.path.join(DATA, "drops.json"), "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
@@ -146,7 +174,9 @@ def main():
     with open(os.path.join(DATA, "drops.xml"), "w", encoding="utf-8") as fh:
         fh.write(xml)
 
-    print("drops=%d min_pct=%s updated=%s stores=%s" % (len(drops), min_pct, today, ",".join(PRICED)))
+    print("drops=%d paying=%d paying_only=%s min_pct=%s updated=%s stores=%s" % (
+        len(drops), sum(1 for d in drops if d["pays"]), paying_only, min_pct, today,
+        ",".join(PRICED)))
     for d in drops[:5]:
         print("  ", d["store"], d["pct"], "%", d["price"], "was", d["was"], (d["title"] or "")[:40])
 
