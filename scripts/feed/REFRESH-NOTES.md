@@ -35,3 +35,18 @@ the 06:00 run already stamps today's date on every feed item, including stores
 that were not refreshed, so a later store refresh must overwrite that day's
 history entry rather than append a second one. Verify with: for every item in the
 new feed, the last history entry must be `[today, item.price]`.
+
+
+## Facebook page (دليل العروض): never use the profile-picture upload window
+
+2026-12-07: the page's "Add profile picture -> Upload photo" path does not hand
+the file to the profile-picture flow. Twice it routed the image into a Reels
+composer (attachment removed and composer closed both times, nothing posted);
+once the native file picker took the file and the page stayed unchanged. The
+profile picture never changed. No lane should use that window again: the page's
+profile picture and cover are Hussein's to upload from his phone, where he is an
+admin.
+
+Cover: the approved cover PNG was lost with the sandbox, so a new cover has to be
+generated and approved before anyone uploads one. Never upload a placeholder or a
+different image in its place.
