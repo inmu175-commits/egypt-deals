@@ -1,0 +1,20 @@
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          KEY=7f411314ffbd5186bdfb976468b0f686
+          URLS=$(curl -s https://inmu175-commits.github.io/egypt-deals/sitemap.xml \
+            | grep -o '<loc>[^<]*</loc>' \
+            | sed 's|<loc>||; s|</loc>||' \
+            | awk '{printf "\"%s\",", $0}' | sed 's/,$//')
+          echo "Submitting: $URLS"
+          curl -s -o /dev/null -w "HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data "{\"host\":\"inmu175-commits.github.io\",\"key\":\"$KEY\",\"keyLocation\":\"https://inmu175-commits.github.io/egypt-deals/$KEY.txt\",\"urlList\":[$URLS]}"
