@@ -128,6 +128,14 @@
    "affiliate": false,
    "note": "منتجاتنا نحن، الدفع بالدولار",
    "file": "data/scriptdollar.json"
+  },
+  {
+   "id": "defacto",
+   "name": "DeFacto",
+   "group": "shopping",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/defacto.json"
   }
  ],
  "social": [
