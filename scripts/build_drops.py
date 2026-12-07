@@ -130,6 +130,18 @@ def main():
             "checked_at": checked_at,
         })
 
+    # A listing whose own title says the design is discontinued reads as junk
+    # on a live banner, even when the drop itself is real.
+    drops = [d for d in drops
+             if not re.match(r"\s*outdated\b", str(d.get("title") or ""), re.I)]
+    # One card per product: two feed keys can point at the same listing.
+    uniq = {}
+    for d in drops:
+        k = re.sub(r"\s+", " ", str(d.get("title") or "")).strip().lower()
+        if k and (k not in uniq or d["pct"] > uniq[k]["pct"]):
+            uniq[k] = d
+    drops = list(uniq.values())
+
     # Best price first, but anything that actually pays us goes to the front.
     # Paying-only is only allowed once a day's data can fill a banner with it;
     # below that the banner keeps every real drop, because an empty banner on a
