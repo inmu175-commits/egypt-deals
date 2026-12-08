@@ -11,6 +11,10 @@ and slot (state kept in data/telegram-sent.json).
 import json, os, sys, urllib.parse, urllib.request
 
 CHAT = '@egyptdealsg'
+# Only a store we actually earn on may reach the channel. Noon has no tracked link
+# yet (another lane is joining their Optimise campaign) and DeFacto has no program,
+# so both are out by name, not just by the link test.
+ALLOWED_STORES = {'jumia'}
 DISCLOSURE = 'البوست فيه لينكات تسويق بالعمولة، وبناخد عمولة على الشراء من غير ما السعر يتغير.'
 MAX_ITEMS = 5
 
@@ -26,6 +30,7 @@ def pick(drops):
     # Only items we earn on may appear: a store without an affiliate program
     # sends traffic for free, and main's rule is paying links only.
     clean = [d for d in drops if d.get('title') and d.get('pays')
+             and str(d.get('store', '')).lower() in ALLOWED_STORES
              and not str(d['title']).startswith('OUTDATED')]
     clean.sort(key=lambda d: (0 if d.get('pays') else 1, -(d.get('pct') or 0)))
     out, seen = [], set()
@@ -49,6 +54,9 @@ def fallback_from_feed(limit=MAX_ITEMS):
     out = []
     for f in glob.glob('data/*.json'):
         if f.endswith(('index.json', 'history.json', 'drops.json')) or '/review-' in f:
+            continue
+        store = f.split('/')[-1].replace('.json', '')
+        if store not in ALLOWED_STORES:
             continue
         try:
             items = json.load(open(f, encoding='utf-8')).get('items') or []
