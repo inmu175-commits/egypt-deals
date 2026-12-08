@@ -92,6 +92,9 @@ def render(drops):
         price = money(d.get('price'))
         was = d.get('was')
         head = d['title'].strip()
+        if len(head) > 70:
+            cut = head[:70].rsplit(' ', 1)[0]
+            head = cut + '…'
         if pct:
             lines.append(f'{head} - {price} جنيه (خصم {pct}%)')
         else:
