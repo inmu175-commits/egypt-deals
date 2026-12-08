@@ -6,3 +6,4 @@ Feed scripts handoff. Run order (Jumia/Noon):
 5. history.py then rebuilds data/history.json (432 keyed items last run).
 Token: GitHub token is in the vault item github-egypt-deals-feed-token-* (read from the sandbox vault dir, never print it). Repo inmu175-commits/egypt-deals.
 Amazon, AliExpress, Temu, 2B, Raya, Dream2000, Alibaba, scriptdollar were not rebuilt by these scripts.
+6. The other stores have their own pieces in refresh/ (2B, Raya, Dream2000, DeFacto): see refresh/README.md for the scrape -> fetch prices -> merge_store.py shape and the 429/403 limits.
