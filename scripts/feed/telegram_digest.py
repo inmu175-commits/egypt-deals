@@ -1,0 +1,141 @@
+"""Post the day's biggest drops to the Egypt Deals Guide Telegram channel.
+
+Source: data/drops.json (the same data that becomes data/drops.xml). Paying drops
+(an affiliate link we earn on) go first; discontinued "OUTDATED" designs never post.
+Two runs a day, 12:00 and 20:00 Cairo time, from .github/workflows/telegram-digest.yml.
+
+Needs TELEGRAM_BOT_TOKEN in the environment. Nothing is sent when the token is
+missing, when there are no drops, or when a post was already sent for this date
+and slot (state kept in data/telegram-sent.json).
+"""
+import json, os, sys, urllib.parse, urllib.request
+
+CHAT = '@egyptdealsg'
+DISCLOSURE = 'البوست فيه لينكات تسويق بالعمولة، وبناخد عمولة على الشراء من غير ما السعر يتغير.'
+MAX_ITEMS = 5
+
+
+def money(v):
+    try:
+        return f'{int(round(float(v))):,}'
+    except Exception:
+        return str(v)
+
+
+def pick(drops):
+    # Only items we earn on may appear: a store without an affiliate program
+    # sends traffic for free, and main's rule is paying links only.
+    clean = [d for d in drops if d.get('title') and d.get('pays')
+             and not str(d['title']).startswith('OUTDATED')]
+    clean.sort(key=lambda d: (0 if d.get('pays') else 1, -(d.get('pct') or 0)))
+    out, seen = [], set()
+    for d in clean:
+        t = d['title'].strip()
+        if t in seen:
+            continue
+        seen.add(t)
+        out.append(d)
+        if len(out) >= MAX_ITEMS:
+            break
+    return out
+
+
+def fallback_from_feed(limit=MAX_ITEMS):
+    """When the day has no price drops we still earn on, post the best paying deals.
+
+    Same rule as pick(): an affiliate link and a real discount, no discontinued designs.
+    """
+    import glob
+    out = []
+    for f in glob.glob('data/*.json'):
+        if f.endswith(('index.json', 'history.json', 'drops.json')) or '/review-' in f:
+            continue
+        try:
+            items = json.load(open(f, encoding='utf-8')).get('items') or []
+        except Exception:
+            continue
+        for it in items:
+            link = it.get('link') or ''
+            if 'jmia.io' not in link:
+                continue
+            disc = it.get('disc')
+            # A discount above 60% is almost always a stale "was" on the store page,
+            # and a channel post that claims 86% off reads as spam. 5-60% only.
+            if not disc or not it.get('was') or disc < 5 or disc > 60:
+                continue
+            title = (it.get('title') or '').strip()
+            if not title or title.startswith('OUTDATED'):
+                continue
+            out.append({'title': title, 'price': it.get('price'), 'was': it.get('was'),
+                        'pct': it.get('disc'), 'link': link, 'pays': True})
+    out.sort(key=lambda d: -(d.get('pct') or 0))
+    seen, res = set(), []
+    for d in out:
+        if d['title'] in seen:
+            continue
+        seen.add(d['title'])
+        res.append(d)
+        if len(res) >= limit:
+            break
+    return res
+
+
+def render(drops):
+    lines = []
+    for d in drops:
+        pct = d.get('pct')
+        price = money(d.get('price'))
+        was = d.get('was')
+        head = d['title'].strip()
+        if pct:
+            lines.append(f'{head} - {price} جنيه (خصم {pct}%)')
+        else:
+            lines.append(f'{head} - {price} جنيه')
+        lines.append(d['link'])
+        lines.append('')
+    lines.append(DISCLOSURE)
+    return '\n'.join(lines).strip()
+
+
+def main():
+    token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+    if not token:
+        print('no TELEGRAM_BOT_TOKEN, nothing sent')
+        return 0
+    data = json.load(open('data/drops.json', encoding='utf-8'))
+    drops = pick(data.get('drops') or [])
+    if not drops:
+        drops = fallback_from_feed()
+        print('no paying drops today, using the top paying deals from the feed')
+    if not drops:
+        print('no paying drops and no paying deals, nothing to post')
+        return 0
+    stamp = f"{data.get('updated')}-{'am' if os.environ.get('SLOT','am')=='am' else 'pm'}"
+    state_path = 'data/telegram-sent.json'
+    try:
+        state = json.load(open(state_path, encoding='utf-8'))
+    except Exception:
+        state = {}
+    if state.get(stamp):
+        print('already sent for', stamp)
+        return 0
+    text = render(drops)
+    body = urllib.parse.urlencode({'chat_id': CHAT, 'text': text, 'disable_web_page_preview': 'false'}).encode()
+    req = urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage', data=body)
+    try:
+        res = json.load(urllib.request.urlopen(req, timeout=30))
+    except Exception as e:
+        print('send failed:', e)
+        return 1
+    if not res.get('ok'):
+        print('telegram said:', json.dumps(res)[:300])
+        return 1
+    state[stamp] = True
+    json.dump(state, open(state_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('sent', len(drops), 'drops as', stamp)
+    print(text)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

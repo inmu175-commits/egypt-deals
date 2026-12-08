@@ -1,0 +1,36 @@
+# Workflow body for .github/workflows/telegram-digest.yml.
+# It could not be pushed: the feed token has no `workflow` scope. Copy it there
+# with a token that does (or add it in the GitHub UI), with the
+# TELEGRAM_BOT_TOKEN secret.
+name: telegram-digest
+
+# Posts the day's biggest drops to t.me/egyptdealsg at 12:00 and 20:00 Cairo time.
+# Inert until TELEGRAM_BOT_TOKEN exists as a repo secret; nothing else to configure.
+
+on:
+  schedule:
+    - cron: '0 10 * * *'   # 12:00 EET
+    - cron: '0 18 * * *'   # 20:00 EET
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post the digest
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SLOT: ${{ github.event.schedule == '0 18 * * *' && 'pm' || 'am' }}
+        run: python3 scripts/feed/telegram_digest.py
+      - name: Remember what was sent
+        run: |
+          if git diff --quiet data/telegram-sent.json 2>/dev/null; then exit 0; fi
+          git config user.name "egypt-deals feed"
+          git config user.email "inmu175-commits@users.noreply.github.com"
+          git add data/telegram-sent.json
+          git commit -m "telegram: remember the digest sent today"
+          git push
