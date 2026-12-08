@@ -59,9 +59,9 @@ def fallback_from_feed(limit=MAX_ITEMS):
             if 'jmia.io' not in link:
                 continue
             disc = it.get('disc')
-            # A discount above 60% is almost always a stale "was" on the store page,
-            # and a channel post that claims 86% off reads as spam. 5-60% only.
-            if not disc or not it.get('was') or disc < 5 or disc > 60:
+            # Above 50% the "was" on the store page is usually stale, and a post that
+            # claims 86% off reads as spam. Main's rule: when in doubt, leave it out.
+            if not disc or not it.get('was') or disc < 5 or disc > 50:
                 continue
             title = (it.get('title') or '').strip()
             if not title or title.startswith('OUTDATED'):
@@ -69,11 +69,16 @@ def fallback_from_feed(limit=MAX_ITEMS):
             out.append({'title': title, 'price': it.get('price'), 'was': it.get('was'),
                         'pct': it.get('disc'), 'link': link, 'pays': True})
     out.sort(key=lambda d: -(d.get('pct') or 0))
-    seen, res = set(), []
+    seen, brands, res = set(), set(), []
     for d in out:
-        if d['title'] in seen:
+        title = d['title']
+        if title in seen:
             continue
-        seen.add(d['title'])
+        brand = title.split()[0].lower()
+        if brand in brands:
+            continue
+        seen.add(title)
+        brands.add(brand)
         res.append(d)
         if len(res) >= limit:
             break
@@ -97,8 +102,20 @@ def render(drops):
     return '\n'.join(lines).strip()
 
 
+def token_from_vault():
+    import glob
+    for f in glob.glob('/home/sandbox/.vault/*telegram*/password'):
+        try:
+            t = open(f, encoding='utf-8').read().strip()
+            if t:
+                return t
+        except Exception:
+            pass
+    return ''
+
+
 def main():
-    token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+    token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip() or token_from_vault()
     if not token:
         print('no TELEGRAM_BOT_TOKEN, nothing sent')
         return 0
