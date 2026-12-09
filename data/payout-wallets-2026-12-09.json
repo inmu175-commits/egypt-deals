@@ -1,0 +1,83 @@
+{
+ "updated": "2026-12-09",
+ "note": "Egyptian programs that can pay PayPal, Vodafone Cash or InstaPay, the only routes Hussein can receive. Sourced 2026-12-09. Core programs live in programs.json.",
+ "programs": [
+  {
+   "id": "tallaby",
+   "name": "Tallaby (طلبي)",
+   "payout_method": "Bank account or Vodafone Cash",
+   "min_payout": "EGP 500",
+   "source": "tallaby.com/en/affiliates"
+  },
+  {
+   "id": "aliexpress",
+   "name": "AliExpress (Admitad)",
+   "payout_method": "PayPal in USD via the Admitad wallet",
+   "min_payout": "20 USD",
+   "source": "admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; .../ways-to-withdraw-money-from-mitgo-wallet_2"
+  },
+  {
+   "id": "alibaba",
+   "name": "Alibaba (Admitad)",
+   "payout_method": "PayPal in USD via the Admitad wallet",
+   "min_payout": "20 USD",
+   "source": "same Admitad wallet sources as AliExpress"
+  },
+  {
+   "id": "buyegypt",
+   "name": "Buy Egypt",
+   "payout_method": "Bank transfer, Vodafone Cash / e-wallet, or cash pickup",
+   "min_payout": "EGP 100, no fees",
+   "source": "buy.com.eg/en/faq ; buy.com.eg/en/blog/affiliate-program-youth-economy-egypt"
+  },
+  {
+   "id": "discovercars",
+   "name": "DiscoverCars WW (car rental)",
+   "payout_method": "PayPal in USD via the Admitad wallet",
+   "min_payout": "20 USD",
+   "source": "admitad.useresponse.com help pages (see AliExpress)"
+  },
+  {
+   "id": "keddily",
+   "name": "Keddily",
+   "payout_method": "Vodafone Cash or InstaPay",
+   "min_payout": "EGP 100, no fees",
+   "source": "keddily.com/affiliate/register"
+  },
+  {
+   "id": "darory",
+   "name": "Darory (ضروري)",
+   "payout_method": "Bank, InstaPay, Vodafone Cash, PayPal or Wise",
+   "min_payout": "unverified",
+   "source": "darory.com/affiliate"
+  },
+  {
+   "id": "itplus",
+   "name": "IT PLUS",
+   "payout_method": "In Egypt: InstaPay, Vodafone Cash or bank. Outside Egypt: PayPal.",
+   "min_payout": "EGP 2,000 in Egypt; USD 50 outside",
+   "source": "it-plus.co/en/affiliate"
+  },
+  {
+   "id": "deamen",
+   "name": "Deamen (ضمان)",
+   "payout_method": "Vodafone Cash, InstaPay, Orange Cash, e& Cash or bank; instant withdrawal on delivery",
+   "min_payout": "unverified",
+   "source": "deamen.com"
+  },
+  {
+   "id": "tajereg",
+   "name": "Tajer Egypt (تاجر)",
+   "payout_method": "Vodafone Cash, any e-wallet, InstaPay",
+   "min_payout": "unverified",
+   "source": "tajer-eg.com/faq.php"
+  },
+  {
+   "id": "waffarx",
+   "name": "WaffarX",
+   "payout_method": "Vodafone Cash, Orange Cash, Etisalat Cash, WE Pay (cashback to the shopper, not a publisher program)",
+   "min_payout": "USD 5 equivalent",
+   "source": "waffarx.com/en-eg/faq/1009"
+  }
+ ]
+}
