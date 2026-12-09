@@ -24,10 +24,10 @@
    "name": "Jumia Egypt",
    "status": "active",
    "group": "egypt",
-   "payout_method": "Jumia vouchers only. The account's Payout Details page shows a single option, 'Vouchers method selected' / 'Voucher'. No bank, PayPal or wallet payout is offered while the account is on Probation.",
+   "payout_method": "Vouchers only in this account today. The JForce platform itself supports three payout methods - Bank (bank name, branch, account name, account number), Mobile Wallet (wallet number and service provider) and Voucher - and its own on-screen text for the voucher method says: 'You will be paid in vouchers. There is nothing to fill in, and you can change that later from your profile.' So voucher-only is not a permanent design limit of the program. Why this account currently returns only Voucher is not stated on any public JForce page; the account is on Probation with 0 orders, which is the likely reason but unproven. No Egyptian JForce terms or help page is published to confirm a probation rule, so this needs a re-check after the first sale.",
    "min_payout": "unverified",
-   "payout_reaches_hussein": "no (vouchers only, no cash)",
-   "payout_source": "JForce profile page inside the account (https://jforce.jumia.com.eg/profile), read 2026-12-09; screenshot on file",
+   "payout_reaches_hussein": "not yet (voucher only in this account today; bank and mobile wallet exist on the platform)",
+   "payout_source": "JForce profile Payout Details page inside the account (read 2026-12-09); JForce app bundle strings for the three payout methods and the voucher explanation; no public Egyptian terms page exists",
    "payout_timing": "unverified"
   },
   {
@@ -36,10 +36,10 @@
    "status": "active",
    "group": "egypt",
    "code": "egyptdeals0be-21",
-   "payout_method": "Direct deposit to a bank account. No PayPal route is documented on Amazon.eg Associates Central.",
-   "min_payout": "EGP 200",
-   "payout_reaches_hussein": "no (bank only)",
-   "payout_source": "https://affiliate-program.amazon.eg/help/node/topic/G63DR893K4DH55XZ and https://affiliate-program.amazon.eg/help/node/topic/GJCKWFEECYW25FGJ",
+   "payout_method": "Direct deposit into a bank account located in Egypt only (Operating Agreement, section 6). No PayPal, wallet or gift-card payout route is offered for amazon.eg.",
+   "min_payout": "Conflicting: the Operating Agreement states a 1,000 EGP minimum payment threshold; the help page on the direct-deposit threshold says commissions under EGP 200 roll over to the next month. Both figures are from Amazon.eg's own pages and they disagree, so neither is treated as settled.",
+   "payout_reaches_hussein": "no (bank account in Egypt only)",
+   "payout_source": "https://affiliate-program.amazon.eg/help/operating/policies section 6 (direct deposit, Egypt bank accounts, 1,000 EGP minimum); https://affiliate-program.amazon.eg/help/node/topic/G63DR893K4DH55XZ and https://affiliate-program.amazon.eg/help/node/topic/GJCKWFEECYW25FGJ (EGP 200 roll-over, about 60 days after month end)",
    "payout_timing": "Monthly, about 60 days after the end of the month the commission was earned."
   },
   {
@@ -69,11 +69,11 @@
    "name": "Noon",
    "status": "pending",
    "group": "egypt",
-   "payout_method": "Bank transfer into the bank account you designate (name, account number, IBAN/BIC). No PayPal or wallet route in the terms.",
-   "min_payout": "unverified (a third-party guide says EGP 200; noon's terms and FAQ do not state a figure)",
-   "payout_reaches_hussein": "no (bank only)",
-   "payout_source": "https://affiliates.noon.com/en/terms clause 6.6",
-   "payout_timing": "Monthly."
+   "payout_method": "Bank transfer only, from the payment details under the Payouts tab (official FAQ); the terms (6.6) say commissions are deposited into the bank account you designate. No PayPal or wallet route appears in the terms or the FAQ.",
+   "min_payout": "unverified (noon's terms and FAQ state no figure; a third-party guide says EGP 200)",
+   "payout_reaches_hussein": "no (bank transfer only)",
+   "payout_source": "https://affiliates.noon.com/en/questions?category=commission (FAQ: monthly by bank transfer, about 45 days after month end); https://affiliates.noon.com/en/terms clause 6.6",
+   "payout_timing": "Monthly, about 45 days after the month ends."
   },
   {
    "id": "boostiny",
@@ -114,5 +114,5 @@
  ],
  "payout_rule": "Hussein only takes PayPal, Vodafone Cash or InstaPay. A program that cannot pay him one of those is recorded as unusable, not as a win. Each program carries payout_method and min_payout with a source where one was checked.",
  "payout_check_date": "2026-12-09",
- "payout_finding": "Checked 2026-12-09: the three Egyptian core programs cannot pay cash to Hussein. Jumia (JForce) pays Jumia vouchers only - the account's Payout Details page offers a single option, 'Voucher'. Amazon Associates Egypt pays by bank direct deposit only, minimum EGP 200. Noon pays by bank transfer only (terms 6.6). Programs that do reach him: AliExpress, Alibaba and DiscoverCars (PayPal via the Admitad wallet, minimum 20 USD) and Tallaby (Vodafone Cash, minimum EGP 500). The Egypt Deals Guide's core traffic is Jumia, so its monetisation needs to be rethought around programs that can pay him."
+ "payout_finding": "Checked 2026-12-09. Jumia (JForce): only Voucher is offered in this account today, but the platform supports Bank and Mobile Wallet and its own copy says the method can be changed later from the profile, so this is an account-state question (Probation, 0 orders), not a permanent limit; no public Egyptian terms exist to confirm it. Amazon Associates Egypt: direct deposit into an Egypt bank account only. Noon: bank transfer only. None of the three can pay PayPal, Vodafone Cash or InstaPay today. Programs that do reach him: AliExpress, Alibaba and DiscoverCars (PayPal via the Admitad wallet, minimum 20 USD) and Tallaby (Vodafone Cash, minimum EGP 500). The guide's core traffic is Jumia; how the guide earns is Main's decision, not changed here."
 }
