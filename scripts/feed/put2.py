@@ -72,6 +72,18 @@ if _newrev and _revs!=_oldrevs:
 elif not _newrev and _rev:
     print('REVIEW cleared')
 
+# 3b. Affiliate links are never lost (main, 2026-12-09): a working jmia.io link must survive a rebuild.
+# If the new build carries fewer affiliate links than the live feed, stop before pushing and name them.
+_aff_old=[i for i in _cur if 'jmia.io' in (i.get('link') or '')]
+_aff_new={i['key'] for i in _j['items'] if 'jmia.io' in (i.get('link') or '')}
+_lost=[i for i in _aff_old if (i.get('key') or ikey(i,store)) not in _aff_new]
+if _lost and os.environ.get('ALLOW_AFFILIATE_DROP')!='1':
+    print('ABORT affiliate links would drop:',len(_lost))
+    for _i in _lost[:40]:
+        print('  lost',_i.get('key'),(_i.get('title') or '')[:50],_i.get('link'))
+    sys.exit(3)
+print('affiliate',len(_aff_old),'->',len(_aff_new),'lost',len(_lost))
+
 d=json.dumps(_j,ensure_ascii=False).encode(); n=len(_j['items'])
 print(store,n,'kept',len(_keep),'reviewed',len(_newrev),put(store+'.json',d,f"{store} feed: {n} items"))
 
