@@ -7,77 +7,100 @@
    "name": "Tallaby (طلبي)",
    "payout_method": "Bank account or Vodafone Cash",
    "min_payout": "EGP 500",
-   "source": "tallaby.com/en/affiliates"
+   "source": "tallaby.com/en/affiliates",
+   "status": "existing",
+   "status_note": "Registered earlier"
   },
   {
    "id": "aliexpress",
    "name": "AliExpress (Admitad)",
    "payout_method": "PayPal in USD via the Admitad wallet",
    "min_payout": "20 USD",
-   "source": "admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; .../ways-to-withdraw-money-from-mitgo-wallet_2"
+   "source": "admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; .../ways-to-withdraw-money-from-mitgo-wallet_2",
+   "status": "existing",
+   "status_note": "Approved earlier via Admitad"
   },
   {
    "id": "alibaba",
    "name": "Alibaba (Admitad)",
    "payout_method": "PayPal in USD via the Admitad wallet",
    "min_payout": "20 USD",
-   "source": "same Admitad wallet sources as AliExpress"
+   "source": "same Admitad wallet sources as AliExpress",
+   "status": "existing",
+   "status_note": "Approved earlier via Admitad"
   },
   {
    "id": "buyegypt",
    "name": "Buy Egypt",
    "payout_method": "Bank transfer, Vodafone Cash / e-wallet, or cash pickup",
    "min_payout": "EGP 100, no fees",
-   "source": "buy.com.eg/en/faq ; buy.com.eg/en/blog/affiliate-program-youth-economy-egypt"
+   "source": "buy.com.eg/en/faq ; buy.com.eg/en/blog/affiliate-program-youth-economy-egypt",
+   "status": "under review",
+   "status_note": "Application already under review from an earlier round; no second account made"
   },
   {
    "id": "discovercars",
    "name": "DiscoverCars WW (car rental)",
    "payout_method": "PayPal in USD via the Admitad wallet",
    "min_payout": "20 USD",
-   "source": "admitad.useresponse.com help pages (see AliExpress)"
+   "source": "admitad.useresponse.com help pages (see AliExpress)",
+   "status": "existing",
+   "status_note": "Approved 2026-12-09 via Admitad"
   },
   {
    "id": "keddily",
    "name": "Keddily",
    "payout_method": "Vodafone Cash or InstaPay",
    "min_payout": "EGP 100, no fees",
-   "source": "keddily.com/affiliate/register"
+   "source": "keddily.com/affiliate/register",
+   "status": "blocked",
+   "status_note": "Signup form rejected twice by captcha on 2026-12-09; account not created; needs a manual 30-second signup from his phone"
   },
   {
    "id": "darory",
    "name": "Darory (ضروري)",
    "payout_method": "Bank, InstaPay, Vodafone Cash, PayPal or Wise",
    "min_payout": "unverified",
-   "source": "darory.com/affiliate"
+   "source": "darory.com/affiliate",
+   "status": "pending",
+   "status_note": "No account signup exists; partner request sent through the contact form on 2026-12-09; waiting for a reply"
   },
   {
    "id": "itplus",
    "name": "IT PLUS",
    "payout_method": "In Egypt: InstaPay, Vodafone Cash or bank. Outside Egypt: PayPal.",
    "min_payout": "EGP 2,000 in Egypt; USD 50 outside",
-   "source": "it-plus.co/en/affiliate"
+   "source": "it-plus.co/en/affiliate",
+   "status": "active",
+   "status_note": "Partner account active 2026-12-09; referral link https://it-plus.co/?ref=71EDB01E5AD8F6E61875EC44"
   },
   {
    "id": "deamen",
    "name": "Deamen (ضمان)",
    "payout_method": "Vodafone Cash, InstaPay, Orange Cash, e& Cash or bank; instant withdrawal on delivery",
    "min_payout": "unverified",
-   "source": "deamen.com"
+   "source": "deamen.com",
+   "status": "active",
+   "status_note": "Marketer account active 2026-12-09; withdrawal page shows no minimum before a balance exists"
   },
   {
    "id": "tajereg",
    "name": "Tajer Egypt (تاجر)",
    "payout_method": "Vodafone Cash, any e-wallet, InstaPay",
    "min_payout": "unverified",
-   "source": "tajer-eg.com/faq.php"
+   "source": "tajer-eg.com/faq.php",
+   "status": "active",
+   "status_note": "Marketer account active 2026-12-09; referral link https://www.tajer-eg.com/shop.php?ref=324921d03cb6d9a58beb2f6bc5985066 ; earnings page shows no minimum"
   },
   {
    "id": "waffarx",
    "name": "WaffarX",
    "payout_method": "Vodafone Cash, Orange Cash, Etisalat Cash, WE Pay (cashback to the shopper, not a publisher program)",
    "min_payout": "USD 5 equivalent",
-   "source": "waffarx.com/en-eg/faq/1009"
+   "source": "waffarx.com/en-eg/faq/1009",
+   "status": "not a publisher program",
+   "status_note": "Shopper cashback only; not registered"
   }
- ]
+ ],
+ "status_updated": "2026-12-09 10:15 EET"
 }
