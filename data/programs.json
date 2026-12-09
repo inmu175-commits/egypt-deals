@@ -13,16 +13,22 @@
    "payout": "EGP 100 per referred seller who tops up $5 within 60 days. Withdrawal from EGP 500 by bank or Vodafone Cash.",
    "note": "Pays on referred sellers, not shoppers. Belongs with sell-online content, not the deals feed.",
    "source": "https://www.tallaby.com/en/affiliates",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "Bank account or Vodafone Cash",
+   "min_payout": "EGP 500",
+   "payout_reaches_hussein": "yes (Vodafone Cash)",
+   "payout_source": "https://www.tallaby.com/en/affiliates",
+   "payout_timing": "No waiting period; one open request at a time."
   },
   {
    "id": "jumia",
    "name": "Jumia Egypt",
    "status": "active",
    "group": "egypt",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "Jumia vouchers only. The account's Payout Details page shows a single option, 'Vouchers method selected' / 'Voucher'. No bank, PayPal or wallet payout is offered while the account is on Probation.",
+   "min_payout": "unverified",
+   "payout_reaches_hussein": "no (vouchers only, no cash)",
+   "payout_source": "JForce profile page inside the account (https://jforce.jumia.com.eg/profile), read 2026-12-09; screenshot on file",
+   "payout_timing": "unverified"
   },
   {
    "id": "amazon",
@@ -30,48 +36,60 @@
    "status": "active",
    "group": "egypt",
    "code": "egyptdeals0be-21",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "Direct deposit to a bank account. No PayPal route is documented on Amazon.eg Associates Central.",
+   "min_payout": "EGP 200",
+   "payout_reaches_hussein": "no (bank only)",
+   "payout_source": "https://affiliate-program.amazon.eg/help/node/topic/G63DR893K4DH55XZ and https://affiliate-program.amazon.eg/help/node/topic/GJCKWFEECYW25FGJ",
+   "payout_timing": "Monthly, about 60 days after the end of the month the commission was earned."
   },
   {
    "id": "aliexpress",
    "name": "AliExpress (Admitad)",
    "status": "approved",
    "group": "global",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "Admitad/Mitgo Wallet: PayPal in USD (also Payoneer, bank transfer, USDT)",
+   "min_payout": "20 USD",
+   "payout_reaches_hussein": "yes (PayPal)",
+   "payout_source": "https://admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; https://admitad.useresponse.com/knowledge-base/article/ways-to-withdraw-money-from-mitgo-wallet_2",
+   "payout_timing": "After the advertiser pays Admitad; withdrawal request processed within 45 business days."
   },
   {
    "id": "alibaba",
    "name": "Alibaba (Admitad)",
    "status": "approved",
    "group": "global",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "Admitad/Mitgo Wallet: PayPal in USD (also Payoneer, bank transfer, USDT)",
+   "min_payout": "20 USD",
+   "payout_reaches_hussein": "yes (PayPal)",
+   "payout_source": "https://admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; https://admitad.useresponse.com/knowledge-base/article/ways-to-withdraw-money-from-mitgo-wallet_2",
+   "payout_timing": "After the advertiser pays Admitad; withdrawal request processed within 45 business days."
   },
   {
    "id": "noon",
    "name": "Noon",
    "status": "pending",
    "group": "egypt",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "Bank transfer into the bank account you designate (name, account number, IBAN/BIC). No PayPal or wallet route in the terms.",
+   "min_payout": "unverified (a third-party guide says EGP 200; noon's terms and FAQ do not state a figure)",
+   "payout_reaches_hussein": "no (bank only)",
+   "payout_source": "https://affiliates.noon.com/en/terms clause 6.6",
+   "payout_timing": "Monthly."
   },
   {
    "id": "boostiny",
    "name": "Boostiny (ArabyAds)",
    "status": "pending review (applied Dec 2, reply expected within 5 working days)",
    "group": "egypt",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "unverified",
+   "min_payout": "unverified"
   },
   {
    "id": "buyegypt",
    "name": "Buy Egypt",
    "status": "under review",
    "group": "egypt",
-   "payout_method": "not recorded yet",
-   "min_payout": "not recorded yet"
+   "payout_method": "unverified",
+   "min_payout": "unverified"
   },
   {
    "id": "discovercars",
@@ -90,8 +108,11 @@
    "payout_timing": "Released only after the advertiser pays Admitad; a withdrawal request is processed within 45 business days.",
    "check": "The affiliate link returns HTTP 302 to discovercars.com/?admitad_uid=... and the uid is carried correctly; the ulp form lands on discovercars.com/egypt. A browser-less fetch (curl) then gets 403 from discovercars' bot protection. That 403 is not a dead program and not a broken link, so test in a real browser before judging it.",
    "note": "First travel/transport program besides flights; fits car-rental content for Egypt trips.",
-   "source": "Admitad approval email 2026-12-09 (msg 1a259bc5631bf034); minimums https://admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; methods https://admitad.useresponse.com/knowledge-base/article/ways-to-withdraw-money-from-mitgo-wallet_2"
+   "source": "Admitad approval email 2026-12-09 (msg 1a259bc5631bf034); minimums https://admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; methods https://admitad.useresponse.com/knowledge-base/article/ways-to-withdraw-money-from-mitgo-wallet_2",
+   "payout_reaches_hussein": "yes (PayPal)"
   }
  ],
- "payout_rule": "Hussein only takes PayPal, Vodafone Cash or InstaPay. A program that cannot pay him one of those is recorded as unusable, not as a win. Each program carries payout_method and min_payout with a source where one was checked."
+ "payout_rule": "Hussein only takes PayPal, Vodafone Cash or InstaPay. A program that cannot pay him one of those is recorded as unusable, not as a win. Each program carries payout_method and min_payout with a source where one was checked.",
+ "payout_check_date": "2026-12-09",
+ "payout_finding": "Checked 2026-12-09: the three Egyptian core programs cannot pay cash to Hussein. Jumia (JForce) pays Jumia vouchers only - the account's Payout Details page offers a single option, 'Voucher'. Amazon Associates Egypt pays by bank direct deposit only, minimum EGP 200. Noon pays by bank transfer only (terms 6.6). Programs that do reach him: AliExpress, Alibaba and DiscoverCars (PayPal via the Admitad wallet, minimum 20 USD) and Tallaby (Vodafone Cash, minimum EGP 500). The Egypt Deals Guide's core traffic is Jumia, so its monetisation needs to be rethought around programs that can pay him."
 }
