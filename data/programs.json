@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-09",
  "note": "Tracked affiliate and earning programs. Status as last seen.",
  "programs": [
   {
@@ -12,50 +12,86 @@
    "code": "3P6FRXF",
    "payout": "EGP 100 per referred seller who tops up $5 within 60 days. Withdrawal from EGP 500 by bank or Vodafone Cash.",
    "note": "Pays on referred sellers, not shoppers. Belongs with sell-online content, not the deals feed.",
-   "source": "https://www.tallaby.com/en/affiliates"
+   "source": "https://www.tallaby.com/en/affiliates",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
   },
   {
    "id": "jumia",
    "name": "Jumia Egypt",
    "status": "active",
-   "group": "egypt"
+   "group": "egypt",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
   },
   {
    "id": "amazon",
    "name": "Amazon Associates Egypt",
    "status": "active",
    "group": "egypt",
-   "code": "egyptdeals0be-21"
+   "code": "egyptdeals0be-21",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
   },
   {
    "id": "aliexpress",
    "name": "AliExpress (Admitad)",
    "status": "approved",
-   "group": "global"
+   "group": "global",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
   },
   {
    "id": "alibaba",
    "name": "Alibaba (Admitad)",
    "status": "approved",
-   "group": "global"
+   "group": "global",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
   },
   {
    "id": "noon",
    "name": "Noon",
    "status": "pending",
-   "group": "egypt"
+   "group": "egypt",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
   },
   {
    "id": "boostiny",
    "name": "Boostiny (ArabyAds)",
    "status": "pending review (applied Dec 2, reply expected within 5 working days)",
-   "group": "egypt"
+   "group": "egypt",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
   },
   {
    "id": "buyegypt",
    "name": "Buy Egypt",
    "status": "under review",
-   "group": "egypt"
+   "group": "egypt",
+   "payout_method": "not recorded yet",
+   "min_payout": "not recorded yet"
+  },
+  {
+   "id": "discovercars",
+   "name": "DiscoverCars WW (car rental)",
+   "network": "Admitad",
+   "type": "travel / car rental",
+   "status": "approved",
+   "group": "global",
+   "approved": "2026-12-09",
+   "ad_space": "Egypt Deals Guide",
+   "link": "https://naiawork.com/g/wqjhitsyjq1ddfe42b035ea594bb46/",
+   "deep_link": "https://naiawork.com/g/wqjhitsyjq1ddfe42b035ea594bb46/?ulp=https%3A%2F%2Fwww.discovercars.com%2Fegypt",
+   "deep_link_target": "https://www.discovercars.com/egypt",
+   "payout_method": "PayPal in USD through the Admitad/Mitgo Wallet (Admitad also lists Payoneer, bank transfer and USDT). Admitad's help centre lists PayPal for USD, EUR and PLN.",
+   "min_payout": "20 USD (Admitad Wallet minimum for USD)",
+   "payout_timing": "Released only after the advertiser pays Admitad; a withdrawal request is processed within 45 business days.",
+   "check": "The affiliate link returns HTTP 302 to discovercars.com/?admitad_uid=... and the uid is carried correctly; the ulp form lands on discovercars.com/egypt. A browser-less fetch (curl) then gets 403 from discovercars' bot protection. That 403 is not a dead program and not a broken link, so test in a real browser before judging it.",
+   "note": "First travel/transport program besides flights; fits car-rental content for Egypt trips.",
+   "source": "Admitad approval email 2026-12-09 (msg 1a259bc5631bf034); minimums https://admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; methods https://admitad.useresponse.com/knowledge-base/article/ways-to-withdraw-money-from-mitgo-wallet_2"
   }
- ]
+ ],
+ "payout_rule": "Hussein only takes PayPal, Vodafone Cash or InstaPay. A program that cannot pay him one of those is recorded as unusable, not as a win. Each program carries payout_method and min_payout with a source where one was checked."
 }
