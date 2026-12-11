@@ -50,3 +50,21 @@ admin.
 Cover: the approved cover PNG was lost with the sandbox, so a new cover has to be
 generated and approved before anyone uploads one. Never upload a placeholder or a
 different image in its place.
+
+## Facebook session: hard rule (main, 2026-12-11 03:55, overrides anything older)
+
+Hussein is frightened of losing Sam's account the way he lost his personal one.
+
+1. Never log in, never create a new session, never open Facebook in a different
+   browser or config. Publish only from the one already-open session (config-h's
+   saved session).
+2. If the session will not start, wait and tell main. No retry loop, no other config.
+3. One attempt per action. If anything looks like a warning, a checkpoint, an
+   identity check, a rate limit or an unusual-activity notice, stop everything
+   immediately and report to main what the screen said.
+4. Never let two lanes drive that same session at the same minute. If it is busy,
+   back off and come back later.
+5. No bulk actions, no friend requests, no messages, no new pages, nothing beyond
+   the scheduled post.
+
+Losing a day of posts is better than losing the account.
