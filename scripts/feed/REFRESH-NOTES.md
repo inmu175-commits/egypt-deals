@@ -68,3 +68,22 @@ Hussein is frightened of losing Sam's account the way he lost his personal one.
    the scheduled post.
 
 Losing a day of posts is better than losing the account.
+
+## Jumia categories that scrape empty (main, 2026-12-11)
+
+- `school-supplies` returns 0 on the first pass every day; the retry route
+  `/ar/office-school-supplies/?sort=highest-discount` returns the 40 rows. Keep using it.
+- `tablet-accessories` returns 0 on the category page. Main's decision: **leave the
+  section empty**. Do not fill it with the catalog search for "تابلت" - those are
+  tablets, not accessories, and a wrong-category product on the page costs more than
+  an empty shelf. The search fallback is allowed only if it returns real accessories.
+- Tablets are not a feed category of their own. Phones and TVs stay out.
+
+## Sheet logging while Google is frozen (main, 2026-12-11)
+
+The Google Sheets connection for inmu175@gmail.com is unauthorized and main has frozen
+all Google actions until Hussein confirms he is back in. Do not mint connect links and
+do not retry the API. Queue the rows in `scripts/feed/sheet-queue.json` instead, in the
+same shape as the tab (date, request, status, project, owner, notes, links), and append
+them in date order once the connection returns, after reading the last rows of the tab
+so nothing is recorded twice.
