@@ -88,3 +88,19 @@ do not retry the API. Queue the rows in `scripts/feed/sheet-queue.json` instead,
 same shape as the tab (date, request, status, project, owner, notes, links), and append
 them in date order once the connection returns, after reading the last rows of the tab
 so nothing is recorded twice.
+
+## Page posting plan (main, 2026-12-11 09:24)
+
+1. One post per day on the page, and the morning price guide ("دليل أسعار") is the
+   anchor post. It goes out the morning of the day whose numbers it carries.
+2. Price guide recipe: take that morning's commodity price report from بوابة الأسعار
+   المحلية والعالمية (مركز معلومات مجلس الوزراء), as carried by the Egyptian press that
+   morning (صدى البلد / اليوم السابع and similar). Verify every number against the source
+   page for that same day, one by one. The post carries the date and names the source
+   with its link. It is a price guide, never breaking news, and holds no politics. A
+   number that cannot be verified is dropped, never estimated and never carried over
+   from another day.
+3. Offer cards are no longer a daily post: one weekly "أقوى العروض" post with 4-6 of the
+   strongest cards, on a Thursday or Friday. Eleven cards are ready; pick the strongest.
+4. An exceptional deal (big percentage on something people need) may replace that day's
+   price guide; say why in the run report.
