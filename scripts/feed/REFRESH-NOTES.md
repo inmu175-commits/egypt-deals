@@ -74,9 +74,10 @@ Losing a day of posts is better than losing the account.
 - `school-supplies` returns 0 on the first pass every day; the retry route
   `/ar/office-school-supplies/?sort=highest-discount` returns the 40 rows. Keep using it.
 - `tablet-accessories` returns 0 on the category page. Main's decision: **leave the
-  section empty**. Do not fill it with the catalog search for "تابلت" - those are
-  tablets, not accessories, and a wrong-category product on the page costs more than
-  an empty shelf. The search fallback is allowed only if it returns real accessories.
+  section empty**. The catalog search path for "تابلت" does not feed this section at
+  all, now or later: those are tablets, not accessories, and a wrong-category product
+  on the page costs more than an empty shelf. If the section returns nothing it stays
+  empty (main, 2026-12-11).
 - Tablets are not a feed category of their own. Phones and TVs stay out.
 
 ## Sheet logging while Google is frozen (main, 2026-12-11)
