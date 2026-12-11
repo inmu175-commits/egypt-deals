@@ -1,0 +1,52 @@
+{
+  "updated": "2026-12-11T06:25:00+02:00",
+  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
+  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
+  "tab": "Requests Log",
+  "owner": "deals-feed-agent",
+  "project": "Egypt Deals Guide",
+  "rows": [
+    {
+      "date": "2026-12-10",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 250 items, 145 linked (58%), 105 plain, 11 in review-jumia; noon 135; index.json 2026-12-10",
+      "links": "commits c725c11 (index), 32376de (jumia), a390438 (noon), 76eee30 (history)"
+    },
+    {
+      "date": "2026-12-10",
+      "request": "Store refresh: raya + dream2000 prices",
+      "status": "Done",
+      "notes": "raya 26/26, dream2000 21/21, no jumps; 2b not refreshed that day (browser route only)",
+      "links": "commits 71d0386 (raya), b6ce513 (dream2000), 4cf2924 (history)"
+    },
+    {
+      "date": "2026-12-10",
+      "request": "Facebook post: fuel price rise on the page",
+      "status": "Done",
+      "notes": "one post on the page, public, AI content label on; no checkpoint; prices from the pricing committee statement",
+      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02EYENNdWmAW5RLmJZxKP984CEJhGWit5JDfMF4ryzVx5yHfnNxd6Z5A7FbAeLYCjbl&id=61596861137025"
+    },
+    {
+      "date": "2026-12-11",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 246 items, 145 linked (59%), 101 plain, 17 in review-jumia, affiliate guard 145 -> 145 lost 0; noon 144; index.json 2026-12-11",
+      "links": "commits 58497d4 (jumia), dbac6ca (review), 4c44e9b (noon), 3c0a07e (index), d584b65 (history)"
+    },
+    {
+      "date": "2026-12-11",
+      "request": "Store refresh: raya + dream2000 + 2b prices",
+      "status": "Done",
+      "notes": "raya 26/26, dream2000 21/21, 2b 46/46 (1 out of stock), no price jumps; 2b refreshed for the first time since 2026-12-07",
+      "links": "commits 081c115 (raya), fecade0 (dream2000), 49cd676 (2b), 7f6efcd and 7f5eb59 (history)"
+    },
+    {
+      "date": "2026-12-11",
+      "request": "Guide page: guide-kettle.html published",
+      "status": "Done",
+      "notes": "electric kettle comparison, 3 jmia.io product links verified to their SKUs, card added to guides.html, url in sitemap.xml, 360px check passed",
+      "links": "commit 04e19f7; https://inmu175-commits.github.io/egypt-deals/guide-kettle.html"
+    }
+  ]
+}
