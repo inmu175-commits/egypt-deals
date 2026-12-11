@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T06:25:00+02:00",
+  "updated": "2026-12-11T08:56:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -47,6 +47,13 @@
       "status": "Done",
       "notes": "electric kettle comparison, 3 jmia.io product links verified to their SKUs, card added to guides.html, url in sitemap.xml, 360px check passed",
       "links": "commit 04e19f7; https://inmu175-commits.github.io/egypt-deals/guide-kettle.html"
+    },
+    {
+      "date": "2026-12-11",
+      "request": "Facebook post: what went up and what did not (bread, ration goods, electricity)",
+      "status": "Done",
+      "notes": "one post on the page, public, AI content label on; facts verified on youm7 10 Dec pages (bread 20 piasters, ration prices unchanged with daily inspections, PM: electricity reviewed annually with no current move); consumer hotline 19588 checked on cpa.gov.eg; published 08:55 EET",
+      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wZbJyPZfPceEN5z75Bk1dqFBbsRaZpACY2h6fripEReLfPuWKuCDaU5VQCJLSNVDl&id=61596861137025"
     }
   ]
 }
