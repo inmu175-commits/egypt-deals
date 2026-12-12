@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T17:16:00+02:00",
+  "updated": "2026-12-12T06:26:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -61,6 +61,27 @@
       "status": "Done",
       "notes": "one post on page 61597198916716, public, AI content label on; all numbers and addresses verified on cpa.gov.eg (complaints + contact pages); published 17:15 EET",
       "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid0gBM6N3vDt4khKocxEWV6gKez7MbBWzp6hUD5QtfzxRbijNxyCYTUh3fHfUX7TBSRl&id=61597198916716"
+    },
+    {
+      "date": "2026-12-12",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 240 items, 145 linked (60%), 95 plain, 17 in review-jumia, affiliate guard 145 -> 145 lost 0; noon 153; index.json 2026-12-12; config-b blocked by Cloudflare so the scrape ran read-only on config-h (main's 2026-12-06 fallback)",
+      "links": "commits e26b3cb (jumia), b60af04 (review), 4d98a42 (noon), 74c7acb (index), b28d890 (history)"
+    },
+    {
+      "date": "2026-12-12",
+      "request": "Store refresh: raya + dream2000 + 2b prices",
+      "status": "Done",
+      "notes": "raya 26/26, dream2000 21/21 (1 out of stock), 2b 46/46 (2 out of stock), no price jumps",
+      "links": "commits 2c5136d (raya), 62ba316 (dream2000), 3dfca1c (2b), 90b454c and 5d80d8f (history)"
+    },
+    {
+      "date": "2026-12-12",
+      "request": "Facebook post: daily price guide (12 Dec) on دليل العروض",
+      "status": "Done",
+      "notes": "one post, public, AI content label on; six numbers verified on المصري اليوم 12 Dec (which cites بوابة الأسعار المحلية والعالمية); oil dropped because the same-day sources disagreed; published 06:25 EET",
+      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02woF8hCBh7keCsQwFkjWkjt3QH87PmJnt5h1saLR6rYRqp4Vr4J1cY2gCS44DQgrvl&id=61596861137025"
     }
   ]
 }
