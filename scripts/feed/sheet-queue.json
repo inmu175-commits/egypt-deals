@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T06:26:00+02:00",
+  "updated": "2026-12-12T10:01:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -82,6 +82,20 @@
       "status": "Done",
       "notes": "one post, public, AI content label on; six numbers verified on المصري اليوم 12 Dec (which cites بوابة الأسعار المحلية والعالمية); oil dropped because the same-day sources disagreed; published 06:25 EET",
       "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02woF8hCBh7keCsQwFkjWkjt3QH87PmJnt5h1saLR6rYRqp4Vr4J1cY2gCS44DQgrvl&id=61596861137025"
+    },
+    {
+      "date": "2026-12-12",
+      "request": "Guide page: guide-arion-oven.html published",
+      "status": "Done",
+      "notes": "Arion 50L electric oven buying guide; tracked link jmia.io/f8iYI7s verified to SKU 133632644; card in guides.html and url in sitemap.xml; live 200 with the right title",
+      "links": "commit 5ee1997; https://inmu175-commits.github.io/egypt-deals/guide-arion-oven.html"
+    },
+    {
+      "date": "2026-12-12",
+      "request": "Facebook post: Arion 50L oven guide on دليل العروض",
+      "status": "Done",
+      "notes": "second post of the day, main-approved text, public, AI content label on; published 09:59 EET",
+      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid0QGCEx8nQDUyfcVt8UpFn6k6oRwjfzksg2oBWNSutk7nhkDkGgrnErsHwn2vcqGiGl&id=61596861137025"
     }
   ]
 }
