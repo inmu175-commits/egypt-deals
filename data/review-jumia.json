@@ -1,20 +1,20 @@
 [
  {
   "store": "jumia",
+  "key": "d54bb1fe1b",
+  "title": "Defacto Woman Core Tricot Pullover - Black",
+  "old": 195.0,
+  "new": 903.99,
+  "link": "https://www.jumia.com.eg/ar/defacto-woman-core-tricot-pullover-black-134187971.html",
+  "since": "2026-12-11"
+ },
+ {
+  "store": "jumia",
   "key": "f55f2daf92",
   "title": "OUTDATED تصميم قديم بياقة واسعة وأكمام قصيرة - أسود",
   "old": 98.99,
   "new": 197.99,
   "link": "https://www.jumia.com.eg/ar/outdated-wide-neck-short-sleeve-black-134499021.html",
-  "since": "2026-12-11"
- },
- {
-  "store": "jumia",
-  "key": "d54bb1fe1b",
-  "title": "Defacto Woman Core Tricot Pullover - Black",
-  "old": 195.0,
-  "new": 957.99,
-  "link": "https://www.jumia.com.eg/ar/defacto-woman-core-tricot-pullover-black-134187971.html",
   "since": "2026-12-11"
  },
  {
@@ -37,20 +37,20 @@
  },
  {
   "store": "jumia",
-  "key": "8aa65b5c85",
-  "title": "OUTDATED قميص بأكمام طويلة وسحاب قديم الطراز - أزرق ملكي",
-  "old": 174.99,
-  "new": 349.99,
-  "link": "https://www.jumia.com.eg/ar/outdated-zipper-long-sleeve-royal-blue-134499070.html",
-  "since": "2026-12-11"
- },
- {
-  "store": "jumia",
   "key": "c3911ad64e",
   "title": "OUTDATED تصميم قديم برقبة دائرية وأكمام طويلة - أزرق ملكي",
   "old": 174.99,
   "new": 349.99,
   "link": "https://www.jumia.com.eg/ar/outdated-round-neck-long-sleeve-royal-blue-134498806.html",
+  "since": "2026-12-11"
+ },
+ {
+  "store": "jumia",
+  "key": "8aa65b5c85",
+  "title": "OUTDATED قميص بأكمام طويلة وسحاب قديم الطراز - أزرق ملكي",
+  "old": 174.99,
+  "new": 349.99,
+  "link": "https://www.jumia.com.eg/ar/outdated-zipper-long-sleeve-royal-blue-134499070.html",
   "since": "2026-12-11"
  },
  {
