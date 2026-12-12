@@ -104,3 +104,16 @@ so nothing is recorded twice.
    strongest cards, on a Thursday or Friday. Eleven cards are ready; pick the strongest.
 4. An exceptional deal (big percentage on something people need) may replace that day's
    price guide; say why in the run report.
+
+## Hand the saving browser back (main, 2026-12-12 12:26)
+
+The config-h browser keeps whatever identity it was last acting as. Finishing a session while
+it is still acting as a Page breaks every other lane that picks the browser up next (on
+2026-12-12 the Noor Al-Darb window opened on دليل العروض and could not post, and the recipes
+lane's 12:21 session came up acting as دليل العروض).
+
+- At the end of every session on the saving browser, switch it back to Sam Carter's profile
+  BEFORE releasing the lease, and say in the report that the session is back on Sam.
+- If the switch will not take, do not release as if it were fine: report it.
+- Every post report carries two pieces of evidence: the Page name and avatar the composer
+  showed before typing, and the post URL.
