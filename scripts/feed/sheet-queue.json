@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T10:01:00+02:00",
+  "updated": "2026-12-13T06:22:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -96,6 +96,20 @@
       "status": "Done",
       "notes": "second post of the day, main-approved text, public, AI content label on; published 09:59 EET",
       "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid0QGCEx8nQDUyfcVt8UpFn6k6oRwjfzksg2oBWNSutk7nhkDkGgrnErsHwn2vcqGiGl&id=61596861137025"
+    },
+    {
+      "date": "2026-12-13",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 241 items, 145 linked (60%), 96 plain, 17 in review-jumia, guard 145 -> 145 lost 0; noon 161; index.json 2026-12-13",
+      "links": "commits c728c8e (jumia), b7d1609 (noon), 2e6680f (index), 92dc317 (history)"
+    },
+    {
+      "date": "2026-12-13",
+      "request": "Store refresh: raya + dream2000 + 2b prices",
+      "status": "Done",
+      "notes": "raya 26/26, dream2000 21/21 (1 out of stock), 2b 46/46 (5 out of stock), no price jumps",
+      "links": "commits 59c8534 (raya), 8047e30 (dream2000), 46b9238 (2b), e975bbe and f3d79f6 (history)"
     }
   ]
 }
