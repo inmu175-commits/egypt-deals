@@ -1,9 +1,40 @@
 {
- "updated": "2026-12-12",
- "checked_at": "2026-12-12 09:04",
- "count": 0,
+ "updated": "2026-12-13",
+ "checked_at": "2026-12-13 09:24",
+ "count": 2,
  "paying": 0,
  "paying_only": false,
  "min_pct": 5.0,
- "drops": []
+ "drops": [
+  {
+   "key": "0b6ad43c8c",
+   "store": "jumia",
+   "id": "jumia-0b6ad43c8c",
+   "title": "Defacto Standard Fit Thick Jogger Sweatpants Bottom Waist Leg Elastic Basic Long Length",
+   "price": 249.0,
+   "was": 579.0,
+   "pct": 57.0,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/67/3425431/1.jpg?6616",
+   "link": "https://www.jumia.com.eg/ar/defacto-standard-fit-thick-jogger-sweatpants-bottom-waist-leg-elastic-basic-long-length-134524376.html",
+   "cat": "fashion",
+   "pays": false,
+   "checked_at": "2026-12-13 09:24"
+  },
+  {
+   "key": "caadfb2d96",
+   "store": "noon",
+   "id": "noon-caadfb2d96",
+   "title": "Snooze, Satin Pillowcase for Hair and Skin, 48*70 cm, black",
+   "price": 159.0,
+   "was": 178.0,
+   "pct": 10.7,
+   "cur": "ج.م",
+   "img": "https://f.nooncdn.com/p/pzsku/Z0F37B45815F5F2A9E381Z/45/_/1716111900/9ae288ef-162a-43d3-9441-1967c970f5e2.jpg?width=800",
+   "link": "https://www.noon.com/egypt-en/snooze-satin-pillowcase-for-hair-and-skin-48-70-cm-black/Z0F37B45815F5F2A9E381Z/p/",
+   "cat": "home",
+   "pays": false,
+   "checked_at": "2026-12-13 09:24"
+  }
+ ]
 }
