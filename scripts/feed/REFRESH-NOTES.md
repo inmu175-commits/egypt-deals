@@ -117,3 +117,17 @@ lane's 12:21 session came up acting as دليل العروض).
 - If the switch will not take, do not release as if it were fine: report it.
 - Every post report carries two pieces of evidence: the Page name and avatar the composer
   showed before typing, and the post URL.
+
+## Browser hygiene for the daily run (main, 2026-12-13 06:19)
+
+- The 06:00 scrape must not sit on a config's SAVING browser: another lane (Wuzzuf) applies
+  through config-b's saving browser and has to stop and come back when we hold it. Acquire the
+  scrape lease with --no-save-cookies; only a Facebook publish needs the saving browser, and it
+  gives it back as soon as the post is out.
+- Price guide source, from 2026-12-13: the official portal http://www.agriprice.gov.eg/local-prices
+  answers a plain web_fetch --json and carries its own dated rows. Use the portal's own numbers
+  for the row of that day and credit the portal. The morning press article can repeat the
+  previous day's figures verbatim (المصري اليوم did exactly that on 13 Dec), so it is a lead,
+  never the source of a number.
+- If the portal has no row for today by 10:00, skip the guide for the day rather than label
+  yesterday's numbers as today (main, 2026-12-13).
