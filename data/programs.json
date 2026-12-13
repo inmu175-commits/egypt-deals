@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-13",
  "note": "Tracked affiliate and earning programs. Status as last seen.",
  "programs": [
   {
@@ -26,7 +26,7 @@
    "group": "egypt",
    "payout_method": "Vouchers only in this account today. The JForce platform itself supports three payout methods - Bank (bank name, branch, account name, account number), Mobile Wallet (wallet number and service provider) and Voucher - and its own on-screen text for the voucher method says: 'You will be paid in vouchers. There is nothing to fill in, and you can change that later from your profile.' So voucher-only is not a permanent design limit of the program. Why this account currently returns only Voucher is not stated on any public JForce page; the account is on Probation with 0 orders, which is the likely reason but unproven. No Egyptian JForce terms or help page is published to confirm a probation rule, so this needs a re-check after the first sale.",
    "min_payout": "unverified",
-   "payout_reaches_hussein": "not yet (voucher only in this account today; bank and mobile wallet exist on the platform)",
+   "payout_reaches_hussein": "bank transfer should open once the account is off probation (Egyptian bank account confirmed 2026-12-10); voucher only in this account today",
    "payout_source": "JForce profile Payout Details page inside the account (read 2026-12-09); JForce app bundle strings for the three payout methods and the voucher explanation; no public Egyptian terms page exists",
    "payout_timing": "unverified"
   },
@@ -37,8 +37,8 @@
    "group": "egypt",
    "code": "egyptdeals0be-21",
    "payout_method": "Direct deposit into a bank account located in Egypt only (Operating Agreement, section 6). No PayPal, wallet or gift-card payout route is offered for amazon.eg.",
-   "min_payout": "Conflicting: the Operating Agreement states a 1,000 EGP minimum payment threshold; the help page on the direct-deposit threshold says commissions under EGP 200 roll over to the next month. Both figures are from Amazon.eg's own pages and they disagree, so neither is treated as settled.",
-   "payout_reaches_hussein": "no (bank account in Egypt only)",
+   "min_payout": "1,000 EGP (Operating Agreement section 6). The separate help page figure of EGP 200 describes a roll-over of small balances, not a lower threshold.",
+   "payout_reaches_hussein": "yes (Egyptian bank account, confirmed 2026-12-10)",
    "payout_source": "https://affiliate-program.amazon.eg/help/operating/policies section 6 (direct deposit, Egypt bank accounts, 1,000 EGP minimum); https://affiliate-program.amazon.eg/help/node/topic/G63DR893K4DH55XZ and https://affiliate-program.amazon.eg/help/node/topic/GJCKWFEECYW25FGJ (EGP 200 roll-over, about 60 days after month end)",
    "payout_timing": "Monthly, about 60 days after the end of the month the commission was earned."
   },
@@ -71,7 +71,7 @@
    "group": "egypt",
    "payout_method": "Bank transfer only, from the payment details under the Payouts tab (official FAQ); the terms (6.6) say commissions are deposited into the bank account you designate. No PayPal or wallet route appears in the terms or the FAQ.",
    "min_payout": "unverified (noon's terms and FAQ state no figure; a third-party guide says EGP 200)",
-   "payout_reaches_hussein": "no (bank transfer only)",
+   "payout_reaches_hussein": "yes (Egyptian bank account, confirmed 2026-12-10)",
    "payout_source": "https://affiliates.noon.com/en/questions?category=commission (FAQ: monthly by bank transfer, about 45 days after month end); https://affiliates.noon.com/en/terms clause 6.6",
    "payout_timing": "Monthly, about 45 days after the month ends."
   },
@@ -110,9 +110,80 @@
    "note": "First travel/transport program besides flights; fits car-rental content for Egypt trips.",
    "source": "Admitad approval email 2026-12-09 (msg 1a259bc5631bf034); minimums https://admitad.useresponse.com/knowledge-base/article/what-amounts-can-be-withdrawn_2 ; methods https://admitad.useresponse.com/knowledge-base/article/ways-to-withdraw-money-from-mitgo-wallet_2",
    "payout_reaches_hussein": "yes (PayPal)"
+  },
+  {
+   "id": "itplus",
+   "name": "IT PLUS",
+   "type": "referral",
+   "status": "active",
+   "group": "egypt",
+   "link": "https://it-plus.co/?ref=71EDB01E5AD8F6E61875EC44",
+   "approved": "2026-12-09",
+   "payout_method": "In Egypt: InstaPay, Vodafone Cash or bank transfer. Outside Egypt: PayPal.",
+   "min_payout": "EGP 2,000 in Egypt; USD 50 outside",
+   "payout_reaches_hussein": "yes (bank, InstaPay or Vodafone Cash)",
+   "payout_source": "https://it-plus.co/en/affiliate (Getting paid section, read 2026-12-09)",
+   "payout_timing": "Commission available 7 to 30 days after activation depending on the service; payout method chosen in the partner centre.",
+   "note": "Account created and partner terms accepted 2026-12-09; email confirmed from the inbox. Rate up to 20% of the first eligible order.",
+   "source": "https://it-plus.co/en/affiliate"
+  },
+  {
+   "id": "tajereg",
+   "name": "Tajer Egypt (تاجر مصر)",
+   "type": "referral",
+   "status": "active",
+   "group": "egypt",
+   "link": "https://www.tajer-eg.com/shop.php?ref=324921d03cb6d9a58beb2f6bc5985066",
+   "approved": "2026-12-09",
+   "payout_method": "Vodafone Cash, other e-wallets and InstaPay per the site FAQ",
+   "min_payout": "unverified",
+   "payout_reaches_hussein": "yes (wallet or InstaPay per FAQ)",
+   "payout_source": "https://www.tajer-eg.com/faq.php",
+   "note": "Marketer account created 2026-12-09; earnings page shows 0.00 EGP and no minimum.",
+   "source": "https://www.tajer-eg.com/"
+  },
+  {
+   "id": "deamen",
+   "name": "Deamen (ضمان)",
+   "type": "referral",
+   "status": "active",
+   "group": "egypt",
+   "approved": "2026-12-09",
+   "payout_method": "Vodafone Cash, InstaPay, Orange Cash, e& Cash or bank transfer; instant withdrawal on delivery per the site",
+   "min_payout": "unverified",
+   "payout_reaches_hussein": "yes (wallet or InstaPay per site)",
+   "payout_source": "https://www.deamen.com/",
+   "note": "Marketer account created and email confirmed 2026-12-09; the withdrawal page shows no minimum before a balance exists. No referral link captured yet.",
+   "source": "https://www.deamen.com/"
+  },
+  {
+   "id": "keddily",
+   "name": "Keddily",
+   "type": "referral",
+   "status": "blocked",
+   "group": "egypt",
+   "payout_method": "Vodafone Cash or InstaPay, after the hold period",
+   "min_payout": "EGP 100, no fees",
+   "payout_reaches_hussein": "yes once signed up",
+   "payout_source": "https://keddily.com/affiliate/register",
+   "note": "Signup blocked 2026-12-09: the site rejected the reCAPTCHA twice with a fully filled form. Needs a manual signup from his phone.",
+   "source": "https://keddily.com/affiliate/register"
+  },
+  {
+   "id": "darory",
+   "name": "Darory (ضروري)",
+   "type": "referral",
+   "status": "pending",
+   "group": "egypt",
+   "payout_method": "Bank transfer, InstaPay, Vodafone Cash, PayPal or Wise (per the partner page)",
+   "min_payout": "unverified",
+   "payout_reaches_hussein": "yes (wallet, InstaPay or PayPal per page)",
+   "payout_source": "https://darory.com/affiliate",
+   "note": "No account signup exists; a partner request was sent through the contact form 2026-12-09 and is waiting for a reply.",
+   "source": "https://darory.com/affiliate"
   }
  ],
  "payout_rule": "Hussein only takes PayPal, Vodafone Cash or InstaPay. A program that cannot pay him one of those is recorded as unusable, not as a win. Each program carries payout_method and min_payout with a source where one was checked.",
- "payout_check_date": "2026-12-09",
- "payout_finding": "Checked 2026-12-09. Jumia (JForce): only Voucher is offered in this account today, but the platform supports Bank and Mobile Wallet and its own copy says the method can be changed later from the profile, so this is an account-state question (Probation, 0 orders), not a permanent limit; no public Egyptian terms exist to confirm it. Amazon Associates Egypt: direct deposit into an Egypt bank account only. Noon: bank transfer only. None of the three can pay PayPal, Vodafone Cash or InstaPay today. Programs that do reach him: AliExpress, Alibaba and DiscoverCars (PayPal via the Admitad wallet, minimum 20 USD) and Tallaby (Vodafone Cash, minimum EGP 500). The guide's core traffic is Jumia; how the guide earns is Main's decision, not changed here."
+ "payout_check_date": "2026-12-13",
+ "payout_finding": "Hussein confirmed he has an Egyptian bank account (via Main, 2026-12-10), so bank-only programs are usable: Amazon Egypt (direct deposit, 1,000 EGP minimum, about 60 days after month end), Noon (bank transfer, about 45 days after month end, no published minimum) and Jumia once the account is off probation. Programs that pay to a wallet or PayPal: IT PLUS (EGP 2,000 in Egypt by InstaPay, Vodafone Cash or bank), Tajer Egypt and Deamen (wallet/InstaPay, minimum unverified), Tallaby (Vodafone Cash, EGP 500), AliExpress, Alibaba and DiscoverCars (PayPal USD 20 via Admitad). Keddily (EGP 100 wallet) is blocked on a captcha signup; Darory is waiting for a reply. How the guide earns stays Main's decision."
 }
