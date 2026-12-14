@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T06:21:00+02:00",
+  "updated": "2026-12-14T09:46:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -124,6 +124,13 @@
       "status": "Done",
       "notes": "raya 26/26 (2 out of stock), dream2000 21/21 after the plain-HTTP path was blocked by Cloudflare and the prices were read same-origin in the browser (2 out of stock), 2b 46/46 (5 out of stock), no price jumps",
       "links": "commits 5882e6c (raya), f5fefbd (dream2000), 5eaa5b5 (2b), ca91a6d, d6a15db and f939bac (history)"
+    },
+    {
+      "date": "2026-12-14",
+      "request": "Applied the affiliate lane's product link map to the 99 raw jumia items",
+      "status": "Done",
+      "notes": "99 exact key matches, 0 key misses, 0 SKU mismatches, 0 shared links; dry run first; live data/jumia.json now 244 items, 244 tagged, 0 raw, 0 neither; 8 sampled links resolved to their mapped SKUs",
+      "links": "commit de0332d"
     }
   ]
 }
