@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T16:23:00+02:00",
+  "updated": "2026-12-14T20:41:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -138,6 +138,20 @@
       "status": "Done",
       "notes": "Type-C earphone guide (109 EGP, 3.7/5 from 69 reviews, 64% store-stated discount with the no-price-history caveat kept); tracked link jmia.io/P3k5O6g verified to SKU 134070940; card in guides.html and url in sitemap.xml; live 200 with the right title",
       "links": "commit 422db44; https://inmu175-commits.github.io/egypt-deals/guide-typec-earphone.html"
+    },
+    {
+      "date": "2026-12-14",
+      "request": "Guide page: guide-winter.html published",
+      "status": "Done",
+      "notes": "winter goods comparison (blanket 1,920 EGP, quartz heater 849, water heater 4,899); every jmia.io link checked against its SKU; card in guides.html and url in sitemap.xml; the guides.html price-date sentence corrected the same day; live 200 with the right title",
+      "links": "commits 0c2868c (guide), caa908e (guides.html sentence); https://inmu175-commits.github.io/egypt-deals/guide-winter.html"
+    },
+    {
+      "date": "2026-12-14",
+      "request": "Facebook post: winter deals (blanket, heater, water heater) on the page",
+      "status": "Done",
+      "notes": "one post on the page دليل العروض, public, AI content label on; all three prices re-read from the product pages at 20:35 and unchanged; the copy says these are the prices the stores show today and names the discounts instead of implying three bargains; affiliate disclosure line in the post body, the four links in the first comment; published 20:37 EET",
+      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid08jYJhg3TJvjiULJ3kXL6Ww11WxUBjgKjhQpP8AHVsqTewc58YoPwMh6nNQPzLpb6l&id=61596861137025"
     }
   ]
 }
