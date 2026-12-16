@@ -1,6 +1,12 @@
-"""Duplicate-SKU guard for the Jumia build - DRY RUN ONLY until main enables it.
+"""Duplicate-SKU REPORT for the Jumia build. Report-only by design (main, 2026-12-16 07:09).
 
-Same SKU alone never collapses two records. An exclusion needs every one of:
+The guard never excludes anything automatically. It lists a CANDIDATE with its evidence and
+leaves the decision to main. Title similarity plus matching price and image is a flag, not
+proof. A future exclusion would need verified equivalent product destinations and no seller or
+variant difference, must keep the known id and tracked link, and must say whether an existing
+deep link depends on the alternate id.
+
+An evidence-complete candidate needs every one of:
   * identical sku
   * identical price and identical was price
   * identical image URL
@@ -8,9 +14,8 @@ Same SKU alone never collapses two records. An exclusion needs every one of:
   * near-identical title (token-set Jaccard >= TITLE_JACCARD)
 Anything short of that is reported as FLAG (needs a human), never removed.
 
-When a group does qualify, the keeper is the record with the most history points,
-then the one that already carries an affiliate link, then the oldest first history
-date. The guard never rewrites an id, a key or a link, and never touches history.
+Records without a sku are never touched and never judged. The guard never rewrites an id, a key
+or a link, and never touches history; it only reads and prints.
 
 Usage (workspace box, repo root):
     python3 scripts/feed/dup_sku_guard.py dry [feed.json]
@@ -21,6 +26,7 @@ Usage (workspace box, repo root):
 import json, re, sys, base64, glob, urllib.request
 
 TITLE_JACCARD = 0.85
+VARIANT_MARK = re.compile(r'(مقاس|لون|عدد|قطعة|قطع|حزمة|باكو|size|color|colour|pack|pcs|xl|xxl|\bkg\b)')
 API = "https://api.github.com/repos/inmu175-commits/egypt-deals/contents/data/"
 
 def load_live():
@@ -37,6 +43,7 @@ def load_history():
 
 def norm_title(t):
     t = re.sub(r'[\u064B-\u0652]', '', (t or ''))
+    t = re.sub(r'[\u060C\u061B\u061F\u066A-\u066D\u0640]', ' ', t)
     t = re.sub(r'[^\w\s\u0600-\u06FF]', ' ', t)
     return [w for w in t.lower().split() if w]
 
@@ -59,7 +66,7 @@ def analyse(feed, history):
         sku = it.get('sku')
         if sku:
             groups.setdefault(str(sku), []).append(it)
-    exclude, flags, clean = [], [], 0
+    candidates, flags, clean = [], [], 0
     for sku, items in groups.items():
         if len(items) < 2:
             clean += 1
@@ -92,9 +99,21 @@ def analyse(feed, history):
                         "same_price": it.get('price') == keep.get('price') and it.get('was') == keep.get('was')}
                        for it in items if it is not keep],
         }
-        (exclude if same else flags).append(row)
+        variant = any(VARIANT_MARK.search((it.get('title') or '').lower()) for it in items)
+        dests = {re.search(r'-((?:mpg)?\d{6,})\.html', (it.get('product_url') or it.get('link') or '')).group(1)
+                 for it in items if re.search(r'-((?:mpg)?\d{6,})\.html', (it.get('product_url') or it.get('link') or ''))}
+        same_dest = len(dests) == 1
+        row['same_destination'] = same_dest
+        row['variant_marker_in_title'] = variant
+        row['tracked_links'] = [it['id'] for it in items if 'jmia.io' in it.get('link', '')]
+        _others_items = [it for it in items if it is not keep]
+        row['title_diff'] = {
+            'only_in_keep': sorted(set(norm_title(keep.get('title'))) - set(norm_title(_others_items[0].get('title')))),
+            'only_in_other': sorted(set(norm_title(_others_items[0].get('title'))) - set(norm_title(keep.get('title')))),
+        }
+        (candidates if (same and same_dest and not variant) else flags).append(row)
     return {"items": len(feed.get('items', [])), "unique_skus": len(groups), "clean": clean,
-            "exclude": exclude, "flag": flags}
+            "candidates": candidates, "flag": flags}
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'dry'
@@ -104,12 +123,15 @@ def main():
         feed = load_live()
     res = analyse(feed, load_history())
     print(f"items {res['items']} | unique skus {res['unique_skus']} | groups with one record {res['clean']}")
-    print(f"would exclude {len(res['exclude'])} record(s); flagged for a human {len(res['flag'])} group(s)")
-    for g in res['exclude']:
+    print(f"candidates for a human decision {len(res['candidates'])}; flagged as different offers {len(res['flag'])}")
+    for g in res['candidates']:
         k = g['keep']
-        print(f"EXCLUDE sku {g['sku']}: keep {k['id']} ({k['history_points']} history pts, {k['link'][:32]})")
+        print(f"CANDIDATE sku {g['sku']} (needs main's approval, nothing is removed):")
+        print(f"        known id {k['id']} ({k['history_points']} history pts, tracked link {k['link'][:40] if 'jmia.io' in k['link'] else 'none'})")
+        print(f"        same destination {g['same_destination']} | variant marker in a title {g['variant_marker_in_title']} | records carrying a tracked link: {g['tracked_links']}")
+        print(f"        title tokens only in keep {g['title_diff']['only_in_keep']} / only in other {g['title_diff']['only_in_other']}")
         for o in g['others']:
-            print(f"        drop {o['id']} ({o['history_points']} pts, jaccard {o['jaccard']}, same_image {o['same_image']}, same_price {o['same_price']}, link {o['link'][:48]})")
+            print(f"        alternate {o['id']} ({o['history_points']} pts, jaccard {o['jaccard']}, same_image {o['same_image']}, same_price {o['same_price']}, link {o['link'][:48]})")
     for g in res['flag']:
         print(f"FLAG sku {g['sku']}: {len(g['others'])+1} records differ beyond the safe test - left alone")
         for o in g['others']:
