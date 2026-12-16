@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:11:00+02:00",
+  "updated": "2026-12-16T09:56:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -222,6 +222,13 @@
       "status": "Done",
       "notes": "scripts/feed/dup_sku_guard.py reports, never removes; candidate needs same SKU, same price and was, same image, same category, title similarity 0.85+, one product destination and no variant marker in a title; reports the known id, the tracked link, which records carry a tracked link and whether a deep link depends on the alternate id; items without a SKU are never judged; dry run on the live feed (382 items, 358 SKUs) and on today's build found one candidate (SKU 133592469, keep jumia-44149d22ed) and zero different-offer flags; not wired into the build, waiting for main to enable",
       "links": "commits 581a215, 9ed03a4"
+    },
+    {
+      "date": "2026-12-16",
+      "request": "Flagged an LG air conditioner whose tracked link lands on a category",
+      "status": "Done",
+      "notes": "jumia-ed5f3dea0f (LG 1.5 hp inverter, SKU 119237870, 33,500 EGP, 7 history points): the tracked link https://jmia.io/UDJaLdh resolves through JForce to the right SKU but the product page itself redirects to https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1, a 952-product category listing; the direct same-SKU URL lands on the same category page, so the product is gone; no same-SKU tracked link exists in any JForce map held here, so nothing was replaced and nothing was guessed; item flagged in scripts/feed/link-flags.json and build_drops.py now keeps flagged items out of drops.json and the Telegram digest; id, link and history untouched; live counts unchanged 382 items / 361 tagged / 21 raw",
+      "links": "commit 3dfd7ad; https://jmia.io/UDJaLdh -> https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1"
     }
   ]
 }
