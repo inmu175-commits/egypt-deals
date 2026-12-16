@@ -134,7 +134,10 @@ lane's 12:21 session came up acting as دليل العروض).
 
 ## Price portal (agriprice) - empty page rule (main, 2026-12-15 09:55)
 
-The morning price guide uses http://www.agriprice.gov.eg/local-prices as its only source. If it
+The morning price guide uses the official portal as its only source. FETCH THE SITE ROOT,
+http://www.agriprice.gov.eg/ - the /local-prices path returns an empty shell (header and footer
+only) and has done since 2026-12-14, while the root serves the dated rows normally (found
+2026-12-16 06:19). If it
 returns an empty shell (header and footer only, no commodity rows) or has no row dated today:
 
 1. Skip the guide for the day. Never carry yesterday's numbers forward as today's.
@@ -145,4 +148,4 @@ returns an empty shell (header and footer only, no commodity rows) or has no row
 3. If that attempt fails too, go back to plain skipping and stop spending attempts on the portal.
    Main raises it with Hussein; the run does not.
 
-Two empty days so far: 2026-12-14 and 2026-12-15.
+Empty days so far: 2026-12-14, 2026-12-15, 2026-12-16 (all checked through the broken /local-prices path until 16 Dec).

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T18:16:00+02:00",
+  "updated": "2026-12-16T06:20:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -187,6 +187,13 @@
       "status": "Done",
       "notes": "62 of 62 product links applied to items that were raw; 0 SKU mismatches, 0 duplicate links, 0 category links, the 244 existing jmia.io links untouched; the 18 items the lane still lists as pending generation stay raw; live feed now 324 items, 306 tagged, 18 raw, 324 unique links, 324 unique ids; three applied links opened and each resolved to its own SKU",
       "links": "commit 0c7381a; https://inmu175-commits.github.io/egypt-deals/data/jumia.json"
+    },
+    {
+      "date": "2026-12-16",
+      "request": "Price portal: found the working endpoint",
+      "status": "Done",
+      "notes": "the /local-prices path returns an empty shell (header and footer only) on every fetch since 14 Dec; the site root http://www.agriprice.gov.eg/ serves the dated commodity tables normally - at 06:19 it carried 14 rows, all dated 15 December 2026, so there was still no row for today and the guide waits for the 09:45 check; REFRESH-NOTES.md updated to fetch the root",
+      "links": "http://www.agriprice.gov.eg/ (works); http://www.agriprice.gov.eg/local-prices (empty shell)"
     }
   ]
 }
