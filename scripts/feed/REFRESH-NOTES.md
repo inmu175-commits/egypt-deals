@@ -162,8 +162,12 @@ direct same-SKU URL landing on a category):
 
 1. Record it in scripts/feed/link-flags.json with `exp_pending` set to a past date, plus the
    evidence and the date it was checked.
-2. In the next regular build, after the feed push, run `python3 scripts/feed/apply_flags.py`
-   (dry first, then for real). It sets `exp` on that item only and touches nothing else.
+2. In the next regular build, apply it to the LOCAL candidate BEFORE the publish, so the run
+   still makes one push: `python3 scripts/feed/apply_flags.py /tmp/jumia_new.json` between
+   jbuild and put2 (add `dry` to only report). The script never talks to GitHub; it sets `exp`
+   on that item only and touches nothing else, and put2 carries the field through unchanged.
+   If the candidate file is not the source of the publish, hold the change instead of making a
+   second push.
 3. Load the app and confirm the card is gone from the listings and the hot banner, and that the
    item is still in the feed file with its id, link and history.
 4. Clear `exp_pending` once the write is confirmed, and record the outcome in the sheet queue.
