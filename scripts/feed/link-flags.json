@@ -12,5 +12,11 @@
    "checked_at": "2026-12-16T09:55 EET",
    "checked_with": "cloud browser config-b, read only"
   }
- ]
+ ],
+ "app_support": {
+  "checked": "2026-12-16",
+  "finding": "app.js clean() keeps only id,key,title,tar,ten,country,cat,price,was,disc,cur,stars,img,link,exp - there is no availability field that survives to the UI, so no card can show 'unavailable' with its buy button disabled.",
+  "what_the_app_does_support": "an item whose link fails okLink() is dropped silently at load; an item with exp in the past is hidden from the lists and from the hot banner while its record stays in the feed and in history.json.",
+  "gap": "card visible with the purchase link disabled would need a schema and UI change (an unavailable flag in clean() plus card rendering) - not done, needs main."
+ }
 }
