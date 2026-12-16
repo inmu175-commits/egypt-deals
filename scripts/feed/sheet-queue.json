@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T06:20:00+02:00",
+  "updated": "2026-12-16T06:21:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -194,6 +194,20 @@
       "status": "Done",
       "notes": "the /local-prices path returns an empty shell (header and footer only) on every fetch since 14 Dec; the site root http://www.agriprice.gov.eg/ serves the dated commodity tables normally - at 06:19 it carried 14 rows, all dated 15 December 2026, so there was still no row for today and the guide waits for the 09:45 check; REFRESH-NOTES.md updated to fetch the root",
       "links": "http://www.agriprice.gov.eg/ (works); http://www.agriprice.gov.eg/local-prices (empty shell)"
+    },
+    {
+      "date": "2026-12-16",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 382 items, 306 linked (80%), 76 plain, 14 in review-jumia, affiliate guard 306 -> 306 lost 0; noon 174; school-supplies and tablet-accessories both returned 40 rows again on their working routes; no duplicate links in the live feed; index.json 2026-12-16; drops rebuilt (1 drop, banner not empty)",
+      "links": "commits 425511b (jumia), 6eb5161 (noon), 54e5013 (history), 5e9d448 (index + drops)"
+    },
+    {
+      "date": "2026-12-16",
+      "request": "Store refresh: 2b + raya + dream2000 prices",
+      "status": "Done",
+      "notes": "2b answered again (46/46, 2 out of stock, single product fetch 3.2s), raya 26/26 (1 out of stock), dream2000 21/21 via the browser same-origin .js read (4 out of stock), no price jumps in any of the three",
+      "links": "commits ca8b308 (2b), 7c93d1b (raya), 6a5ec57 (dream2000), f16b030 and 7271705 (history)"
     }
   ]
 }
