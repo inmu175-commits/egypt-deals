@@ -77,6 +77,9 @@ def main():
     series = hist.get("h") or {}
     today = hist.get("updated") or datetime.now(timezone.utc).date().isoformat()
 
+    flags = load(os.path.join(ROOT, "scripts", "feed", "link-flags.json"), {})
+    flagged = {f.get("key") for f in (flags.get("flags") or []) if f.get("key")}
+
     items = {}
     for path in glob.glob(os.path.join(DATA, "*.json")):
         base = os.path.basename(path)
@@ -91,6 +94,8 @@ def main():
             continue
         for it in doc["items"]:
             key = it.get("key")
+            if key and key in flagged:
+                continue
             if key and it.get("price") is not None:
                 items[key] = (store, it)
 

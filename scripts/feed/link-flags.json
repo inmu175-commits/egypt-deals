@@ -1,0 +1,16 @@
+{
+ "updated": "2026-12-16",
+ "note": "Items whose product destination could not be verified. build_drops.py keeps these out of data/drops.json (and so out of the Telegram digest) until a valid link is found. Nothing here changes an id, a link or a history series; a flag is cleared by deleting its entry after the destination is re-checked in a browser.",
+ "flags": [
+  {
+   "id": "jumia-ed5f3dea0f",
+   "key": "ed5f3dea0f",
+   "sku": "119237870",
+   "title": "LG مكيف LG بقدرة 1.5 حصان إنفيرتر تبريد - تسخين - أبيض اللون STD S4NW12JA3AE",
+   "link": "https://jmia.io/UDJaLdh",
+   "reason": "the tracked link and the direct same-SKU URL both land on https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1, a category listing of 952 products, so the product page itself is gone; no same-SKU tracked link exists in any JForce map held here",
+   "checked_at": "2026-12-16T09:55 EET",
+   "checked_with": "cloud browser config-b, read only"
+  }
+ ]
+}
