@@ -10,7 +10,10 @@
    "link": "https://jmia.io/UDJaLdh",
    "reason": "the tracked link and the direct same-SKU URL both land on https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1, a category listing of 952 products, so the product page itself is gone; no same-SKU tracked link exists in any JForce map held here",
    "checked_at": "2026-12-16T09:55 EET",
-   "checked_with": "cloud browser config-b, read only"
+   "checked_with": "cloud browser config-b, read only",
+   "exp_pending": "2026-12-15T00:00:00",
+   "approved": "main, 2026-12-16 09:59 - use the existing expiration behaviour for this SKU only; keep id, affiliate link and history; verify the rendered app and record the outcome",
+   "restore_if": "a working same-SKU product page is verified in a normal run: clear exp_pending, delete exp from the item, and note the restoration"
   }
  ],
  "app_support": {

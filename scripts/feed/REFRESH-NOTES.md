@@ -149,3 +149,22 @@ returns an empty shell (header and footer only, no commodity rows) or has no row
    Main raises it with Hussein; the run does not.
 
 Empty days so far: 2026-12-14, 2026-12-15, 2026-12-16 (all checked through the broken /local-prices path until 16 Dec).
+
+## Verified-unavailable items (main, 2026-12-16 09:59)
+
+The app has no "unavailable" state: app.js keeps only id, key, title, cat, price, was, disc, cur,
+stars, img, link and exp. The one supported way to take a card out of the listings without losing
+the record is a past `exp` (the app hides items whose exp has passed, from the lists and from the
+hot banner, while the feed record and history.json keep everything).
+
+So, for an item whose product page is gone (verified in a browser, both the tracked link and the
+direct same-SKU URL landing on a category):
+
+1. Record it in scripts/feed/link-flags.json with `exp_pending` set to a past date, plus the
+   evidence and the date it was checked.
+2. In the next regular build, after the feed push, run `python3 scripts/feed/apply_flags.py`
+   (dry first, then for real). It sets `exp` on that item only and touches nothing else.
+3. Load the app and confirm the card is gone from the listings and the hot banner, and that the
+   item is still in the feed file with its id, link and history.
+4. Clear `exp_pending` once the write is confirmed, and record the outcome in the sheet queue.
+5. If a working same-SKU product page turns up later, remove `exp` from the item and say so.
