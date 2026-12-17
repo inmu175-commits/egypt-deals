@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-16",
- "checked_at": "2026-12-16 08:32",
+ "updated": "2026-12-17",
+ "checked_at": "2026-12-17 06:19",
  "count": 1,
  "paying": 0,
  "paying_only": false,
  "min_pct": 5.0,
  "drops": [
   {
-   "key": "74e5a13900",
-   "store": "jumia",
-   "id": "jumia-74e5a13900",
-   "title": "Lt حامل موبايل للسيارة L-906A، يثبت على فتحة التكييف، تصميم كاربون فايبر، قابل للدوران 360 درجة، تثبيت محكم، سهل الاستخدام بيد واحدة، أسود",
-   "price": 185.24,
-   "was": 194.99,
-   "pct": 5.0,
+   "key": "972738b341",
+   "store": "dream2000",
+   "id": "dream2000-13",
+   "title": "Fifa 23 Arabic Edition Cd Gaming Play Station 5",
+   "price": 1550,
+   "was": 2285,
+   "pct": 32.2,
    "cur": "ج.م",
-   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/96/6923531/1.jpg?8493",
-   "link": "https://www.jumia.com.eg/ar/lt-l-906a-car-phone-holder-air-vent-mount-360-rotation-carbon-fiber-design-secure-grip-one-hand-operation-black-135329669.html",
+   "img": "https://dream2000.com/cdn/shop/files/ps5-cd-gaming-fifa-23---edition-1_1_medium.jpg?v=1779579152",
+   "link": "https://dream2000.com/en/products/fifa-23-arabic-edition-cd-gaming-play-station-5",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2026-12-16 08:32"
+   "checked_at": "2026-12-17 06:19"
   }
  ]
 }
