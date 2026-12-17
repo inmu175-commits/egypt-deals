@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T10:00:00+02:00",
+  "updated": "2026-12-17T06:20:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -236,6 +236,27 @@
       "status": "Done",
       "notes": "app.js keeps only id, key, title, cat, price, was, disc, cur, stars, img, link and exp, so no availability field reaches the UI; a link the app does not accept makes it drop the item at load, and a past exp hides an item from the lists and the hot banner while its record and history stay; there is no supported state for a visible card with the purchase link disabled - reported as a gap, nothing changed in the schema, no second publish",
       "links": "scripts/feed/link-flags.json (app_support block); commit pending"
+    },
+    {
+      "date": "2026-12-17",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 428 items, 361 linked (84%), 67 plain, 14 in review-jumia, affiliate guard 361 -> 361 lost 0; noon 174; school-supplies and tablet-accessories both returned 40 rows on their working routes; 428 unique links; index.json 2026-12-17; drops rebuilt (1 drop, banner not empty)",
+      "links": "commits 7abf87b (jumia), d573dca (noon), 8aed5b1 (history), acb2ca5 (index + drops)"
+    },
+    {
+      "date": "2026-12-17",
+      "request": "Store refresh: 2b + raya + dream2000 prices",
+      "status": "Done",
+      "notes": "2b 46/46 (4 out of stock), raya 26/26 (2 out of stock), dream2000 21/21 (2 out of stock, plain .js path worked today), no price jumps",
+      "links": "commits c422b1b (2b), dbcb6ef (raya), 4fb8c7d (dream2000), 56fac16 and ea013ea (history)"
+    },
+    {
+      "date": "2026-12-17",
+      "request": "Hide the verified-unavailable LG air conditioner from the app",
+      "status": "Done",
+      "notes": "applied main's approved option 2 to the local candidate before the single publish: exp 2026-12-15T00:00:00 on jumia-ed5f3dea0f only, id, affiliate link and 8-point history untouched; verified on the live app that the rendered list carries no LG card while the feed still holds the record; restoration noted in link-flags.json if a working same-SKU page turns up",
+      "links": "commit 7abf87b; scripts/feed/link-flags.json"
     }
   ]
 }
