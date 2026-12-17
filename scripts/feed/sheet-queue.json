@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T06:20:00+02:00",
+  "updated": "2026-12-17T09:47:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -257,6 +257,13 @@
       "status": "Done",
       "notes": "applied main's approved option 2 to the local candidate before the single publish: exp 2026-12-15T00:00:00 on jumia-ed5f3dea0f only, id, affiliate link and 8-point history untouched; verified on the live app that the rendered list carries no LG card while the feed still holds the record; restoration noted in link-flags.json if a working same-SKU page turns up",
       "links": "commit 7abf87b; scripts/feed/link-flags.json"
+    },
+    {
+      "date": "2026-12-17",
+      "request": "Price post slot 17 Dec: skipped, no open Sam session",
+      "status": "Done",
+      "notes": "portal read once at 09:46 (root): rows dated 11, 12 and 15 December, no 17 December row, so the ministry-initiative fallback was the candidate; all 16 ceiling prices re-verified against almasryalyoum 4438273 and the 600-outlet and until-Ramadan claim against msit.gov.eg/?p=7683 (the two links main supplied were dead or carried no prices: youm7 404, banker.news a meeting report); card built and checked visually; cloud_browser_scheduler status showed no active lease, so the original Sam session was not open - slot skipped per main's rule, no browser started, no other session, nothing published; post and card left ready",
+      "links": "scripts/feed/drafts/ministry-initiative-2026-12-17.md; scripts/feed/drafts/card-ministry-2026-12-17.py"
     }
   ]
 }
