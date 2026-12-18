@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T09:47:00+02:00",
+  "updated": "2026-12-18T06:20:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -264,6 +264,20 @@
       "status": "Done",
       "notes": "portal read once at 09:46 (root): rows dated 11, 12 and 15 December, no 17 December row, so the ministry-initiative fallback was the candidate; all 16 ceiling prices re-verified against almasryalyoum 4438273 and the 600-outlet and until-Ramadan claim against msit.gov.eg/?p=7683 (the two links main supplied were dead or carried no prices: youm7 404, banker.news a meeting report); card built and checked visually; cloud_browser_scheduler status showed no active lease, so the original Sam session was not open - slot skipped per main's rule, no browser started, no other session, nothing published; post and card left ready",
       "links": "scripts/feed/drafts/ministry-initiative-2026-12-17.md; scripts/feed/drafts/card-ministry-2026-12-17.py"
+    },
+    {
+      "date": "2026-12-18",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 434 items, 361 linked (83%), 73 plain, 14 in review-jumia, affiliate guard 361 -> 361 lost 0; noon 179; school-supplies and tablet-accessories both 40 rows; 434 unique links; the LG item kept its past exp through the build; index.json 2026-12-18; drops rebuilt but empty: among 778 live priced items 0 fell, 3 rose, 752 flat, so no drop card exists today",
+      "links": "commits ac864ef (jumia), 56f4179 (noon), ef6f329 (history), caff519 (index + drops)"
+    },
+    {
+      "date": "2026-12-18",
+      "request": "Store refresh: 2b + raya + dream2000 prices",
+      "status": "Done",
+      "notes": "2b 46/46 (5 out of stock), raya 26/26 (2 out of stock), dream2000 21/21 via the browser .js read after the plain path returned no prices (4 out of stock), no price jumps",
+      "links": "commits c212df6 (2b), 1c02e56 (raya), 4512bc9 (dream2000), c39ed8e and 056925a (history)"
     }
   ]
 }

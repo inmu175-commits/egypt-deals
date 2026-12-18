@@ -14,7 +14,9 @@
    "approved": "main, 2026-12-16 09:59 - use the existing expiration behaviour for this SKU only; keep id, affiliate link and history; verify the rendered app and record the outcome",
    "restore_if": "a working same-SKU product page is verified in a normal run: clear exp_pending, delete exp from the item, and note the restoration",
    "applied": "2026-12-17 build: exp 2026-12-15T00:00:00 set on the local candidate before the single publish (commit 7abf87b); live feed still carries the item with its id, key, affiliate link and 8-point history series",
-   "verified": "2026-12-17 06:18 EET, live app in the browser: 428 items live, the rendered list was paged to its end (48 cards, no more button) and no LG card appears; the feed holds exactly one LG item and it is the expired one, so the app's own visibility rule (past exp is excluded from the list and the hot banner) is what keeps it out. The app's search box returned no results for any term in that session, so the search-based check was inconclusive and is not the evidence used."
+   "verified": "2026-12-17 06:18 EET, live app in the browser: 428 items live, the rendered list was paged to its end (48 cards, no more button) and no LG card appears; the feed holds exactly one LG item and it is the expired one, so the app's own visibility rule (past exp is excluded from the list and the hot banner) is what keeps it out. The app's search box returned no results for any term in that session, so the search-based check was inconclusive and is not the evidence used.",
+   "exp_pending": "2026-12-15T00:00:00",
+   "sticky": "keep applying this exp on every build until the item is restored; the 18 Dec build carried it forward from the live feed by itself"
   }
  ],
  "app_support": {
