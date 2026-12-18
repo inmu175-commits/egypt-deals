@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T07:28:00+02:00",
+  "updated": "2026-12-18T09:52:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -299,6 +299,13 @@
       "status": "Done",
       "notes": "one push for both maps: 72 links applied, 0 SKU mismatches, 0 destinations that failed to resolve to the same SKU, 0 shared links, 0 existing tracked links overwritten; raw went 73 -> 1 and tagged 361 -> 433 of 434 items, all links unique; the single remaining raw item is jumia-86d1dd31ea, left on purpose because its link is the one already on its registered twin with the same SKU 133592469; the 13 items still listed as pending in the 17 December map were covered by the 18 December map and are now applied; ids, keys and history untouched; LG item still carries its past exp",
       "links": "commit 6892d53; maps jforce-map-2026-12-17-6ba978d0.json and jforce-map-2026-12-18-8d1a0ffd.json"
+    },
+    {
+      "date": "2026-12-18",
+      "request": "Price guide slot 18 Dec: skipped, portal has no row for today",
+      "status": "Done",
+      "notes": "one read of the portal root at 09:52 showed only rows dated 16 December and no 18 December row, so the guide was skipped per the standing rule and nothing was substituted; the browser session state was checked as well and no original Sam session was open, so nothing could have been published either way",
+      "links": "http://www.agriprice.gov.eg/ (rows dated 16 December)"
     }
   ]
 }
