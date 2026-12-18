@@ -172,3 +172,16 @@ direct same-SKU URL landing on a category):
    item is still in the feed file with its id, link and history.
 4. Clear `exp_pending` once the write is confirmed, and record the outcome in the sheet queue.
 5. If a working same-SKU product page turns up later, remove `exp` from the item and say so.
+
+## Discount claims on cards and posts (main, 2026-12-18 06:19)
+
+A percentage or a struck-through old price needs OUR OWN price history behind it, not the store's
+"was" figure. Before any card ships, look the item up in data/history.json:
+
+- The old price really was the price in recent days -> the percentage may stay.
+- The item has been flat at today's price for the whole series, and the "was" never appears ->
+  show the product and the current price only, no percentage, no strikethrough.
+
+Checked 2026-12-18 on six hand-picked offers: all six were flat for 5 to 19 days and none of the
+listing "was" prices ever appeared in our history, so the whole set lost its percentages. The
+listing anchor is not evidence of a price cut.
