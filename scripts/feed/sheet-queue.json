@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T06:20:00+02:00",
+  "updated": "2026-12-18T06:22:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -278,6 +278,20 @@
       "status": "Done",
       "notes": "2b 46/46 (5 out of stock), raya 26/26 (2 out of stock), dream2000 21/21 via the browser .js read after the plain path returned no prices (4 out of stock), no price jumps",
       "links": "commits c212df6 (2b), 1c02e56 (raya), 4512bc9 (dream2000), c39ed8e and 056925a (history)"
+    },
+    {
+      "date": "2026-12-18",
+      "request": "Drops banner left empty on a zero-drop day (main's decision)",
+      "status": "Done",
+      "notes": "among 778 live priced items 0 fell, 3 rose, 752 flat, 23 with no history; the threshold was checked at 4%, 3% and 2% and returned zero at every level, so this is the data not a setting; main chose to leave drops.json empty and let the banner disappear rather than republish yesterday's list as today's; the 2/3/4% checks stay in the run so the number is on record",
+      "links": "commit caff519 (index + empty drops)"
+    },
+    {
+      "date": "2026-12-18",
+      "request": "Weekly strongest-offers post: prepared, deferred to 24 Dec",
+      "status": "Done",
+      "notes": "six offers selected from the live feed (four fashion at the 7% band, two home), card rendered and inspected, caption without prices, links listed for the first comment; nothing published and no browser session opened; main deferred it to next Thursday and it publishes in the first slot where the original Sam session is already open, after the ministry-initiative post from 17 Dec if that one has not gone out yet",
+      "links": "scripts/feed/drafts/weekly-offers-2026-12-24.md; scripts/feed/drafts/card-weekly-offers.py"
     }
   ]
 }
