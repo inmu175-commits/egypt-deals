@@ -39,13 +39,23 @@ def sku_from_img(img):
     m = re.search(r'/product/(\d+)/(\d+)/', img or '')
     return (m.group(1) + m.group(2))[::-1] if m else None
 
+CACHE_PATH = '/tmp/linkcheck.json'
+try:
+    CACHE = json.load(open(CACHE_PATH, encoding='utf-8'))
+except Exception:
+    CACHE = {}
+
 def resolve(link):
     """Follow the tracked link once and return the final store URL, or None."""
+    if link in CACHE:
+        return CACHE[link]
     try:
         out = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{redirect_url}',
                               '--max-time', '20', link], capture_output=True, text=True, timeout=25).stdout.strip()
-        return out or None
+        CACHE[link] = out or None
+        return CACHE[link]
     except Exception:
+        CACHE[link] = None
         return None
 
 # merge every map's product_links; later files win
@@ -80,11 +90,10 @@ for it in items:
             e = idx[cand]
             break
     if not e:
-        skips['no_entry'] += 1
+        skips['no_entry' if it.get('key') not in pending else 'pending'] += 1
         continue
-    if it.get('key') in pending:
-        skips['pending'] += 1
-        continue
+    if False:
+        pass
     lk = e.get('link', '')
     if not lk.startswith('https://jmia.io/'):
         skips['bad'] += 1
@@ -119,6 +128,7 @@ ids = [i['id'] for i in items]; keys = [i['key'] for i in items]; links = [i['li
 assert len(ids) == len(set(ids)), 'dup ids'
 assert len(keys) == len(set(keys)), 'dup keys'
 assert len(links) == len(set(links)), 'dup links'
+json.dump(CACHE, open(CACHE_PATH, 'w', encoding='utf-8'))
 print('maps:', ', '.join(os.path.basename(f) for f in files))
 print('applied', len(applied), '| skips', skips)
 print('raw before', before_raw, '-> after', after_raw, '| items', len(items),
