@@ -185,3 +185,9 @@ A percentage or a struck-through old price needs OUR OWN price history behind it
 Checked 2026-12-18 on six hand-picked offers: all six were flat for 5 to 19 days and none of the
 listing "was" prices ever appeared in our history, so the whole set lost its percentages. The
 listing anchor is not evidence of a price cut.
+
+## JForce generation cap is a rolling 24-hour window (main, 2026-12-19 07:35)
+
+The affiliate lane confirmed the daily link cap resets as a rolling 24-hour window, not at midnight.
+An empty response from the generate button early in the day means the window has not cleared yet, so
+waiting is what fixes it: it is not the platform stopping us and it is not a reason to change route.
