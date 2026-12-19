@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T09:52:00+02:00",
+  "updated": "2026-12-19T06:19:00+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
@@ -306,6 +306,20 @@
       "status": "Done",
       "notes": "one read of the portal root at 09:52 showed only rows dated 16 December and no 18 December row, so the guide was skipped per the standing rule and nothing was substituted; the browser session state was checked as well and no original Sam session was open, so nothing could have been published either way",
       "links": "http://www.agriprice.gov.eg/ (rows dated 16 December)"
+    },
+    {
+      "date": "2026-12-19",
+      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+      "status": "Done",
+      "notes": "jumia 477 items, 433 linked (91%), 44 plain, 14 in review-jumia, affiliate guard 433 -> 433 lost 0; noon 180; school-supplies and tablet-accessories both 40 rows on their working routes; 477 unique links; LG item kept its past exp; index.json 2026-12-19; drops zero at the 5% floor (one item fell between 3% and 5%: 4% gave 0, 3% and 2% gave 1), banner left empty per main's decision rather than republishing an older list",
+      "links": "commits 20ce497 (jumia), 449e429 (noon), e9a17ec (history), 0774eed (index + drops)"
+    },
+    {
+      "date": "2026-12-19",
+      "request": "Store refresh: 2b + raya + dream2000 prices",
+      "status": "Done",
+      "notes": "2b 46/46 (6 out of stock), raya 26/26 (3 out of stock), dream2000 21/21 via the browser .js read after the plain path returned no prices (4 out of stock), no price jumps",
+      "links": "commits bb6ff7c (2b), 8f15875 (raya), 9010a02 (dream2000), 745b430 and e9a17ec (history)"
     }
   ]
 }
