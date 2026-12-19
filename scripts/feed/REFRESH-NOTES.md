@@ -191,3 +191,20 @@ listing anchor is not evidence of a price cut.
 The affiliate lane confirmed the daily link cap resets as a rolling 24-hour window, not at midnight.
 An empty response from the generate button early in the day means the window has not cleared yet, so
 waiting is what fixes it: it is not the platform stopping us and it is not a reason to change route.
+
+## Price post fallback when the portal stays paused (main, 2026-12-19 09:50)
+
+The agriprice portal stopped publishing new commodity rows after 16 December 2026: the site still
+renders, its news section is empty, its data API answers 403, and the browser refuses its
+certificate. Treat it as paused, keep the single morning read, and do not chase it.
+
+Day counting starts from the last published row (16 Dec), so 17, 18 and 19 December are three days
+without a new row. On the FOURTH day with no new row, the daily price post switches to the Metro
+Markets promotions page:
+
+- candidate source: https://www.metro-markets.com/promotions (the lane that verifies it reports
+  about 242 live price points each morning; confirm the exact URL before the first Metro post)
+- label it as Metro's own offers, never as market prices, with the source and the date inside the post
+- real numbers only, no invented comparisons, one price post per day
+- it is a fallback, not a swap: the moment the portal publishes a fresh row, the guide goes back to
+  the portal, and the run report says which source the day's post used
