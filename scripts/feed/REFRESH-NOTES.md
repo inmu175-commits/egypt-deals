@@ -208,3 +208,24 @@ Markets promotions page:
 - real numbers only, no invented comparisons, one price post per day
 - it is a fallback, not a swap: the moment the portal publishes a fresh row, the guide goes back to
   the portal, and the run report says which source the day's post used
+
+## Daily slot while the portal is paused: الذهب النهاردة (main, 2026-12-19 09:51)
+
+The agriprice guide stays paused and is not substituted. From 20 December the daily post is gold:
+grams by karat from https://market.isagha.com/prices, quoting the page's own last-update line
+(date and time) inside the post, source named, no comparison, no "was" price, no advice.
+
+- Build the card with scripts/feed/drafts/card-gold.py; it refuses a page with no last-update line
+  or fewer than five karat rows.
+- Fuel goes in the same post only on the day the pricing committee changes it, quoting the new
+  prices and naming the committee decision.
+- No dollar line until an official rate source can actually be read here (the central bank site
+  returns nothing to web_fetch and an empty read in the browser; the portal's currency table is
+  stale at 16 December).
+- One post a day. The moment the portal publishes a fresh row, the price guide takes the slot back
+  and the run report says which source the day used.
+
+Metro: https://www.www.metro-markets.com/promotions is the address the other lane reads (the doubled
+www is deliberate). It prints no date and its price points have not moved since 15 December, so it
+can only ever be a one-off "current promotions" post labelled as Metro's own listing with the date
+it was checked, never a daily series.
