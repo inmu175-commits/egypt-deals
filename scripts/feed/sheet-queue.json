@@ -1,339 +1,360 @@
 {
-  "updated": "2026-12-19T09:49:00+02:00",
-  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
-  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
-  "tab": "Requests Log",
-  "owner": "deals-feed-agent",
-  "project": "Egypt Deals Guide",
-  "rows": [
-    {
-      "date": "2026-12-10",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 250 items, 145 linked (58%), 105 plain, 11 in review-jumia; noon 135; index.json 2026-12-10",
-      "links": "commits c725c11 (index), 32376de (jumia), a390438 (noon), 76eee30 (history)"
-    },
-    {
-      "date": "2026-12-10",
-      "request": "Store refresh: raya + dream2000 prices",
-      "status": "Done",
-      "notes": "raya 26/26, dream2000 21/21, no jumps; 2b not refreshed that day (browser route only)",
-      "links": "commits 71d0386 (raya), b6ce513 (dream2000), 4cf2924 (history)"
-    },
-    {
-      "date": "2026-12-10",
-      "request": "Facebook post: fuel price rise on the page",
-      "status": "Done",
-      "notes": "one post on the page, public, AI content label on; no checkpoint; prices from the pricing committee statement",
-      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02EYENNdWmAW5RLmJZxKP984CEJhGWit5JDfMF4ryzVx5yHfnNxd6Z5A7FbAeLYCjbl&id=61596861137025"
-    },
-    {
-      "date": "2026-12-11",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 246 items, 145 linked (59%), 101 plain, 17 in review-jumia, affiliate guard 145 -> 145 lost 0; noon 144; index.json 2026-12-11",
-      "links": "commits 58497d4 (jumia), dbac6ca (review), 4c44e9b (noon), 3c0a07e (index), d584b65 (history)"
-    },
-    {
-      "date": "2026-12-11",
-      "request": "Store refresh: raya + dream2000 + 2b prices",
-      "status": "Done",
-      "notes": "raya 26/26, dream2000 21/21, 2b 46/46 (1 out of stock), no price jumps; 2b refreshed for the first time since 2026-12-07",
-      "links": "commits 081c115 (raya), fecade0 (dream2000), 49cd676 (2b), 7f6efcd and 7f5eb59 (history)"
-    },
-    {
-      "date": "2026-12-11",
-      "request": "Guide page: guide-kettle.html published",
-      "status": "Done",
-      "notes": "electric kettle comparison, 3 jmia.io product links verified to their SKUs, card added to guides.html, url in sitemap.xml, 360px check passed",
-      "links": "commit 04e19f7; https://inmu175-commits.github.io/egypt-deals/guide-kettle.html"
-    },
-    {
-      "date": "2026-12-11",
-      "request": "Facebook post: what went up and what did not (bread, ration goods, electricity)",
-      "status": "Done",
-      "notes": "one post on the page, public, AI content label on; facts verified on youm7 10 Dec pages (bread 20 piasters, ration prices unchanged with daily inspections, PM: electricity reviewed annually with no current move); consumer hotline 19588 checked on cpa.gov.eg; published 08:55 EET",
-      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wZbJyPZfPceEN5z75Bk1dqFBbsRaZpACY2h6fripEReLfPuWKuCDaU5VQCJLSNVDl&id=61596861137025"
-    },
-    {
-      "date": "2026-12-11",
-      "request": "Facebook page فايدة: first post (consumer complaint channels)",
-      "status": "Done",
-      "notes": "one post on page 61597198916716, public, AI content label on; all numbers and addresses verified on cpa.gov.eg (complaints + contact pages); published 17:15 EET",
-      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid0gBM6N3vDt4khKocxEWV6gKez7MbBWzp6hUD5QtfzxRbijNxyCYTUh3fHfUX7TBSRl&id=61597198916716"
-    },
-    {
-      "date": "2026-12-12",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 240 items, 145 linked (60%), 95 plain, 17 in review-jumia, affiliate guard 145 -> 145 lost 0; noon 153; index.json 2026-12-12; config-b blocked by Cloudflare so the scrape ran read-only on config-h (main's 2026-12-06 fallback)",
-      "links": "commits e26b3cb (jumia), b60af04 (review), 4d98a42 (noon), 74c7acb (index), b28d890 (history)"
-    },
-    {
-      "date": "2026-12-12",
-      "request": "Store refresh: raya + dream2000 + 2b prices",
-      "status": "Done",
-      "notes": "raya 26/26, dream2000 21/21 (1 out of stock), 2b 46/46 (2 out of stock), no price jumps",
-      "links": "commits 2c5136d (raya), 62ba316 (dream2000), 3dfca1c (2b), 90b454c and 5d80d8f (history)"
-    },
-    {
-      "date": "2026-12-12",
-      "request": "Facebook post: daily price guide (12 Dec) on دليل العروض",
-      "status": "Done",
-      "notes": "one post, public, AI content label on; six numbers verified on المصري اليوم 12 Dec (which cites بوابة الأسعار المحلية والعالمية); oil dropped because the same-day sources disagreed; published 06:25 EET",
-      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02woF8hCBh7keCsQwFkjWkjt3QH87PmJnt5h1saLR6rYRqp4Vr4J1cY2gCS44DQgrvl&id=61596861137025"
-    },
-    {
-      "date": "2026-12-12",
-      "request": "Guide page: guide-arion-oven.html published",
-      "status": "Done",
-      "notes": "Arion 50L electric oven buying guide; tracked link jmia.io/f8iYI7s verified to SKU 133632644; card in guides.html and url in sitemap.xml; live 200 with the right title",
-      "links": "commit 5ee1997; https://inmu175-commits.github.io/egypt-deals/guide-arion-oven.html"
-    },
-    {
-      "date": "2026-12-12",
-      "request": "Facebook post: Arion 50L oven guide on دليل العروض",
-      "status": "Done",
-      "notes": "second post of the day, main-approved text, public, AI content label on; published 09:59 EET",
-      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid0QGCEx8nQDUyfcVt8UpFn6k6oRwjfzksg2oBWNSutk7nhkDkGgrnErsHwn2vcqGiGl&id=61596861137025"
-    },
-    {
-      "date": "2026-12-13",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 241 items, 145 linked (60%), 96 plain, 17 in review-jumia, guard 145 -> 145 lost 0; noon 161; index.json 2026-12-13",
-      "links": "commits c728c8e (jumia), b7d1609 (noon), 2e6680f (index), 92dc317 (history)"
-    },
-    {
-      "date": "2026-12-13",
-      "request": "Store refresh: raya + dream2000 + 2b prices",
-      "status": "Done",
-      "notes": "raya 26/26, dream2000 21/21 (1 out of stock), 2b 46/46 (5 out of stock), no price jumps",
-      "links": "commits 59c8534 (raya), 8047e30 (dream2000), 46b9238 (2b), e975bbe and f3d79f6 (history)"
-    },
-    {
-      "date": "2026-12-14",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 244 items, 145 linked (59%), 99 plain, 14 in review-jumia, guard 145 -> 145 lost 0; noon 168; index.json 2026-12-14",
-      "links": "commits c86f6be (jumia), e774b33 (review), e8c09be (noon), 2d1d11f (index), 37dc35c (history)"
-    },
-    {
-      "date": "2026-12-14",
-      "request": "Store refresh: raya + dream2000 + 2b prices",
-      "status": "Done",
-      "notes": "raya 26/26 (2 out of stock), dream2000 21/21 after the plain-HTTP path was blocked by Cloudflare and the prices were read same-origin in the browser (2 out of stock), 2b 46/46 (5 out of stock), no price jumps",
-      "links": "commits 5882e6c (raya), f5fefbd (dream2000), 5eaa5b5 (2b), ca91a6d, d6a15db and f939bac (history)"
-    },
-    {
-      "date": "2026-12-14",
-      "request": "Applied the affiliate lane's product link map to the 99 raw jumia items",
-      "status": "Done",
-      "notes": "99 exact key matches, 0 key misses, 0 SKU mismatches, 0 shared links; dry run first; live data/jumia.json now 244 items, 244 tagged, 0 raw, 0 neither; 8 sampled links resolved to their mapped SKUs",
-      "links": "commit de0332d"
-    },
-    {
-      "date": "2026-12-14",
-      "request": "Guide page: guide-typec-earphone.html published",
-      "status": "Done",
-      "notes": "Type-C earphone guide (109 EGP, 3.7/5 from 69 reviews, 64% store-stated discount with the no-price-history caveat kept); tracked link jmia.io/P3k5O6g verified to SKU 134070940; card in guides.html and url in sitemap.xml; live 200 with the right title",
-      "links": "commit 422db44; https://inmu175-commits.github.io/egypt-deals/guide-typec-earphone.html"
-    },
-    {
-      "date": "2026-12-14",
-      "request": "Guide page: guide-winter.html published",
-      "status": "Done",
-      "notes": "winter goods comparison (blanket 1,920 EGP, quartz heater 849, water heater 4,899); every jmia.io link checked against its SKU; card in guides.html and url in sitemap.xml; the guides.html price-date sentence corrected the same day; live 200 with the right title",
-      "links": "commits 0c2868c (guide), caa908e (guides.html sentence); https://inmu175-commits.github.io/egypt-deals/guide-winter.html"
-    },
-    {
-      "date": "2026-12-14",
-      "request": "Facebook post: winter deals (blanket, heater, water heater) on the page",
-      "status": "Done",
-      "notes": "one post on the page دليل العروض, public, AI content label on; all three prices re-read from the product pages at 20:35 and unchanged; the copy says these are the prices the stores show today and names the discounts instead of implying three bargains; affiliate disclosure line in the post body, the four links in the first comment; published 20:37 EET",
-      "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid08jYJhg3TJvjiULJ3kXL6Ww11WxUBjgKjhQpP8AHVsqTewc58YoPwMh6nNQPzLpb6l&id=61596861137025"
-    },
-    {
-      "date": "2026-12-15",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 324 items, 244 linked (75%), 80 plain, 14 in review-jumia, affiliate guard 244 -> 244 lost 0; noon 168; school-supplies recovered on the /ar/office-school-supplies/ route (40 rows) and tablet-accessories recovered on a search route (40 rows), so neither category is dropped; index.json 2026-12-15; drops rebuilt, 5 drops, banner not empty",
-      "links": "commits aa2daa8 (jumia), f81244c (noon), 9b2cada (history), 6a3feb1 (index + drops)"
-    },
-    {
-      "date": "2026-12-15",
-      "request": "Store refresh: raya + dream2000 prices",
-      "status": "Done",
-      "notes": "raya 26/26 (2 out of stock), dream2000 21/21 via the browser same-origin .js read after the plain path returned no prices (4 out of stock), no price jumps",
-      "links": "commits 7851166 (raya), f3cf982 (dream2000), 34d025c (history)"
-    },
-    {
-      "date": "2026-12-15",
-      "request": "Store refresh: 2b prices",
-      "status": "Blocked",
-      "notes": "2b product pages never came back in the browser: a single product fetch ran past 30s and a 46-item pass aborted every request at 10s, home page also slow; one config only, no retry loop per the block rule; data/2b.json stays at the 14 Dec prices",
-      "links": "none (no commit)"
-    },
-    {
-      "date": "2026-12-15",
-      "request": "Morning price guide (دليل أسعار) on the page",
-      "status": "Done",
-      "notes": "skipped for the day: the official portal http://www.agriprice.gov.eg/local-prices returned an empty page (header and footer only, no commodity rows at all) on three fetches at 09:53, 09:54 and 09:55; standing rule is to skip rather than carry 14 December numbers as today's; second day running the portal has been empty",
-      "links": "no post published; http://www.agriprice.gov.eg/local-prices"
-    },
-    {
-      "date": "2026-12-15",
-      "request": "Applied the 15 Dec JForce product link map to the raw jumia items",
-      "status": "Done",
-      "notes": "62 of 62 product links applied to items that were raw; 0 SKU mismatches, 0 duplicate links, 0 category links, the 244 existing jmia.io links untouched; the 18 items the lane still lists as pending generation stay raw; live feed now 324 items, 306 tagged, 18 raw, 324 unique links, 324 unique ids; three applied links opened and each resolved to its own SKU",
-      "links": "commit 0c7381a; https://inmu175-commits.github.io/egypt-deals/data/jumia.json"
-    },
-    {
-      "date": "2026-12-16",
-      "request": "Price portal: found the working endpoint",
-      "status": "Done",
-      "notes": "the /local-prices path returns an empty shell (header and footer only) on every fetch since 14 Dec; the site root http://www.agriprice.gov.eg/ serves the dated commodity tables normally - at 06:19 it carried 14 rows, all dated 15 December 2026, so there was still no row for today and the guide waits for the 09:45 check; REFRESH-NOTES.md updated to fetch the root",
-      "links": "http://www.agriprice.gov.eg/ (works); http://www.agriprice.gov.eg/local-prices (empty shell)"
-    },
-    {
-      "date": "2026-12-16",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 382 items, 306 linked (80%), 76 plain, 14 in review-jumia, affiliate guard 306 -> 306 lost 0; noon 174; school-supplies and tablet-accessories both returned 40 rows again on their working routes; no duplicate links in the live feed; index.json 2026-12-16; drops rebuilt (1 drop, banner not empty)",
-      "links": "commits 425511b (jumia), 6eb5161 (noon), 54e5013 (history), 5e9d448 (index + drops)"
-    },
-    {
-      "date": "2026-12-16",
-      "request": "Store refresh: 2b + raya + dream2000 prices",
-      "status": "Done",
-      "notes": "2b answered again (46/46, 2 out of stock, single product fetch 3.2s), raya 26/26 (1 out of stock), dream2000 21/21 via the browser same-origin .js read (4 out of stock), no price jumps in any of the three",
-      "links": "commits ca8b308 (2b), 7c93d1b (raya), 6a5ec57 (dream2000), f16b030 and 7271705 (history)"
-    },
-    {
-      "date": "2026-12-16",
-      "request": "Applied the 16 Dec JForce product link map to the raw jumia items",
-      "status": "Done",
-      "notes": "55 of 56 product links applied; 0 SKU mismatches, 0 category links, 0 links shared with another item, the 306 existing jmia.io links untouched; 1 skipped because its map link is already on another feed item carrying the same SKU 133592469 (the same product is listed twice under two keys, jumia-44149d22ed tagged and jumia-86d1dd31ea raw) - left raw and flagged, not merged; the 20 items the lane lists as pending stay raw; map keys now carry the jumia- prefix, matching on both id and bare key so nothing broke; live feed 382 items, 361 tagged, 21 raw, 382 unique links, ids and keys",
-      "links": "commit 043876b; https://inmu175-commits.github.io/egypt-deals/data/jumia.json"
-    },
-    {
-      "date": "2026-12-16",
-      "request": "Duplicate-SKU guard prepared and dry-run (report-only)",
-      "status": "Done",
-      "notes": "scripts/feed/dup_sku_guard.py reports, never removes; candidate needs same SKU, same price and was, same image, same category, title similarity 0.85+, one product destination and no variant marker in a title; reports the known id, the tracked link, which records carry a tracked link and whether a deep link depends on the alternate id; items without a SKU are never judged; dry run on the live feed (382 items, 358 SKUs) and on today's build found one candidate (SKU 133592469, keep jumia-44149d22ed) and zero different-offer flags; not wired into the build, waiting for main to enable",
-      "links": "commits 581a215, 9ed03a4"
-    },
-    {
-      "date": "2026-12-16",
-      "request": "Flagged an LG air conditioner whose tracked link lands on a category",
-      "status": "Done",
-      "notes": "jumia-ed5f3dea0f (LG 1.5 hp inverter, SKU 119237870, 33,500 EGP, 7 history points): the tracked link https://jmia.io/UDJaLdh resolves through JForce to the right SKU but the product page itself redirects to https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1, a 952-product category listing; the direct same-SKU URL lands on the same category page, so the product is gone; no same-SKU tracked link exists in any JForce map held here, so nothing was replaced and nothing was guessed; item flagged in scripts/feed/link-flags.json and build_drops.py now keeps flagged items out of drops.json and the Telegram digest; id, link and history untouched; live counts unchanged 382 items / 361 tagged / 21 raw",
-      "links": "commit 3dfd7ad; https://jmia.io/UDJaLdh -> https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1"
-    },
-    {
-      "date": "2026-12-16",
-      "request": "Checked whether the app can mark a SKU unavailable",
-      "status": "Done",
-      "notes": "app.js keeps only id, key, title, cat, price, was, disc, cur, stars, img, link and exp, so no availability field reaches the UI; a link the app does not accept makes it drop the item at load, and a past exp hides an item from the lists and the hot banner while its record and history stay; there is no supported state for a visible card with the purchase link disabled - reported as a gap, nothing changed in the schema, no second publish",
-      "links": "scripts/feed/link-flags.json (app_support block); commit pending"
-    },
-    {
-      "date": "2026-12-17",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 428 items, 361 linked (84%), 67 plain, 14 in review-jumia, affiliate guard 361 -> 361 lost 0; noon 174; school-supplies and tablet-accessories both returned 40 rows on their working routes; 428 unique links; index.json 2026-12-17; drops rebuilt (1 drop, banner not empty)",
-      "links": "commits 7abf87b (jumia), d573dca (noon), 8aed5b1 (history), acb2ca5 (index + drops)"
-    },
-    {
-      "date": "2026-12-17",
-      "request": "Store refresh: 2b + raya + dream2000 prices",
-      "status": "Done",
-      "notes": "2b 46/46 (4 out of stock), raya 26/26 (2 out of stock), dream2000 21/21 (2 out of stock, plain .js path worked today), no price jumps",
-      "links": "commits c422b1b (2b), dbcb6ef (raya), 4fb8c7d (dream2000), 56fac16 and ea013ea (history)"
-    },
-    {
-      "date": "2026-12-17",
-      "request": "Hide the verified-unavailable LG air conditioner from the app",
-      "status": "Done",
-      "notes": "applied main's approved option 2 to the local candidate before the single publish: exp 2026-12-15T00:00:00 on jumia-ed5f3dea0f only, id, affiliate link and 8-point history untouched; verified on the live app that the rendered list carries no LG card while the feed still holds the record; restoration noted in link-flags.json if a working same-SKU page turns up",
-      "links": "commit 7abf87b; scripts/feed/link-flags.json"
-    },
-    {
-      "date": "2026-12-17",
-      "request": "Price post slot 17 Dec: skipped, no open Sam session",
-      "status": "Done",
-      "notes": "portal read once at 09:46 (root): rows dated 11, 12 and 15 December, no 17 December row, so the ministry-initiative fallback was the candidate; all 16 ceiling prices re-verified against almasryalyoum 4438273 and the 600-outlet and until-Ramadan claim against msit.gov.eg/?p=7683 (the two links main supplied were dead or carried no prices: youm7 404, banker.news a meeting report); card built and checked visually; cloud_browser_scheduler status showed no active lease, so the original Sam session was not open - slot skipped per main's rule, no browser started, no other session, nothing published; post and card left ready",
-      "links": "scripts/feed/drafts/ministry-initiative-2026-12-17.md; scripts/feed/drafts/card-ministry-2026-12-17.py"
-    },
-    {
-      "date": "2026-12-18",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 434 items, 361 linked (83%), 73 plain, 14 in review-jumia, affiliate guard 361 -> 361 lost 0; noon 179; school-supplies and tablet-accessories both 40 rows; 434 unique links; the LG item kept its past exp through the build; index.json 2026-12-18; drops rebuilt but empty: among 778 live priced items 0 fell, 3 rose, 752 flat, so no drop card exists today",
-      "links": "commits ac864ef (jumia), 56f4179 (noon), ef6f329 (history), caff519 (index + drops)"
-    },
-    {
-      "date": "2026-12-18",
-      "request": "Store refresh: 2b + raya + dream2000 prices",
-      "status": "Done",
-      "notes": "2b 46/46 (5 out of stock), raya 26/26 (2 out of stock), dream2000 21/21 via the browser .js read after the plain path returned no prices (4 out of stock), no price jumps",
-      "links": "commits c212df6 (2b), 1c02e56 (raya), 4512bc9 (dream2000), c39ed8e and 056925a (history)"
-    },
-    {
-      "date": "2026-12-18",
-      "request": "Drops banner left empty on a zero-drop day (main's decision)",
-      "status": "Done",
-      "notes": "among 778 live priced items 0 fell, 3 rose, 752 flat, 23 with no history; the threshold was checked at 4%, 3% and 2% and returned zero at every level, so this is the data not a setting; main chose to leave drops.json empty and let the banner disappear rather than republish yesterday's list as today's; the 2/3/4% checks stay in the run so the number is on record",
-      "links": "commit caff519 (index + empty drops)"
-    },
-    {
-      "date": "2026-12-18",
-      "request": "Weekly strongest-offers post: prepared, deferred to 24 Dec",
-      "status": "Done",
-      "notes": "six offers selected from the live feed (four fashion at the 7% band, two home), card rendered and inspected, caption without prices, links listed for the first comment; nothing published and no browser session opened; main deferred it to next Thursday and it publishes in the first slot where the original Sam session is already open, after the ministry-initiative post from 17 Dec if that one has not gone out yet",
-      "links": "scripts/feed/drafts/weekly-offers-2026-12-24.md; scripts/feed/drafts/card-weekly-offers.py"
-    },
-    {
-      "date": "2026-12-18",
-      "request": "Applied the pending 17 and 18 December JForce maps to the Jumia feed",
-      "status": "Done",
-      "notes": "one push for both maps: 72 links applied, 0 SKU mismatches, 0 destinations that failed to resolve to the same SKU, 0 shared links, 0 existing tracked links overwritten; raw went 73 -> 1 and tagged 361 -> 433 of 434 items, all links unique; the single remaining raw item is jumia-86d1dd31ea, left on purpose because its link is the one already on its registered twin with the same SKU 133592469; the 13 items still listed as pending in the 17 December map were covered by the 18 December map and are now applied; ids, keys and history untouched; LG item still carries its past exp",
-      "links": "commit 6892d53; maps jforce-map-2026-12-17-6ba978d0.json and jforce-map-2026-12-18-8d1a0ffd.json"
-    },
-    {
-      "date": "2026-12-18",
-      "request": "Price guide slot 18 Dec: skipped, portal has no row for today",
-      "status": "Done",
-      "notes": "one read of the portal root at 09:52 showed only rows dated 16 December and no 18 December row, so the guide was skipped per the standing rule and nothing was substituted; the browser session state was checked as well and no original Sam session was open, so nothing could have been published either way",
-      "links": "http://www.agriprice.gov.eg/ (rows dated 16 December)"
-    },
-    {
-      "date": "2026-12-19",
-      "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
-      "status": "Done",
-      "notes": "jumia 477 items, 433 linked (91%), 44 plain, 14 in review-jumia, affiliate guard 433 -> 433 lost 0; noon 180; school-supplies and tablet-accessories both 40 rows on their working routes; 477 unique links; LG item kept its past exp; index.json 2026-12-19; drops zero at the 5% floor (one item fell between 3% and 5%: 4% gave 0, 3% and 2% gave 1), banner left empty per main's decision rather than republishing an older list",
-      "links": "commits 20ce497 (jumia), 449e429 (noon), e9a17ec (history), 0774eed (index + drops)"
-    },
-    {
-      "date": "2026-12-19",
-      "request": "Store refresh: 2b + raya + dream2000 prices",
-      "status": "Done",
-      "notes": "2b 46/46 (6 out of stock), raya 26/26 (3 out of stock), dream2000 21/21 via the browser .js read after the plain path returned no prices (4 out of stock), no price jumps",
-      "links": "commits bb6ff7c (2b), 8f15875 (raya), 9010a02 (dream2000), 745b430 and e9a17ec (history)"
-    },
-    {
-      "date": "2026-12-19",
-      "request": "Applied the 19 December JForce map to the Jumia feed",
-      "status": "Done",
-      "notes": "43 of 44 map links applied in one push; 0 SKU mismatches, 0 destinations that failed to resolve to the same SKU, 0 shared links, 0 existing tracked links overwritten; raw went 44 -> 1 and tagged 433 -> 476 of 477 items, all links unique; the one remaining raw item is jumia-86d1dd31ea, the deliberate twin whose link already sits on its registered twin with SKU 133592469; ids, keys and history untouched; LG item still hidden by its past exp",
-      "links": "commit 6ea0ba8; map jforce-map-2026-12-19-055e90f3.json"
-    },
-    {
-      "date": "2026-12-19",
-      "request": "Price guide slot 19 Dec: skipped, portal has no row for today",
-      "status": "Done",
-      "notes": "one read of the portal root at 09:49 showed only rows dated 16 December and nothing for 19 December, so the guide was skipped per the standing rule with nothing substituted; the browser state was checked too and no original Sam session was open",
-      "links": "http://www.agriprice.gov.eg/ (rows dated 16 December)"
-    }
-  ]
+ "updated": "2026-12-20",
+ "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
+ "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
+ "tab": "Requests Log",
+ "owner": "deals-feed-agent",
+ "project": "Egypt Deals Guide",
+ "rows": [
+  {
+   "date": "2026-12-10",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 250 items, 145 linked (58%), 105 plain, 11 in review-jumia; noon 135; index.json 2026-12-10",
+   "links": "commits c725c11 (index), 32376de (jumia), a390438 (noon), 76eee30 (history)"
+  },
+  {
+   "date": "2026-12-10",
+   "request": "Store refresh: raya + dream2000 prices",
+   "status": "Done",
+   "notes": "raya 26/26, dream2000 21/21, no jumps; 2b not refreshed that day (browser route only)",
+   "links": "commits 71d0386 (raya), b6ce513 (dream2000), 4cf2924 (history)"
+  },
+  {
+   "date": "2026-12-10",
+   "request": "Facebook post: fuel price rise on the page",
+   "status": "Done",
+   "notes": "one post on the page, public, AI content label on; no checkpoint; prices from the pricing committee statement",
+   "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02EYENNdWmAW5RLmJZxKP984CEJhGWit5JDfMF4ryzVx5yHfnNxd6Z5A7FbAeLYCjbl&id=61596861137025"
+  },
+  {
+   "date": "2026-12-11",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 246 items, 145 linked (59%), 101 plain, 17 in review-jumia, affiliate guard 145 -> 145 lost 0; noon 144; index.json 2026-12-11",
+   "links": "commits 58497d4 (jumia), dbac6ca (review), 4c44e9b (noon), 3c0a07e (index), d584b65 (history)"
+  },
+  {
+   "date": "2026-12-11",
+   "request": "Store refresh: raya + dream2000 + 2b prices",
+   "status": "Done",
+   "notes": "raya 26/26, dream2000 21/21, 2b 46/46 (1 out of stock), no price jumps; 2b refreshed for the first time since 2026-12-07",
+   "links": "commits 081c115 (raya), fecade0 (dream2000), 49cd676 (2b), 7f6efcd and 7f5eb59 (history)"
+  },
+  {
+   "date": "2026-12-11",
+   "request": "Guide page: guide-kettle.html published",
+   "status": "Done",
+   "notes": "electric kettle comparison, 3 jmia.io product links verified to their SKUs, card added to guides.html, url in sitemap.xml, 360px check passed",
+   "links": "commit 04e19f7; https://inmu175-commits.github.io/egypt-deals/guide-kettle.html"
+  },
+  {
+   "date": "2026-12-11",
+   "request": "Facebook post: what went up and what did not (bread, ration goods, electricity)",
+   "status": "Done",
+   "notes": "one post on the page, public, AI content label on; facts verified on youm7 10 Dec pages (bread 20 piasters, ration prices unchanged with daily inspections, PM: electricity reviewed annually with no current move); consumer hotline 19588 checked on cpa.gov.eg; published 08:55 EET",
+   "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02wZbJyPZfPceEN5z75Bk1dqFBbsRaZpACY2h6fripEReLfPuWKuCDaU5VQCJLSNVDl&id=61596861137025"
+  },
+  {
+   "date": "2026-12-11",
+   "request": "Facebook page فايدة: first post (consumer complaint channels)",
+   "status": "Done",
+   "notes": "one post on page 61597198916716, public, AI content label on; all numbers and addresses verified on cpa.gov.eg (complaints + contact pages); published 17:15 EET",
+   "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid0gBM6N3vDt4khKocxEWV6gKez7MbBWzp6hUD5QtfzxRbijNxyCYTUh3fHfUX7TBSRl&id=61597198916716"
+  },
+  {
+   "date": "2026-12-12",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 240 items, 145 linked (60%), 95 plain, 17 in review-jumia, affiliate guard 145 -> 145 lost 0; noon 153; index.json 2026-12-12; config-b blocked by Cloudflare so the scrape ran read-only on config-h (main's 2026-12-06 fallback)",
+   "links": "commits e26b3cb (jumia), b60af04 (review), 4d98a42 (noon), 74c7acb (index), b28d890 (history)"
+  },
+  {
+   "date": "2026-12-12",
+   "request": "Store refresh: raya + dream2000 + 2b prices",
+   "status": "Done",
+   "notes": "raya 26/26, dream2000 21/21 (1 out of stock), 2b 46/46 (2 out of stock), no price jumps",
+   "links": "commits 2c5136d (raya), 62ba316 (dream2000), 3dfca1c (2b), 90b454c and 5d80d8f (history)"
+  },
+  {
+   "date": "2026-12-12",
+   "request": "Facebook post: daily price guide (12 Dec) on دليل العروض",
+   "status": "Done",
+   "notes": "one post, public, AI content label on; six numbers verified on المصري اليوم 12 Dec (which cites بوابة الأسعار المحلية والعالمية); oil dropped because the same-day sources disagreed; published 06:25 EET",
+   "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid02woF8hCBh7keCsQwFkjWkjt3QH87PmJnt5h1saLR6rYRqp4Vr4J1cY2gCS44DQgrvl&id=61596861137025"
+  },
+  {
+   "date": "2026-12-12",
+   "request": "Guide page: guide-arion-oven.html published",
+   "status": "Done",
+   "notes": "Arion 50L electric oven buying guide; tracked link jmia.io/f8iYI7s verified to SKU 133632644; card in guides.html and url in sitemap.xml; live 200 with the right title",
+   "links": "commit 5ee1997; https://inmu175-commits.github.io/egypt-deals/guide-arion-oven.html"
+  },
+  {
+   "date": "2026-12-12",
+   "request": "Facebook post: Arion 50L oven guide on دليل العروض",
+   "status": "Done",
+   "notes": "second post of the day, main-approved text, public, AI content label on; published 09:59 EET",
+   "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid0QGCEx8nQDUyfcVt8UpFn6k6oRwjfzksg2oBWNSutk7nhkDkGgrnErsHwn2vcqGiGl&id=61596861137025"
+  },
+  {
+   "date": "2026-12-13",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 241 items, 145 linked (60%), 96 plain, 17 in review-jumia, guard 145 -> 145 lost 0; noon 161; index.json 2026-12-13",
+   "links": "commits c728c8e (jumia), b7d1609 (noon), 2e6680f (index), 92dc317 (history)"
+  },
+  {
+   "date": "2026-12-13",
+   "request": "Store refresh: raya + dream2000 + 2b prices",
+   "status": "Done",
+   "notes": "raya 26/26, dream2000 21/21 (1 out of stock), 2b 46/46 (5 out of stock), no price jumps",
+   "links": "commits 59c8534 (raya), 8047e30 (dream2000), 46b9238 (2b), e975bbe and f3d79f6 (history)"
+  },
+  {
+   "date": "2026-12-14",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 244 items, 145 linked (59%), 99 plain, 14 in review-jumia, guard 145 -> 145 lost 0; noon 168; index.json 2026-12-14",
+   "links": "commits c86f6be (jumia), e774b33 (review), e8c09be (noon), 2d1d11f (index), 37dc35c (history)"
+  },
+  {
+   "date": "2026-12-14",
+   "request": "Store refresh: raya + dream2000 + 2b prices",
+   "status": "Done",
+   "notes": "raya 26/26 (2 out of stock), dream2000 21/21 after the plain-HTTP path was blocked by Cloudflare and the prices were read same-origin in the browser (2 out of stock), 2b 46/46 (5 out of stock), no price jumps",
+   "links": "commits 5882e6c (raya), f5fefbd (dream2000), 5eaa5b5 (2b), ca91a6d, d6a15db and f939bac (history)"
+  },
+  {
+   "date": "2026-12-14",
+   "request": "Applied the affiliate lane's product link map to the 99 raw jumia items",
+   "status": "Done",
+   "notes": "99 exact key matches, 0 key misses, 0 SKU mismatches, 0 shared links; dry run first; live data/jumia.json now 244 items, 244 tagged, 0 raw, 0 neither; 8 sampled links resolved to their mapped SKUs",
+   "links": "commit de0332d"
+  },
+  {
+   "date": "2026-12-14",
+   "request": "Guide page: guide-typec-earphone.html published",
+   "status": "Done",
+   "notes": "Type-C earphone guide (109 EGP, 3.7/5 from 69 reviews, 64% store-stated discount with the no-price-history caveat kept); tracked link jmia.io/P3k5O6g verified to SKU 134070940; card in guides.html and url in sitemap.xml; live 200 with the right title",
+   "links": "commit 422db44; https://inmu175-commits.github.io/egypt-deals/guide-typec-earphone.html"
+  },
+  {
+   "date": "2026-12-14",
+   "request": "Guide page: guide-winter.html published",
+   "status": "Done",
+   "notes": "winter goods comparison (blanket 1,920 EGP, quartz heater 849, water heater 4,899); every jmia.io link checked against its SKU; card in guides.html and url in sitemap.xml; the guides.html price-date sentence corrected the same day; live 200 with the right title",
+   "links": "commits 0c2868c (guide), caa908e (guides.html sentence); https://inmu175-commits.github.io/egypt-deals/guide-winter.html"
+  },
+  {
+   "date": "2026-12-14",
+   "request": "Facebook post: winter deals (blanket, heater, water heater) on the page",
+   "status": "Done",
+   "notes": "one post on the page دليل العروض, public, AI content label on; all three prices re-read from the product pages at 20:35 and unchanged; the copy says these are the prices the stores show today and names the discounts instead of implying three bargains; affiliate disclosure line in the post body, the four links in the first comment; published 20:37 EET",
+   "links": "https://www.facebook.com/permalink.php?story_fbid=pfbid08jYJhg3TJvjiULJ3kXL6Ww11WxUBjgKjhQpP8AHVsqTewc58YoPwMh6nNQPzLpb6l&id=61596861137025"
+  },
+  {
+   "date": "2026-12-15",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 324 items, 244 linked (75%), 80 plain, 14 in review-jumia, affiliate guard 244 -> 244 lost 0; noon 168; school-supplies recovered on the /ar/office-school-supplies/ route (40 rows) and tablet-accessories recovered on a search route (40 rows), so neither category is dropped; index.json 2026-12-15; drops rebuilt, 5 drops, banner not empty",
+   "links": "commits aa2daa8 (jumia), f81244c (noon), 9b2cada (history), 6a3feb1 (index + drops)"
+  },
+  {
+   "date": "2026-12-15",
+   "request": "Store refresh: raya + dream2000 prices",
+   "status": "Done",
+   "notes": "raya 26/26 (2 out of stock), dream2000 21/21 via the browser same-origin .js read after the plain path returned no prices (4 out of stock), no price jumps",
+   "links": "commits 7851166 (raya), f3cf982 (dream2000), 34d025c (history)"
+  },
+  {
+   "date": "2026-12-15",
+   "request": "Store refresh: 2b prices",
+   "status": "Blocked",
+   "notes": "2b product pages never came back in the browser: a single product fetch ran past 30s and a 46-item pass aborted every request at 10s, home page also slow; one config only, no retry loop per the block rule; data/2b.json stays at the 14 Dec prices",
+   "links": "none (no commit)"
+  },
+  {
+   "date": "2026-12-15",
+   "request": "Morning price guide (دليل أسعار) on the page",
+   "status": "Done",
+   "notes": "skipped for the day: the official portal http://www.agriprice.gov.eg/local-prices returned an empty page (header and footer only, no commodity rows at all) on three fetches at 09:53, 09:54 and 09:55; standing rule is to skip rather than carry 14 December numbers as today's; second day running the portal has been empty",
+   "links": "no post published; http://www.agriprice.gov.eg/local-prices"
+  },
+  {
+   "date": "2026-12-15",
+   "request": "Applied the 15 Dec JForce product link map to the raw jumia items",
+   "status": "Done",
+   "notes": "62 of 62 product links applied to items that were raw; 0 SKU mismatches, 0 duplicate links, 0 category links, the 244 existing jmia.io links untouched; the 18 items the lane still lists as pending generation stay raw; live feed now 324 items, 306 tagged, 18 raw, 324 unique links, 324 unique ids; three applied links opened and each resolved to its own SKU",
+   "links": "commit 0c7381a; https://inmu175-commits.github.io/egypt-deals/data/jumia.json"
+  },
+  {
+   "date": "2026-12-16",
+   "request": "Price portal: found the working endpoint",
+   "status": "Done",
+   "notes": "the /local-prices path returns an empty shell (header and footer only) on every fetch since 14 Dec; the site root http://www.agriprice.gov.eg/ serves the dated commodity tables normally - at 06:19 it carried 14 rows, all dated 15 December 2026, so there was still no row for today and the guide waits for the 09:45 check; REFRESH-NOTES.md updated to fetch the root",
+   "links": "http://www.agriprice.gov.eg/ (works); http://www.agriprice.gov.eg/local-prices (empty shell)"
+  },
+  {
+   "date": "2026-12-16",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 382 items, 306 linked (80%), 76 plain, 14 in review-jumia, affiliate guard 306 -> 306 lost 0; noon 174; school-supplies and tablet-accessories both returned 40 rows again on their working routes; no duplicate links in the live feed; index.json 2026-12-16; drops rebuilt (1 drop, banner not empty)",
+   "links": "commits 425511b (jumia), 6eb5161 (noon), 54e5013 (history), 5e9d448 (index + drops)"
+  },
+  {
+   "date": "2026-12-16",
+   "request": "Store refresh: 2b + raya + dream2000 prices",
+   "status": "Done",
+   "notes": "2b answered again (46/46, 2 out of stock, single product fetch 3.2s), raya 26/26 (1 out of stock), dream2000 21/21 via the browser same-origin .js read (4 out of stock), no price jumps in any of the three",
+   "links": "commits ca8b308 (2b), 7c93d1b (raya), 6a5ec57 (dream2000), f16b030 and 7271705 (history)"
+  },
+  {
+   "date": "2026-12-16",
+   "request": "Applied the 16 Dec JForce product link map to the raw jumia items",
+   "status": "Done",
+   "notes": "55 of 56 product links applied; 0 SKU mismatches, 0 category links, 0 links shared with another item, the 306 existing jmia.io links untouched; 1 skipped because its map link is already on another feed item carrying the same SKU 133592469 (the same product is listed twice under two keys, jumia-44149d22ed tagged and jumia-86d1dd31ea raw) - left raw and flagged, not merged; the 20 items the lane lists as pending stay raw; map keys now carry the jumia- prefix, matching on both id and bare key so nothing broke; live feed 382 items, 361 tagged, 21 raw, 382 unique links, ids and keys",
+   "links": "commit 043876b; https://inmu175-commits.github.io/egypt-deals/data/jumia.json"
+  },
+  {
+   "date": "2026-12-16",
+   "request": "Duplicate-SKU guard prepared and dry-run (report-only)",
+   "status": "Done",
+   "notes": "scripts/feed/dup_sku_guard.py reports, never removes; candidate needs same SKU, same price and was, same image, same category, title similarity 0.85+, one product destination and no variant marker in a title; reports the known id, the tracked link, which records carry a tracked link and whether a deep link depends on the alternate id; items without a SKU are never judged; dry run on the live feed (382 items, 358 SKUs) and on today's build found one candidate (SKU 133592469, keep jumia-44149d22ed) and zero different-offer flags; not wired into the build, waiting for main to enable",
+   "links": "commits 581a215, 9ed03a4"
+  },
+  {
+   "date": "2026-12-16",
+   "request": "Flagged an LG air conditioner whose tracked link lands on a category",
+   "status": "Done",
+   "notes": "jumia-ed5f3dea0f (LG 1.5 hp inverter, SKU 119237870, 33,500 EGP, 7 history points): the tracked link https://jmia.io/UDJaLdh resolves through JForce to the right SKU but the product page itself redirects to https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1, a 952-product category listing; the direct same-SKU URL lands on the same category page, so the product is gone; no same-SKU tracked link exists in any JForce map held here, so nothing was replaced and nothing was guessed; item flagged in scripts/feed/link-flags.json and build_drops.py now keeps flagged items out of drops.json and the Telegram digest; id, link and history untouched; live counts unchanged 382 items / 361 tagged / 21 raw",
+   "links": "commit 3dfd7ad; https://jmia.io/UDJaLdh -> https://www.jumia.com.eg/ar/split-air-conditioners/?oos=1"
+  },
+  {
+   "date": "2026-12-16",
+   "request": "Checked whether the app can mark a SKU unavailable",
+   "status": "Done",
+   "notes": "app.js keeps only id, key, title, cat, price, was, disc, cur, stars, img, link and exp, so no availability field reaches the UI; a link the app does not accept makes it drop the item at load, and a past exp hides an item from the lists and the hot banner while its record and history stay; there is no supported state for a visible card with the purchase link disabled - reported as a gap, nothing changed in the schema, no second publish",
+   "links": "scripts/feed/link-flags.json (app_support block); commit pending"
+  },
+  {
+   "date": "2026-12-17",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 428 items, 361 linked (84%), 67 plain, 14 in review-jumia, affiliate guard 361 -> 361 lost 0; noon 174; school-supplies and tablet-accessories both returned 40 rows on their working routes; 428 unique links; index.json 2026-12-17; drops rebuilt (1 drop, banner not empty)",
+   "links": "commits 7abf87b (jumia), d573dca (noon), 8aed5b1 (history), acb2ca5 (index + drops)"
+  },
+  {
+   "date": "2026-12-17",
+   "request": "Store refresh: 2b + raya + dream2000 prices",
+   "status": "Done",
+   "notes": "2b 46/46 (4 out of stock), raya 26/26 (2 out of stock), dream2000 21/21 (2 out of stock, plain .js path worked today), no price jumps",
+   "links": "commits c422b1b (2b), dbcb6ef (raya), 4fb8c7d (dream2000), 56fac16 and ea013ea (history)"
+  },
+  {
+   "date": "2026-12-17",
+   "request": "Hide the verified-unavailable LG air conditioner from the app",
+   "status": "Done",
+   "notes": "applied main's approved option 2 to the local candidate before the single publish: exp 2026-12-15T00:00:00 on jumia-ed5f3dea0f only, id, affiliate link and 8-point history untouched; verified on the live app that the rendered list carries no LG card while the feed still holds the record; restoration noted in link-flags.json if a working same-SKU page turns up",
+   "links": "commit 7abf87b; scripts/feed/link-flags.json"
+  },
+  {
+   "date": "2026-12-17",
+   "request": "Price post slot 17 Dec: skipped, no open Sam session",
+   "status": "Done",
+   "notes": "portal read once at 09:46 (root): rows dated 11, 12 and 15 December, no 17 December row, so the ministry-initiative fallback was the candidate; all 16 ceiling prices re-verified against almasryalyoum 4438273 and the 600-outlet and until-Ramadan claim against msit.gov.eg/?p=7683 (the two links main supplied were dead or carried no prices: youm7 404, banker.news a meeting report); card built and checked visually; cloud_browser_scheduler status showed no active lease, so the original Sam session was not open - slot skipped per main's rule, no browser started, no other session, nothing published; post and card left ready",
+   "links": "scripts/feed/drafts/ministry-initiative-2026-12-17.md; scripts/feed/drafts/card-ministry-2026-12-17.py"
+  },
+  {
+   "date": "2026-12-18",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 434 items, 361 linked (83%), 73 plain, 14 in review-jumia, affiliate guard 361 -> 361 lost 0; noon 179; school-supplies and tablet-accessories both 40 rows; 434 unique links; the LG item kept its past exp through the build; index.json 2026-12-18; drops rebuilt but empty: among 778 live priced items 0 fell, 3 rose, 752 flat, so no drop card exists today",
+   "links": "commits ac864ef (jumia), 56f4179 (noon), ef6f329 (history), caff519 (index + drops)"
+  },
+  {
+   "date": "2026-12-18",
+   "request": "Store refresh: 2b + raya + dream2000 prices",
+   "status": "Done",
+   "notes": "2b 46/46 (5 out of stock), raya 26/26 (2 out of stock), dream2000 21/21 via the browser .js read after the plain path returned no prices (4 out of stock), no price jumps",
+   "links": "commits c212df6 (2b), 1c02e56 (raya), 4512bc9 (dream2000), c39ed8e and 056925a (history)"
+  },
+  {
+   "date": "2026-12-18",
+   "request": "Drops banner left empty on a zero-drop day (main's decision)",
+   "status": "Done",
+   "notes": "among 778 live priced items 0 fell, 3 rose, 752 flat, 23 with no history; the threshold was checked at 4%, 3% and 2% and returned zero at every level, so this is the data not a setting; main chose to leave drops.json empty and let the banner disappear rather than republish yesterday's list as today's; the 2/3/4% checks stay in the run so the number is on record",
+   "links": "commit caff519 (index + empty drops)"
+  },
+  {
+   "date": "2026-12-18",
+   "request": "Weekly strongest-offers post: prepared, deferred to 24 Dec",
+   "status": "Done",
+   "notes": "six offers selected from the live feed (four fashion at the 7% band, two home), card rendered and inspected, caption without prices, links listed for the first comment; nothing published and no browser session opened; main deferred it to next Thursday and it publishes in the first slot where the original Sam session is already open, after the ministry-initiative post from 17 Dec if that one has not gone out yet",
+   "links": "scripts/feed/drafts/weekly-offers-2026-12-24.md; scripts/feed/drafts/card-weekly-offers.py"
+  },
+  {
+   "date": "2026-12-18",
+   "request": "Applied the pending 17 and 18 December JForce maps to the Jumia feed",
+   "status": "Done",
+   "notes": "one push for both maps: 72 links applied, 0 SKU mismatches, 0 destinations that failed to resolve to the same SKU, 0 shared links, 0 existing tracked links overwritten; raw went 73 -> 1 and tagged 361 -> 433 of 434 items, all links unique; the single remaining raw item is jumia-86d1dd31ea, left on purpose because its link is the one already on its registered twin with the same SKU 133592469; the 13 items still listed as pending in the 17 December map were covered by the 18 December map and are now applied; ids, keys and history untouched; LG item still carries its past exp",
+   "links": "commit 6892d53; maps jforce-map-2026-12-17-6ba978d0.json and jforce-map-2026-12-18-8d1a0ffd.json"
+  },
+  {
+   "date": "2026-12-18",
+   "request": "Price guide slot 18 Dec: skipped, portal has no row for today",
+   "status": "Done",
+   "notes": "one read of the portal root at 09:52 showed only rows dated 16 December and no 18 December row, so the guide was skipped per the standing rule and nothing was substituted; the browser session state was checked as well and no original Sam session was open, so nothing could have been published either way",
+   "links": "http://www.agriprice.gov.eg/ (rows dated 16 December)"
+  },
+  {
+   "date": "2026-12-19",
+   "request": "Daily run: jumia + noon feeds rebuilt and pushed, history rebuilt",
+   "status": "Done",
+   "notes": "jumia 477 items, 433 linked (91%), 44 plain, 14 in review-jumia, affiliate guard 433 -> 433 lost 0; noon 180; school-supplies and tablet-accessories both 40 rows on their working routes; 477 unique links; LG item kept its past exp; index.json 2026-12-19; drops zero at the 5% floor (one item fell between 3% and 5%: 4% gave 0, 3% and 2% gave 1), banner left empty per main's decision rather than republishing an older list",
+   "links": "commits 20ce497 (jumia), 449e429 (noon), e9a17ec (history), 0774eed (index + drops)"
+  },
+  {
+   "date": "2026-12-19",
+   "request": "Store refresh: 2b + raya + dream2000 prices",
+   "status": "Done",
+   "notes": "2b 46/46 (6 out of stock), raya 26/26 (3 out of stock), dream2000 21/21 via the browser .js read after the plain path returned no prices (4 out of stock), no price jumps",
+   "links": "commits bb6ff7c (2b), 8f15875 (raya), 9010a02 (dream2000), 745b430 and e9a17ec (history)"
+  },
+  {
+   "date": "2026-12-19",
+   "request": "Applied the 19 December JForce map to the Jumia feed",
+   "status": "Done",
+   "notes": "43 of 44 map links applied in one push; 0 SKU mismatches, 0 destinations that failed to resolve to the same SKU, 0 shared links, 0 existing tracked links overwritten; raw went 44 -> 1 and tagged 433 -> 476 of 477 items, all links unique; the one remaining raw item is jumia-86d1dd31ea, the deliberate twin whose link already sits on its registered twin with SKU 133592469; ids, keys and history untouched; LG item still hidden by its past exp",
+   "links": "commit 6ea0ba8; map jforce-map-2026-12-19-055e90f3.json"
+  },
+  {
+   "date": "2026-12-19",
+   "request": "Price guide slot 19 Dec: skipped, portal has no row for today",
+   "status": "Done",
+   "notes": "one read of the portal root at 09:49 showed only rows dated 16 December and nothing for 19 December, so the guide was skipped per the standing rule with nothing substituted; the browser state was checked too and no original Sam session was open",
+   "links": "http://www.agriprice.gov.eg/ (rows dated 16 December)"
+  },
+  {
+   "date": "2026-12-20",
+   "request": "Daily feed refresh 20 Dec: Jumia, Noon, 2b, raya",
+   "status": "Done",
+   "notes": "Jumia 514 items (11 categories, all 40 rows each after the office retry route; tablet-accessories left empty per the 2026-12-11 decision), affiliate links 476 -> 476 lost 0, 1 item held by the price-jump review, 14 items still under review; Noon 186 items; 2b 46/46 priced, 6 out of stock; raya 26/26 priced, 4 out of stock; history rebuilt and index date set to 2026-12-20",
+   "links": "commits 2fe55c3 (jumia), 2cdf904 (noon), d2d4d4e (2b), 8a7e806 (raya), 9ced7b7 (history), 4940bca (index), d4f0f28 (drops)"
+  },
+  {
+   "date": "2026-12-20",
+   "request": "dream2000 refresh 20 Dec",
+   "status": "Blocked",
+   "notes": "dream2000.com.eg unreachable from both browser configs tried (config-b proxy upstream timeout, config-c tunnel connection failed) and its .js endpoint answers 403 with a Cloudflare 'Verifying your connection' page from the server; the 21 items keep their 19 Dec prices and the feed date stays 2026-12-19 rather than claiming a refresh that did not happen",
+   "links": "no commit"
+  },
+  {
+   "date": "2026-12-20",
+   "request": "Price slot 20 Dec: دليل أسعار or الذهب النهاردة",
+   "status": "In progress",
+   "notes": "portal still paused (no row after 16 Dec), so the slot is the gold post from iSagha with its own last-update line; the post publishes only if the original Sam session is already open, otherwise the slot is skipped and the card is left ready",
+   "links": "scripts/feed/drafts/gold-daily.md"
+  }
+ ]
 }
