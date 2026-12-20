@@ -355,6 +355,13 @@
    "status": "In progress",
    "notes": "portal still paused (no row after 16 Dec), so the slot is the gold post from iSagha with its own last-update line; the post publishes only if the original Sam session is already open, otherwise the slot is skipped and the card is left ready",
    "links": "scripts/feed/drafts/gold-daily.md"
+  },
+  {
+   "date": "2026-12-20",
+   "request": "Fix the price-date stamping and correct the wrongly dated keys",
+   "status": "Done",
+   "notes": "history.py now stamps today only for a store whose feed was actually re-read today and leaves the rest at their last-verified date; build_drops.py only headlines a drop whose last point is today. Corrected Dream2000 (21 keys back to 19 Dec), DeFacto (72 keys trimmed to 7 Dec), ScriptDollar (5 keys trimmed to 30 Nov); 1036 false points removed, 5 keys restored at their store's last-verified date; history back to 1171 keys, today's points = 772 (jumia 514 + noon 186 + 2b 46 + raya 26), drops 0",
+   "links": "commits 03ff96b, ac8add4, adbf780, 3f44567"
   }
  ]
 }
