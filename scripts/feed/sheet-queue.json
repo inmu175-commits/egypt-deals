@@ -369,6 +369,13 @@
    "status": "Done",
    "notes": "portal read once: still no row for 20 December (newest local price newsletters 29 Nov, gold and currency tables 16 Dec), so the guide stays paused. Gold card built from iSagha and left ready, but nothing published: cloud_browser_scheduler status showed no active lease, and the hard rule says never start the session. Separate finding for main: iSagha's own last-update line reads 19 Dec 2026 - 2:36 PM, so today's card would carry yesterday's timestamp",
    "links": "card /downloads/gold-card-2026-12-20.png; caption scripts/feed/drafts/caption-gold-2026-12-20.md"
+  },
+  {
+   "date": "2026-12-20",
+   "request": "Applied the 20 December JForce map to the Jumia feed",
+   "status": "Done",
+   "notes": "37 of 38 map entries applied in one push; 0 SKU mismatches, 0 unverified destinations, 0 shared links, 0 tracked links overwritten; the single skip is the deliberate twin jumia-86d1dd31ea whose link already sits on jumia-44149d22ed (SKU 133592469); raw went 38 -> 1 and tagged 476 -> 513 of 514, all 514 links unique; jumia-c62575cfc2 (SKU 134498401, the OUTDATED grey top) now carries https://jmia.io/bUmbMkB; ids, keys and history untouched",
+   "links": "commit 3794f5f; map jforce-map-2026-12-20-b39b9371.json"
   }
  ]
 }

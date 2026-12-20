@@ -108,6 +108,8 @@ for it in items:
         continue
     if lk in used:
         skips['dup'] += 1
+        holder = next((x.get('id') for x in items if x.get('link') == lk), '?')
+        print('  dup:', it['key'], lk, 'already carried by', holder)
         continue
     final = resolve(lk)
     want = item_sku or map_sku
