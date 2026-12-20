@@ -17,6 +17,18 @@ appears.
 - Publish only from config-h with the original Sam session already open; AI label ON; one attempt;
   stop at the first checkpoint; switch back to Sam Carter after.
 
+## Same-day rule and the three-day stop (main, 2026-12-20 09:55)
+
+- Publish only on a day whose date is the page's own last-update date. A card headed "الذهب النهاردة"
+  whose header quotes yesterday's timestamp is a claim that is not true, however honest the card is
+  about the date. On any other day: leave the card ready, skip the slot, tell main.
+- The first comment carries no affiliate line. A post with no product links that discloses a
+  commission is a claim that is not true (main, 2026-12-20).
+- Streak: every skipped day is appended to `scripts/feed/drafts/gold-streak.json`. On the third
+  consecutive day without a same-day update, stop waiting: report to main and let him choose between
+  changing the source and dropping the daily slot. Do not keep skipping quietly, and do not let this
+  become a page that goes dark without anyone deciding it should.
+
 ## Build the card
 
     tools web_fetch --url 'https://market.isagha.com/prices' --json | jq -r '.[0].text' > /tmp/isagha.txt
