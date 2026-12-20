@@ -362,6 +362,13 @@
    "status": "Done",
    "notes": "history.py now stamps today only for a store whose feed was actually re-read today and leaves the rest at their last-verified date; build_drops.py only headlines a drop whose last point is today. Corrected Dream2000 (21 keys back to 19 Dec), DeFacto (72 keys trimmed to 7 Dec), ScriptDollar (5 keys trimmed to 30 Nov); 1036 false points removed, 5 keys restored at their store's last-verified date; history back to 1171 keys, today's points = 772 (jumia 514 + noon 186 + 2b 46 + raya 26), drops 0",
    "links": "commits 03ff96b, ac8add4, adbf780, 3f44567"
+  },
+  {
+   "date": "2026-12-20",
+   "request": "Price slot 20 Dec: skipped, no open Sam session",
+   "status": "Done",
+   "notes": "portal read once: still no row for 20 December (newest local price newsletters 29 Nov, gold and currency tables 16 Dec), so the guide stays paused. Gold card built from iSagha and left ready, but nothing published: cloud_browser_scheduler status showed no active lease, and the hard rule says never start the session. Separate finding for main: iSagha's own last-update line reads 19 Dec 2026 - 2:36 PM, so today's card would carry yesterday's timestamp",
+   "links": "card /downloads/gold-card-2026-12-20.png; caption scripts/feed/drafts/caption-gold-2026-12-20.md"
   }
  ]
 }
