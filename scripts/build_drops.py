@@ -104,16 +104,16 @@ def main():
         s = series.get(key) or []
         if len(s) < 2:
             continue
-        # last point is today; compare with the most recent earlier point
-        if s[-1][0] == today:
-            cur = s[-1][1]
-            prev = None
-            for d, p in reversed(s[:-1]):
-                prev = p
-                break
-        else:
-            cur = s[-1][1]
-            prev = s[-2][1]
+        # Only a price verified today can headline a "today" banner: a store that was not
+        # re-read keeps its older points, and comparing those would present an old drop as
+        # today's (main, 2026-12-20).
+        if s[-1][0] != today:
+            continue
+        cur = s[-1][1]
+        prev = None
+        for d, p in reversed(s[:-1]):
+            prev = p
+            break
         if not prev or not cur or cur >= prev:
             continue
         pct = round((prev - cur) / prev * 100, 1)

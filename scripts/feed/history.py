@@ -10,14 +10,23 @@ def get(path):
 today=(datetime.datetime.utcnow()+datetime.timedelta(hours=2)).strftime('%Y-%m-%d')
 idx,_=get('data/index.json')
 stores=[s['id'] if isinstance(s,dict) and 'id' in s else s for s in (idx.get('stores',idx) if isinstance(idx,dict) else idx)]
+# A price may only be stamped with today's date if that store's feed was actually
+# re-read today (its own "updated" is today). A store that could not be reached keeps
+# its items at their last-verified date: an old price shown as older is honest, an old
+# price stamped today is a claim we cannot support (main, 2026-12-20).
 cur={}
+stale=[]
 for s in stores:
     try: d,_=get(f'data/{s}.json')
     except Exception as e: print('skip',s,e); continue
+    if str(d.get('updated') or '')!=today:
+        stale.append((s,d.get('updated')))
+        continue
     for it in d.get('items',[]):
         pr=it.get('price')
         k=it.get('key') or ikey(it,s)
         if isinstance(pr,(int,float)) and k: cur[k]=pr
+if stale: print('not re-read today, dates left as they were:',stale)
 try: old,sha=get('data/history.json')
 except Exception: old,sha={"h":{}},None
 cut=(datetime.date.fromisoformat(today)-datetime.timedelta(days=30)).isoformat()

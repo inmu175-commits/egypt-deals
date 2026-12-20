@@ -229,3 +229,20 @@ Metro: https://www.www.metro-markets.com/promotions is the address the other lan
 www is deliberate). It prints no date and its price points have not moved since 15 December, so it
 can only ever be a one-off "current promotions" post labelled as Metro's own listing with the date
 it was checked, never a daily series.
+
+## Dates on prices: only a real read may claim today (main, 2026-12-20)
+
+A price may carry today's date only if that store's feed was actually re-read today
+(`data/<store>.json` has `updated` = today). A store that could not be reached keeps its
+items at their last-verified date.
+
+- `history.py` now reads each feed's own `updated` and skips stores that were not re-read
+  today, printing them as "not re-read today, dates left as they were". Before this, every
+  item in every feed was stamped with the run date, so a 7 December DeFacto price and a
+  30 November ScriptDollar price were being recorded as today's price.
+- `build_drops.py` now only headlines a drop whose last history point is today. Without it a
+  store that was not re-read would present an old drop as today's banner.
+- Corrected on 2026-12-20: Dream2000 (21 keys) back to 19 Dec, DeFacto (72 keys) and
+  ScriptDollar (5 keys) trimmed to their last real read (7 Dec and 30 Nov), 1036 false points
+  removed, 5 keys restored at their store's last-verified date.
+- An old price shown as old is honest. An old price stamped today is a claim we cannot support.
