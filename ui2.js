@@ -216,7 +216,7 @@ function discChips(){const c=document.getElementById('ctl');if(!c)return;let w=d
  if(!w){w=document.createElement('div');w.id='dch';c.after(w);w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.p!==undefined){MAXP=+b.dataset.p;const mp=document.getElementById('mp');if(mp)mp.value=MAXP||'';n=BATCH;draw();return}
   MIND=+b.dataset.m;n=BATCH;draw()})}
- const L=[0,20,30,50,70];const h=L.map(m=>`<button data-m="${m}" class="${MIND===m?'on':''}" aria-pressed="${MIND===m}">${m?(ar()?'خصم \u2066'+m+'%+\u2069':m+'%+ off'):(ar()?'كل الخصومات':'All discounts')}</button>`).join('');
+ const L=[0,20,30,50,70];const h=L.map(m=>`<button data-m="${m}" class="${MIND===m?'on':''}" aria-pressed="${MIND===m}">${m?(ar()?'نزل سعره \u2066'+m+'%+\u2069':m+'%+ off'):(ar()?'كل الخصومات':'All discounts')}</button>`).join('');
  const P=[0,250,500,1000,2000];const ph=P.map(p2=>`<button data-p="${p2}" class="${(MAXP||0)===p2?'on':''}" aria-pressed="${(MAXP||0)===p2}">${p2?(ar()?'تحت '+p2+' ج.م':'Under '+p2):(ar()?'أي سعر':'Any price')}</button>`).join('');
  const key=h+ph+LG;if(w.dataset.h!==key){w.dataset.h=key;w.innerHTML='<div class="drow">'+h+'</div><div class="drow">'+ph+'</div>'}}
 function alerts(){if(!ALL.length)return;const ids=[...DROPS].filter(i=>FAV.has(i));let b=document.getElementById('dab');

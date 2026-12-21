@@ -149,6 +149,7 @@ function build(d){const q='';const ix=d.ix,res=d.res;
   const ok=s.affiliate&&(s.id==='jumia'?/^https:\/\/jmia\.io\//.test(link):s.id==='amazon'?/[?&]tag=egyptdeals0be-21/.test(link):true);
   if(!C.some(c=>c.id===x.cat))x.cat='other';
   const ph=/media-placeholder/.test(x.img);out.push(Object.assign({},x,{store:s.id,aff:ok,ph:ph,img:ph?NOIMG:x.img}))})});
+ for(let i=out.length-1;i>=0;i--){if(out[i].price===null)out.splice(i,1)}
  out.forEach((x,i)=>{x.i=i});out.forEach(x=>{x._r=Math.random();x._b=Math.floor((x.disc||0)/10)});
  if(SEEN){out.forEach(x=>{if(!SEEN.includes(x.id))NEWIDS.add(x.id);const h=PH[x.id];if(x.price!==null&&h&&h<x.price===false&&h>x.price)DROPS.add(x.id)})}
  if(NEWIDS.size>out.length*0.6)NEWIDS.clear();
