@@ -25,6 +25,8 @@ for s in stores:
     for it in d.get('items',[]):
         pr=it.get('price')
         k=it.get('key') or ikey(it,s)
+        # an item is stamped today only if its price was actually read today (see `seen`)
+        if it.get('seen') != today: continue
         if isinstance(pr,(int,float)) and k: cur[k]=pr
 if stale: print('not re-read today, dates left as they were:',stale)
 try: old,sha=get('data/history.json')
