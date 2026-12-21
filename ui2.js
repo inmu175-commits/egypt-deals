@@ -118,7 +118,7 @@ function seenTxt(d){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));if(!
  const i=parseInt(m[2],10)-1, y=m[1], day=parseInt(m[3],10);
  return LG==='en'?('Price last checked: '+day+' '+enM[i]+' '+y):('آخر تأكيد للسعر: '+day+' '+arM[i]+' '+y)}
 function openSheet(id){const x=ALL.find(u=>u.id===id);if(!x)return;CUR=id;const s=S.find(u=>u.id===x.store)||{},aff=x.aff;
- const sv=x.was&&x.price!==null&&x.was>x.price?f(x.was-x.price)+' '+(x.cur||'ج.م'):'';
+ const sv=x.disc&&x.was&&x.price!==null&&x.was>x.price?f(x.was-x.price)+' '+(x.cur||'ج.م'):'';
  const sim=ALL.filter(u=>u.cat===x.cat&&u.id!==x.id&&u.img).slice(0,8);
  shc.innerHTML=`<div class="grab"></div><div class="sim"><img src="${esc(x.img)}" alt="">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<button class="hrt" data-a="fav" data-id="${esc(x.id)}" aria-label="fav">${FAV.has(x.id)?(window.IC?IC.heart:'♥'):(window.IC?IC.heartO:'♡')}</button></div>
  <div class="sb"><div class="cc">${esc(sname(s)||'')} · ${x.country?esc(x.country):(s.group==='global'?GLB+esc(t('cGl')):FLG+esc(t('cEg')))}</div><h2>${esc(title(x))}</h2>
