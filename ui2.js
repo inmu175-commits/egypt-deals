@@ -111,12 +111,18 @@ document.addEventListener('click',e=>{if(e.target.closest('#clrq')){inp.value=''
  if(e.target.closest('#clrf')){favOnly=false;coupView=false;store='all';cat='all';qs='';inp.value='';n=BATCH;draw()}});
 // sheet
 let CUR=null;
+// the date a price was last actually read, shown next to the price so a stale price reads as stale
+function seenTxt(d){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));if(!m)return '';
+ const arM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ const enM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const i=parseInt(m[2],10)-1, y=m[1], day=parseInt(m[3],10);
+ return LG==='en'?('Price last checked: '+day+' '+enM[i]+' '+y):('آخر تأكيد للسعر: '+day+' '+arM[i]+' '+y)}
 function openSheet(id){const x=ALL.find(u=>u.id===id);if(!x)return;CUR=id;const s=S.find(u=>u.id===x.store)||{},aff=x.aff;
  const sv=x.was&&x.price!==null&&x.was>x.price?f(x.was-x.price)+' '+(x.cur||'ج.م'):'';
  const sim=ALL.filter(u=>u.cat===x.cat&&u.id!==x.id&&u.img).slice(0,8);
  shc.innerHTML=`<div class="grab"></div><div class="sim"><img src="${esc(x.img)}" alt="">${x.disc?`<span class="rib">-${x.disc}%</span>`:''}<button class="hrt" data-a="fav" data-id="${esc(x.id)}" aria-label="fav">${FAV.has(x.id)?(window.IC?IC.heart:'♥'):(window.IC?IC.heartO:'♡')}</button></div>
  <div class="sb"><div class="cc">${esc(sname(s)||'')} · ${x.country?esc(x.country):(s.group==='global'?GLB+esc(t('cGl')):FLG+esc(t('cEg')))}</div><h2>${esc(title(x))}</h2>
- <div class="pr">${x.price===null?`<span>${t('see')}</span>`:`<span class="big">${f(x.price)} ${esc(x.cur||'ج.م')}</span>`}${x.was?`<s>${f(x.was)}</s>`:''}</div>${sv?`<div class="sv">${l('save')}${sv}</div>`:''}${x.exp?`<div class="exp">${t('ends')}${left(x.exp)}</div>`:''}
+ <div class="pr">${x.price===null?`<span>${t('see')}</span>`:`<span class="big">${f(x.price)} ${esc(x.cur||'ج.م')}</span>`}${x.was?`<s>${f(x.was)}</s>`:''}</div>${x.seen&&x.price!==null?`<div style="font-size:12px;color:#777;margin:-2px 0 6px">${seenTxt(x.seen)}</div>`:''}${sv?`<div class="sv">${l('save')}${sv}</div>`:''}${x.exp?`<div class="exp">${t('ends')}${left(x.exp)}</div>`:''}
  <a class="btn ${aff?'':'plain'}" href="${esc(x.link)}" target="_blank" rel="noopener sponsored">${t('open')}${esc(sname(s)||'')}</a><div class="nt">${aff?t('aff'):t('plain')}</div>
  <div class="sa"><button data-a="cmp" data-id="${esc(x.id)}" class="${CMP.has(x.id)?'on':''}">${CMP.has(x.id)?(LG==='en'?'In compare':'في المقارنة'):(LG==='en'?'Compare':'قارن')}</button><button data-a="shr" data-id="${esc(x.id)}" aria-label="share">${ic('share')}</button><button data-a="crd" data-id="${esc(x.id)}" aria-label="share card">${ic('card')}</button><button data-a="tr" data-id="${esc(x.id)}">${TR[x.id]?t('trOn'):t('tr')}</button><button data-a="rep" data-id="${esc(x.id)}" aria-label="report">${ic('rep')}</button></div></div>
  ${sim.length?`<div class="sec">${l('sim')}</div><div class="simr">${sim.map(u=>`<div data-sim="${esc(u.id)}"><img src="${esc(u.img)}" alt=""><b>${u.price!==null?f(u.price):''}</b></div>`).join('')}</div>`:''}`;
