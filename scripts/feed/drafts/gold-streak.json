@@ -1,6 +1,6 @@
 {
- "note": "days the iSagha page carried no same-day last-update line, newest last",
- "days": [
-  "2026-12-20"
- ]
+ "note": "days the iSagha page carried no same-day last-update line, newest last; cleared whenever the page carries a same-day line",
+ "days": [],
+ "last_same_day": "2026-12-21",
+ "last_same_day_line": "21 ديسمبر 2026 - 9:35 ص"
 }

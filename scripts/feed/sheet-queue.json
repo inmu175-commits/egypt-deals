@@ -397,6 +397,13 @@
    "status": "In progress",
    "notes": "portal still has no row for today, so the slot is the gold post only if the iSagha page carries a 21 December last-update line and the original Sam session is already open; handled by the 09:45 wake",
    "links": "scripts/feed/drafts/gold-daily.md"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Price slot 21 Dec: gold post qualified but no open Sam session",
+   "status": "Done",
+   "notes": "portal still has no row for today so the guide stays paused; iSagha carried a same-day last-update line (21 December 2026 - 9:35 AM), so the gold post qualified for the first time and the card was built and checked; nothing published because cloud_browser_scheduler status showed no active lease, and the hard rule forbids starting the session; streak of days without a same-day update cleared",
+   "links": "card /downloads/gold-card-2026-12-21.png"
   }
  ]
 }
