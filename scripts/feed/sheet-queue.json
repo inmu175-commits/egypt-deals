@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -376,6 +376,27 @@
    "status": "Done",
    "notes": "37 of 38 map entries applied in one push; 0 SKU mismatches, 0 unverified destinations, 0 shared links, 0 tracked links overwritten; the single skip is the deliberate twin jumia-86d1dd31ea whose link already sits on jumia-44149d22ed (SKU 133592469); raw went 38 -> 1 and tagged 476 -> 513 of 514, all 514 links unique; jumia-c62575cfc2 (SKU 134498401, the OUTDATED grey top) now carries https://jmia.io/bUmbMkB; ids, keys and history untouched",
    "links": "commit 3794f5f; map jforce-map-2026-12-20-b39b9371.json"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Daily feed refresh 21 Dec: Jumia, Noon, 2b, raya",
+   "status": "Done",
+   "notes": "Jumia 530 items (531 built, 1 held by the price-jump review), link coverage 513 of 530 tagged (97%), 17 plain awaiting a map, affiliate links 513 -> 513 lost 0; Noon 190 items; 2b 45 of 46 priced (one product page gave no price, its stored price kept), 4 out of stock; raya 26 of 26 priced, 5 out of stock; history rebuilt with only the stores actually re-read stamped today; index date 2026-12-21",
+   "links": "commits 1a76778 (jumia), 984e068 (noon), 839b1d9 (2b), 4249752 (raya), b6e7318 (history), ff04dbb (index), f0381bc (drops)"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "dream2000 refresh 21 Dec",
+   "status": "Blocked",
+   "notes": "second day running: dream2000.com.eg does not load through the browser (config-b proxy upstream timeout again; config-c refused the tunnel yesterday) and its .js endpoint answers 403 with a Cloudflare check from the server. Two configs tried on this site, so no more attempts. Its 21 items keep their 19 Dec prices and the feed date stays 2026-12-19",
+   "links": "no commit"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Price slot 21 Dec",
+   "status": "In progress",
+   "notes": "portal still has no row for today, so the slot is the gold post only if the iSagha page carries a 21 December last-update line and the original Sam session is already open; handled by the 09:45 wake",
+   "links": "scripts/feed/drafts/gold-daily.md"
   }
  ]
 }
