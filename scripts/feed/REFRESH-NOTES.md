@@ -246,3 +246,15 @@ items at their last-verified date.
   ScriptDollar (5 keys) trimmed to their last real read (7 Dec and 30 Nov), 1036 false points
   removed, 5 keys restored at their store's last-verified date.
 - An old price shown as old is honest. An old price stamped today is a claim we cannot support.
+
+## Dream2000: two days down, then off the page (main, 2026-12-21 06:12)
+
+- 20 and 21 December: dream2000.com.eg does not load through the browser (config-b proxy upstream
+  timeout both days, config-c refused the tunnel), and `/products/<handle>.js` answers 403 with a
+  Cloudflare "Verifying your connection" page from the server. Its 21 items kept their 19 December
+  prices with the feed date left at 2026-12-19, which is honest because the date shows.
+- **Do not try the site again from any config.** Two configs, two days, enough.
+- On the next run, if it is still down, take the store off the page instead of showing old prices:
+  remove its entry from `data/index.json` `stores` (that list is what the app renders), keep
+  `data/dream2000.json` and its history untouched so it can come back in one step, and report that
+  the store was taken down. Do not delete the feed file and do not touch its history.
