@@ -425,6 +425,27 @@
    "status": "Waiting on me",
    "notes": "jbuild keeps every item that already carries a jmia.io link and never re-reads its scrape row, so a tagged item's price stays at the day it was tagged while raw items refresh daily - which is why the drops banner only ever saw raw items. Dry run of scripts/feed/refresh_prices.py against today's scrape: 99 of 392 tracked items differ from today's page price (one more held as a >2x jump). Not applied: needs main's go-ahead because it moves about a quarter of the feed's prices at once",
    "links": "scripts/feed/refresh_prices.py"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Refreshed the price of every tracked Jumia item (jbuild never re-read them)",
+   "status": "Done",
+   "notes": "97 items updated from today's scrape, 3 held for review because the move was over 50% (Shoozy 950->276.25, an OUTDATED shirt 194.99->899, LC Waikiki vest 899->449); every item now carries `seen`, the date its price was last actually read (527 of 530), and history.py stamps today only for items whose seen is today",
+   "links": "commit debfabc; scripts/feed/refresh_prices.py; scripts/feed/price-review-2026-12-21.json"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Show the last-checked date of each price in the app",
+   "status": "In progress",
+   "notes": "ui2.js now prints 'آخر تأكيد للسعر: <date>' under the price in the product sheet (Arabic and English); deployed and present in the live file, but the running page in the test session still rendered the old sheet, most likely because index.html pins ui2.js?v=... - needs a version bump in index.html, which this lane must not edit",
+   "links": "commit 97c4212"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Argosta washer 8,999: guide and post stopped before publishing",
+   "status": "Done",
+   "notes": "product page confirmed 8,999.00 (was 13,499, 33%) but the same page says 'تم البيع بالكامل' twice and cannot deliver to the address shown, so a deal post would send visitors to a sold-out product; nothing published, main agreed to leave it until it is available again",
+   "links": "no commit"
   }
  ]
 }
