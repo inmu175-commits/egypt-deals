@@ -29,6 +29,15 @@ appears.
   changing the source and dropping the daily slot. Do not keep skipping quietly, and do not let this
   become a page that goes dark without anyone deciding it should.
 
+## The session is not our problem to solve (main, 2026-12-21 09:46)
+
+- One slot wake a day at 09:45. If `cloud_browser_scheduler status` shows no open lease, skip and
+  report. **Never poll the browser through the day to look for the session** — opening it repeatedly
+  strains Sam's account and usually finds nothing.
+- The session is an authorisation question between Hussein and main, not an operations problem for
+  this lane. When it is open, the slot publishes that same day; until then the card stays ready in
+  `scripts/feed/drafts/`.
+
 ## Build the card
 
     tools web_fetch --url 'https://market.isagha.com/prices' --json | jq -r '.[0].text' > /tmp/isagha.txt
