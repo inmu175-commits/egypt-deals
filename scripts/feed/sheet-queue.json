@@ -404,6 +404,27 @@
    "status": "Done",
    "notes": "portal still has no row for today so the guide stays paused; iSagha carried a same-day last-update line (21 December 2026 - 9:35 AM), so the gold post qualified for the first time and the card was built and checked; nothing published because cloud_browser_scheduler status showed no active lease, and the hard rule forbids starting the session; streak of days without a same-day update cleared",
    "links": "card /downloads/gold-card-2026-12-21.png"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Published 3 article guides (roto pens, A4 5-ream carton, Arion AR-606 iron)",
+   "status": "Done",
+   "notes": "prices re-verified on the product pages today before publishing: roto 72.00 (4 units left), A4 carton 949.75, A4 ream 204.75, Arion AR-606 1,499.00 - all unchanged from the read dates 17/18/19 Dec; each page carries its read date plus a line that it was checked again on 21 Dec; pages added to guides.html and sitemap.xml and verified live with the right titles and affiliate links",
+   "links": "commit aae49f6; roto-blue-pens.html, a4-paper-5-reams.html, arion-steam-iron.html"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Correct the Arion AR-606 price in the feed",
+   "status": "Done",
+   "notes": "the feed carried 1699 while the product page reads 1,499.00 with 1,859 struck (19%); corrected the feed item and today's history point to 1499 so the app matches the published guide",
+   "links": "commits b331e8b, 389f48e"
+  },
+  {
+   "date": "2026-12-21",
+   "request": "Found: tracked Jumia items never get a fresh price",
+   "status": "Waiting on me",
+   "notes": "jbuild keeps every item that already carries a jmia.io link and never re-reads its scrape row, so a tagged item's price stays at the day it was tagged while raw items refresh daily - which is why the drops banner only ever saw raw items. Dry run of scripts/feed/refresh_prices.py against today's scrape: 99 of 392 tracked items differ from today's page price (one more held as a >2x jump). Not applied: needs main's go-ahead because it moves about a quarter of the feed's prices at once",
+   "links": "scripts/feed/refresh_prices.py"
   }
  ]
 }
