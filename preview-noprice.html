@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>معاينة: شكل الشبكة لو رجّعنا المتاجر الأربعة | دليل العروض</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;max-width:760px;margin:auto;padding:12px;background:#f4f4f4;color:#1b1b1b}h1{color:#FF6A00;font-size:20px}p.n{font-size:13px;color:#555;background:#fff;padding:10px;border-radius:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#fff;border-radius:12px;overflow:hidden;position:relative}
+.im{position:relative;height:150px;background:#fff;display:flex;align-items:center;justify-content:center}.im img{max-width:100%;max-height:100%;object-fit:contain}
+.s{position:absolute;top:6px;right:6px;background:#222;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.b{padding:8px}.t{font-size:13px;line-height:1.4;height:38px;overflow:hidden}
+.pr{margin-top:6px;font-size:15px;color:#d84f00;font-weight:700}
+.na{margin-top:6px;font-size:12px;font-weight:700;color:#8a5a00;background:#fff3e0;border:1px solid #f0c88a;border-radius:8px;padding:4px 6px;display:inline-block}
+.rib{position:absolute;top:6px;left:6px;background:#e0335c;color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px}
+</style></head><body>
+<h1>معاينة: المتاجر الأربعة راجعة، والسعر الناقص له حالة واضحة</h1>
+<p class="n">دي معاينة بس، مش تغيير على التطبيق. نفس كروت التطبيق، لكن المتجر اللي منتجه بلا سعر بيظهر بشريط "السعر غير متاح حاليًا" بدل ما يتشال من الشبكة. المصدر: نفس ملفات الداتا الحقيقية.</p>
+<div class="g" id="g"></div>
+<script>
+const F=['jumia','amazon','noon','aliexpress'];
+const NAME={jumia:'جوميا مصر',amazon:'أمازون مصر',noon:'نون',aliexpress:'علي إكسبريس'};
+const f=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+(async()=>{
+ const out=[];
+ for(const s of F){try{const d=await (await fetch('data/'+s+'.json?cb='+Date.now())).json();
+  (d.items||[]).forEach(x=>{x.store=s;out.push(x)})}catch(e){}}
+ const priced=out.filter(x=>x.price!=null&&x.img).sort((a,b)=>(b.drop||0)-(a.drop||0));
+ const noprice=out.filter(x=>x.price==null&&x.img);
+ const pick=[...priced.slice(0,2),...noprice.slice(0,2)];
+ document.getElementById('g').innerHTML=pick.map(x=>`<div class="card">
+  <div class="im"><img src="${x.img}" alt=""><span class="s">${NAME[x.store]}</span>${x.drop?`<span class="rib">-${x.drop}%</span>`:''}</div>
+  <div class="b"><div class="t">${(x.title||'').slice(0,70)}</div>
+  ${x.price!=null?`<div class="pr">${f(x.price)} ج.م</div>`:`<div class="na">السعر غير متاح حاليًا</div>`}</div></div>`).join('');
+})();
+</script></body></html>
