@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -446,6 +446,27 @@
    "status": "Done",
    "notes": "product page confirmed 8,999.00 (was 13,499, 33%) but the same page says 'تم البيع بالكامل' twice and cannot deliver to the address shown, so a deal post would send visitors to a sold-out product; nothing published, main agreed to leave it until it is available again",
    "links": "no commit"
+  },
+  {
+   "date": "2026-12-22",
+   "request": "Daily feed refresh 22 Dec: Jumia, Noon, 2b, raya + tracked-price refresh",
+   "status": "Done",
+   "notes": "Jumia 566 items (567 built, 1 held by the price-jump review), affiliate links 513 -> 513 lost 0; Noon 194; 2b 44 of 46 priced (2 pages gave no price, stored prices kept), 3 out of stock; raya 26 of 26 priced, 5 out of stock; refresh_prices updated 11 tracked prices and held 4 as >50% moves, seen=today on 560 items; history rebuilt; index date 2026-12-22; drops.json now carries real measured drops (was empty while tracked prices were frozen)",
+   "links": "commits 6eac86d, da74693, c48410e, 21a0c34, a0ff660, 685bf8e, d7da491, 49fa0b6"
+  },
+  {
+   "date": "2026-12-22",
+   "request": "dream2000 taken off the page",
+   "status": "Done",
+   "notes": "third day unreachable and main's 2026-12-21 rule says take it off rather than show 19 December prices; removed from data/index.json stores, data/dream2000.json and its history untouched so it returns in one step; no attempt was made to open the site",
+   "links": "commit d7da491"
+  },
+  {
+   "date": "2026-12-22",
+   "request": "Grid: no more products without a price",
+   "status": "Done",
+   "notes": "two app-level filters failed (skipping by store index emptied the grid both times, reverted immediately and verified each time); the working fix is data-side: amazon, temu, aliexpress and alibaba left data/index.json stores so the app never shows a card without a price; verified in a fresh browser session - 0 cards say 'السعر على الموقع', store row shows only the six priced stores, and discount badges appear only from our own measured drops",
+   "links": "commits 2918b52 (revert), c61320b (index)"
   }
  ]
 }
