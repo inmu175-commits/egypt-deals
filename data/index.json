@@ -49,6 +49,15 @@
    "file": "data/jumia.json"
   },
   {
+   "id": "amazon",
+   "name": "أمازون مصر",
+   "group": "local",
+   "affiliate": true,
+   "note": "رابط عمولة (tag)",
+   "file": "data/amazon.json",
+   "browse_only": true
+  },
+  {
    "id": "noon",
    "name": "نون",
    "group": "egypt",
@@ -57,12 +66,39 @@
    "file": "data/noon.json"
   },
   {
+   "id": "temu",
+   "name": "تيمو",
+   "group": "global",
+   "affiliate": false,
+   "note": "رابط عادي، بدون عمولة",
+   "file": "data/temu.json",
+   "browse_only": true
+  },
+  {
+   "id": "aliexpress",
+   "name": "علي إكسبريس",
+   "group": "global",
+   "affiliate": true,
+   "note": "رابط عمولة",
+   "file": "data/aliexpress.json",
+   "browse_only": true
+  },
+  {
    "id": "2b",
    "name": "2B",
    "group": "egypt",
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/2b.json"
+  },
+  {
+   "id": "alibaba",
+   "name": "علي بابا",
+   "group": "global",
+   "affiliate": true,
+   "note": "رابط عمولة",
+   "file": "data/alibaba.json",
+   "browse_only": true
   },
   {
    "id": "raya",
