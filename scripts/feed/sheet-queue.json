@@ -474,6 +474,13 @@
    "status": "Done",
    "notes": "amazon, temu, aliexpress and alibaba are back in data/index.json; a product without a price now reads 'السعر غير متاح حاليًا' instead of 'السعر على الموقع'; verified in a fresh browser session: the first grid page is 48 priced cards with no browse-store card among them, and selecting a store shows its cards with the label; the earlier Amazon-first ordering was a stale cache in the test session, not the app; no last-recorded price exists for these stores because their prices were never read (scraping them is forbidden), so the label is the whole truth",
    "links": "commits d5b3871 (index), 3acabda, f125140"
+  },
+  {
+   "date": "2026-12-22",
+   "request": "Price slot 22 Dec: gold post qualified, no open Sam session",
+   "status": "Done",
+   "notes": "portal root: no daily price newsletter for 22 Dec (still stuck at 29 Nov); its gold table moved from 16 to 21 Dec, so the portal is updating gold only; iSagha carried a same-day last-update line (22 December 2026 - 9:35 AM) so the gold post qualified and the card was built and checked; nothing published because no lease was open and the session is never started by this lane",
+   "links": "card /downloads/gold-card-2026-12-22.png; caption scripts/feed/drafts/caption-gold-2026-12-22.md"
   }
  ]
 }
