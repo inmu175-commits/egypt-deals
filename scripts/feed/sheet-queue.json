@@ -481,6 +481,13 @@
    "status": "Done",
    "notes": "portal root: no daily price newsletter for 22 Dec (still stuck at 29 Nov); its gold table moved from 16 to 21 Dec, so the portal is updating gold only; iSagha carried a same-day last-update line (22 December 2026 - 9:35 AM) so the gold post qualified and the card was built and checked; nothing published because no lease was open and the session is never started by this lane",
    "links": "card /downloads/gold-card-2026-12-22.png; caption scripts/feed/drafts/caption-gold-2026-12-22.md"
+  },
+  {
+   "date": "2026-12-22",
+   "request": "Applied the 22 December JForce map to the Jumia feed",
+   "status": "Done",
+   "notes": "52 of 53 map entries applied in one push, matched on SKU; the single skip is the deliberate twin jumia-86d1dd31ea whose link already sits on jumia-44149d22ed; 0 SKU mismatches, 0 unverified destinations, 0 shared links, 0 tracked links overwritten; live public feed read back: 566 items, tagged 513 -> 565, raw 53 -> 1 (the twin), all 566 links unique; jumia-34e1d1c721 (SKU 135260989) now carries https://jmia.io/li4tTeF",
+   "links": "commit 1c1c75a; map jforce-map-2026-12-22-d796765b.json"
   }
  ]
 }
