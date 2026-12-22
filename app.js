@@ -83,7 +83,7 @@ if(coupView){chips($('st'),[{id:'cp',name:t('coup')},{id:'back',name:t('all')}],
  const cs=C.filter(c=>inS.some(x=>x.cat===c.id));
  chips($('ct'),[{id:'all',name:t('allc')}].concat(cs.map(c=>({id:c.id,name:cname(c)}))),cat,id=>{cat=id;n=BATCH;draw()});
  const cur=S.find(s=>s.id===store);
- let L=inS.filter(x=>(cat==='all'||x.cat===cat)&&(!qs||NZ(x.title+' '+x.tar+' '+x.ten).includes(NZ(qs)))&&(!MAXP||x.price===null||x.price<=MAXP)&&(!MIND||(x.disc||0)>=MIND));
+ let L=inS.filter(x=>(store!=='all'||x.price!==null)&&(cat==='all'||x.cat===cat)&&(!qs||NZ(x.title+' '+x.tar+' '+x.ten).includes(NZ(qs)))&&(!MAXP||x.price===null||x.price<=MAXP)&&(!MIND||(x.disc||0)>=MIND));
  L.sort((a,b)=>(a.price===null)-(b.price===null)||(SORT==='l'?a.price-b.price:SORT==='h'?b.price-a.price:SORT==='n'?(a.i-b.i):((b._b||0)-(a._b||0))||((a._r||0)-(b._r||0))));
  const _c=(LG==='ar'?L.length+' عرض':L.length+' offers');
  $('lab').textContent=t('nc')+' · '+_c+(cur&&LG==='ar'?' · '+cur.note:'');
