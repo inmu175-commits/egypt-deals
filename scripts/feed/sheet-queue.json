@@ -467,6 +467,13 @@
    "status": "Done",
    "notes": "two app-level filters failed (skipping by store index emptied the grid both times, reverted immediately and verified each time); the working fix is data-side: amazon, temu, aliexpress and alibaba left data/index.json stores so the app never shows a card without a price; verified in a fresh browser session - 0 cards say 'السعر على الموقع', store row shows only the six priced stores, and discount badges appear only from our own measured drops",
    "links": "commits 2918b52 (revert), c61320b (index)"
+  },
+  {
+   "date": "2026-12-22",
+   "request": "Four browse stores back with the not-available price state",
+   "status": "Done",
+   "notes": "amazon, temu, aliexpress and alibaba are back in data/index.json; a product without a price now reads 'السعر غير متاح حاليًا' instead of 'السعر على الموقع'; verified in a fresh browser session: the first grid page is 48 priced cards with no browse-store card among them, and selecting a store shows its cards with the label; the earlier Amazon-first ordering was a stale cache in the test session, not the app; no last-recorded price exists for these stores because their prices were never read (scraping them is forbidden), so the label is the whole truth",
+   "links": "commits d5b3871 (index), 3acabda, f125140"
   }
  ]
 }
