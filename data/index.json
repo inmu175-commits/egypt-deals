@@ -49,16 +49,6 @@
    "file": "data/jumia.json"
   },
   {
-   "id": "amazon",
-   "name": "أمازون مصر",
-   "group": "egypt",
-   "affiliate": true,
-   "note": "روابط أفلييت",
-   "file": "data/amazon.json",
-   "browse_only": true,
-   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
-  },
-  {
    "id": "noon",
    "name": "نون",
    "group": "egypt",
@@ -67,43 +57,12 @@
    "file": "data/noon.json"
   },
   {
-   "id": "temu",
-   "name": "تيمو",
-   "group": "global",
-   "affiliate": false,
-   "note": "رابط عادي، بدون عمولة",
-   "file": "data/temu.json",
-   "hidden": true,
-   "browse_only": true,
-   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
-  },
-  {
-   "id": "aliexpress",
-   "name": "علي إكسبرس",
-   "group": "global",
-   "affiliate": true,
-   "note": "رابط عمولة عبر Admitad",
-   "file": "data/aliexpress.json",
-   "browse_only": true,
-   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
-  },
-  {
    "id": "2b",
    "name": "2B",
    "group": "egypt",
    "affiliate": false,
    "note": "رابط عادي، بدون عمولة",
    "file": "data/2b.json"
-  },
-  {
-   "id": "alibaba",
-   "name": "علي بابا",
-   "group": "global",
-   "affiliate": true,
-   "note": "رابط عمولة عبر Admitad",
-   "file": "data/alibaba.json",
-   "browse_only": true,
-   "browse_note": "بدون سعر: المتجر مش متاح للسحب دلوقتي، الرابط شغال والعمولة بتتحسب"
   },
   {
    "id": "raya",
