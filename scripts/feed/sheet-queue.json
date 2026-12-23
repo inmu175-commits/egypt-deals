@@ -495,6 +495,13 @@
    "status": "Done",
    "notes": "Jumia 594 items (595 built, 1 held by the price-jump review), link coverage 565 tagged (95%), 29 plain awaiting a map, affiliate links 565 -> 565 lost 0; Noon 195; 2b 44 of 46 priced (2 pages gave no price), 3 out of stock; raya 26 of 26 priced, 6 out of stock; refresh_prices changed 24 tracked prices and held 3 as >50% moves, seen=today on 576 items; history 1259 keys; index date 2026-12-23; drops 15 items, all paying",
    "links": "commits c8c8a32, 523bea8, d439cc3, 892cd09, 1d31382, a63f164, 6a01a8d, 286c9fb"
+  },
+  {
+   "date": "2026-12-23",
+   "request": "Applied the 23 December JForce map to the Jumia feed",
+   "status": "Done",
+   "notes": "28 of 29 map entries applied in one push, matched on SKU; the single skip is the deliberate twin jumia-86d1dd31ea whose link already sits on jumia-44149d22ed; 0 SKU mismatches, 0 unverified destinations, 0 shared links, 0 tracked links overwritten; public feed read back: 594 items, tagged 565 -> 593, raw 29 -> 1 (the twin), all 594 links unique",
+   "links": "commit 6f2ea6a; map jforce-map-2026-12-23-f804d365.json"
   }
  ]
 }
