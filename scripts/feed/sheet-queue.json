@@ -502,6 +502,13 @@
    "status": "Done",
    "notes": "28 of 29 map entries applied in one push, matched on SKU; the single skip is the deliberate twin jumia-86d1dd31ea whose link already sits on jumia-44149d22ed; 0 SKU mismatches, 0 unverified destinations, 0 shared links, 0 tracked links overwritten; public feed read back: 594 items, tagged 565 -> 593, raw 29 -> 1 (the twin), all 594 links unique",
    "links": "commit 6f2ea6a; map jforce-map-2026-12-23-f804d365.json"
+  },
+  {
+   "date": "2026-12-23",
+   "request": "Price slot 23 Dec: gold post qualified, no open Sam session",
+   "status": "Done",
+   "notes": "portal: no daily price newsletter for 23 Dec (still 29 Nov); its gold table moved again, now 22 Dec, so the portal keeps updating gold only; iSagha carried a same-day line (23 December 2026 - 9:49 AM) so the gold post qualified and the card was built and checked; nothing published: the only live lease belonged to another lane (config-b, wuzzuf sweep) and this lane never starts a session",
+   "links": "card /downloads/gold-card-2026-12-23.png; caption scripts/feed/drafts/caption-gold-2026-12-23.md"
   }
  ]
 }
