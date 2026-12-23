@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-23",
- "checked_at": "2026-12-23 06:08",
- "count": 15,
- "paying": 15,
+ "checked_at": "2026-12-23 08:32",
+ "count": 16,
+ "paying": 16,
  "paying_only": true,
  "min_pct": 5.0,
  "drops": [
@@ -19,7 +19,7 @@
    "link": "https://jmia.io/RajHBQJ",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "7749925595",
@@ -34,7 +34,7 @@
    "link": "https://jmia.io/ZqqJAS8",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "02512c5d42",
@@ -49,7 +49,7 @@
    "link": "https://jmia.io/RRlxjyj",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "a75dd7b88f",
@@ -64,7 +64,7 @@
    "link": "https://jmia.io/nQFst3u",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "4038786ba3",
@@ -79,7 +79,7 @@
    "link": "https://jmia.io/CExOdZ4",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "894f6425d8",
@@ -94,7 +94,7 @@
    "link": "https://jmia.io/ODwrixd",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "efbc636dd8",
@@ -109,7 +109,7 @@
    "link": "https://jmia.io/ndMcKmg",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "c95d4b22f0",
@@ -124,7 +124,7 @@
    "link": "https://jmia.io/Ab9f4YS",
    "cat": "sports",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "d1e31dfc3f",
@@ -139,7 +139,7 @@
    "link": "https://jmia.io/on7wboy",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "48db630f4c",
@@ -154,7 +154,7 @@
    "link": "https://jmia.io/twuQCIk",
    "cat": "other",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "5b0fad2ff1",
@@ -169,7 +169,7 @@
    "link": "https://jmia.io/wQ9e0Ef",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "b6fb618015",
@@ -184,7 +184,7 @@
    "link": "https://jmia.io/ineeZsn",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "c47d73240f",
@@ -199,7 +199,7 @@
    "link": "https://jmia.io/MvVir3F",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "aa056e6544",
@@ -214,7 +214,7 @@
    "link": "https://jmia.io/TdXShNe",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
   },
   {
    "key": "14f787229b",
@@ -229,7 +229,22 @@
    "link": "https://jmia.io/pMWs0Gk",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-23 06:08"
+   "checked_at": "2026-12-23 08:32"
+  },
+  {
+   "key": "e36ee43d57",
+   "store": "jumia",
+   "id": "jumia-e36ee43d57",
+   "title": "L3T حامل موبايل للسيارة L-905D، يثبت في فتحة التكييف، دوران 360 درجة، ذراع قابل للتعديل، تثبيت قوي ومضاد للانزلاق، سهل الاستخدام بيد واحدة، أسود",
+   "price": 180.49,
+   "was": 189.99,
+   "pct": 5.0,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/81/3354531/1.jpg?0629",
+   "link": "https://jmia.io/nK2Zcgl",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2026-12-23 08:32"
   }
  ]
 }
