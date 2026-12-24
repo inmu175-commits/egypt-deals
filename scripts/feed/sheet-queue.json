@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-24T10:02:07+02:00",
+  "updated": "2026-12-24T10:16:16+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-24",
+      "request": "Price slot 24 Dec: gold post published on دليل العروض",
+      "status": "Done",
+      "notes": "portal still no daily newsletter after 29 Nov; iSagha carried a same-day line (24 ديسمبر 2026 - 9:42 ص) so the post qualified. Published from the saved Sam session by acquiring config-h once (main's clarification: acquiring reaches the already-open session, it is not a new sign-in). Page دليل العروض, audience Public, Add AI label ON (page shows 'AI content'), card gold-card-2026-12-24.png + caption, first comment with the iSagha source. Post id 122116479201562037, Thu Dec 24 10:13am. No checkpoint, no warning. Switched back to Sam Carter and released.",
+      "links": "https://www.facebook.com/61596861137025/posts/122116479201562037; card /downloads/gold-card-2026-12-24.png; caption scripts/feed/drafts/caption-gold-2026-12-24.md"
+    },
     {
       "date": "2026-12-24",
       "request": "Price slot 24 Dec: gold post qualified, no open Sam session",
