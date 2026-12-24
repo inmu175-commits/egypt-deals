@@ -37,3 +37,9 @@ Card: /downloads/baraka-talabat-2026-12-24.png (script scripts/feed/drafts/card-
 
 شروط العرض الرسمية من بنك البركة: https://www.albaraka.com.eg/personal/all-cards-offer/talabat/
 راجعها قبل الطلب، لأن البنك ممكن يعدّل الشروط أو يوقف العرض.
+
+## Attempt rule (main, 2026-12-24 10:27)
+
+Publish at 11:15 on 25 December. One attempt per day: if it fails, do not retry the same day; report
+the failure and take the next day's attempt at the same time. Fallback days 26, 27, 28, 29 December
+before the 31 December expiry. Every attempt gets reported, success or failure.
