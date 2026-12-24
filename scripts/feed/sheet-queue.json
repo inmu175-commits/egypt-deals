@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -509,6 +509,13 @@
    "status": "Done",
    "notes": "portal: no daily price newsletter for 23 Dec (still 29 Nov); its gold table moved again, now 22 Dec, so the portal keeps updating gold only; iSagha carried a same-day line (23 December 2026 - 9:49 AM) so the gold post qualified and the card was built and checked; nothing published: the only live lease belonged to another lane (config-b, wuzzuf sweep) and this lane never starts a session",
    "links": "card /downloads/gold-card-2026-12-23.png; caption scripts/feed/drafts/caption-gold-2026-12-23.md"
+  },
+  {
+   "date": "2026-12-24",
+   "request": "Daily feed refresh 24 Dec: Jumia, Noon, 2b, raya + tracked-price refresh",
+   "status": "Done",
+   "notes": "Jumia 623 items (624 built, 1 held by the price-jump review), coverage 593 tagged (95%), 30 plain awaiting a map, affiliate 593 -> 593 lost 0; Noon 201; 2b 44 of 46 priced, 3 out of stock; raya 26 of 26, 5 out of stock; refresh_prices changed 32 tracked prices and held 3 as >50% moves, seen=today on 588; history 1292 keys; index 2026-12-24; drops 6 items, all paying",
+   "links": "commits 41d7045, 3fb0ccf, a61b2f1, 120c16d, d3b5f9c, 6cfc18d, c27e4b6, b7f01c7, 1892c6a"
   }
  ]
 }
