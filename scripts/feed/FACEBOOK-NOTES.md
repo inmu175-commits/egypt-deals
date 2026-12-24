@@ -22,3 +22,25 @@ is always cheaper than a checkpoint on Sam's account.
 - AI label ON on every post. Links and the affiliate disclosure go in the first comment.
 - Before releasing the lease, switch the browser back to Sam Carter's profile and say so.
 - Report the page name and avatar the composer showed, plus the post URL.
+
+## Amendments from main, 2026-12-24 10:16 (after the first gold post in 19 days)
+
+1. **Composer rule, not a preference.** Every post publishes from the Page's own composer
+   (facebook.com while acting as the Page -> "What's on your mind?" -> Create post dialog).
+   Never Business Suite: its composer has no "Add AI label" switch, so a post from there goes out
+   without the label. The Page composer's dialog does have the switch, and it must be ON.
+2. **Evidence rule.** The screenshot in the report must show the FEED with the post and its
+   "AI content" label, not only the post dialog with the first comment. The label has to be visible
+   in the picture, not just asserted in the text.
+3. **Source rule.** agriprice.gov.eg has published no daily price newsletter since 29 Nov, so the
+   daily price post runs on iSagha alone. If the portal comes back, report it to main at once:
+   two sources means the numbers can be compared.
+
+## Publishing route that worked (2026-12-24 10:13)
+
+Acquire config-h once (this reaches the already-open saved session; it is not a new sign-in and
+main confirmed it is allowed). Switch into the Page from the Page profile's Switch dialog. Open the
+home feed's "What's on your mind, <Page>?" -> Create post dialog. Fill the text with
+`form-input --mode keystrokes` (value mode types the text twice on this editor), attach the image
+through the "Add photos or videos" -> Open picker (the staged session file is listed there), turn
+Add AI label ON, Post. Then comment from the post page, switch back to Sam Carter, release.
