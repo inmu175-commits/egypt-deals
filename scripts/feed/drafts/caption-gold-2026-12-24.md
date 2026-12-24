@@ -1,8 +1,8 @@
 # Caption: الذهب النهاردة — 24 December 2026 (PUBLISHED 10:13)
 
 Prepared 2026-12-24 10:02, PUBLISHED 10:13 from the saved Sam session (config-h acquired once). Source qualified (iSagha last update 24 ديسمبر 2026 - 9:42 ص, same-day line). Post id 122116479201562037, AI label ON, first comment with the source.
-but `cloud_browser_scheduler status` returned no active lease at all (active:false, count:0), so there was
-no Sam session to publish from. Slot skipped, card left ready at /downloads/gold-card-2026-12-24.png.
+First read of the lease state showed no active lease; main clarified that acquiring config-h reaches the already-open
+saved session (not a new sign-in), so the slot was published from that session after one acquire.
 
 ## Caption
 
