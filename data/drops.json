@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-24",
- "checked_at": "2026-12-24 06:31",
+ "checked_at": "2026-12-24 08:35",
  "count": 6,
  "paying": 6,
  "paying_only": true,
@@ -19,7 +19,7 @@
    "link": "https://jmia.io/JCMtLpM",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-24 06:31"
+   "checked_at": "2026-12-24 08:35"
   },
   {
    "key": "3176dcc4e3",
@@ -34,7 +34,7 @@
    "link": "https://jmia.io/LiYvWN3",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-24 06:31"
+   "checked_at": "2026-12-24 08:35"
   },
   {
    "key": "3aa4d16c27",
@@ -49,7 +49,7 @@
    "link": "https://jmia.io/OqL0N28",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-24 06:31"
+   "checked_at": "2026-12-24 08:35"
   },
   {
    "key": "54da707da6",
@@ -64,7 +64,7 @@
    "link": "https://jmia.io/LMuYlll",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-24 06:31"
+   "checked_at": "2026-12-24 08:35"
   },
   {
    "key": "268eb7eca1",
@@ -79,7 +79,7 @@
    "link": "https://jmia.io/UmoqUrJ",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-24 06:31"
+   "checked_at": "2026-12-24 08:35"
   },
   {
    "key": "c1e40daf46",
@@ -94,7 +94,7 @@
    "link": "https://jmia.io/Z3tGy4Z",
    "cat": "kids",
    "pays": true,
-   "checked_at": "2026-12-24 06:31"
+   "checked_at": "2026-12-24 08:35"
   }
  ]
 }
