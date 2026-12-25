@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-24T10:16:16+02:00",
+  "updated": "2026-12-25T06:22:14+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-25",
+      "request": "Daily feed refresh 25 Dec: Jumia, Noon, 2b, raya + tracked-price refresh",
+      "status": "Done",
+      "notes": "Jumia 637 items (652 built, 14 held by the price-jump review, 1 dropped), coverage 622 tagged of 637, affiliate 622 -> 622 lost 0; Noon 205; 2b 46 items, 44 priced, 2 miss, 3 out of stock; raya 26 of 26, 7 out of stock; refresh_prices applied to the tracked items with 4 moves over 50% held for review; history 1310 keys; index 2026-12-25; drops 9 items, all paying. school-supplies returned 0 on the first pass and 40 on the office-school-supplies retry; tablet-accessories stays dropped per main's 11 Dec decision.",
+      "links": "commits 9ccacce, 6adf474, 4905637, 95ea33a, 9eab5ff, f7723aa, 487cf27"
+    },
     {
       "date": "2026-12-24",
       "request": "Price slot 24 Dec: gold post published on دليل العروض",
