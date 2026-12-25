@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-25",
- "checked_at": "2026-12-25 06:21",
+ "checked_at": "2026-12-25 08:30",
  "count": 9,
  "paying": 9,
  "paying_only": true,
@@ -19,7 +19,7 @@
    "link": "https://jmia.io/zkTPAev",
    "cat": "fashion",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "34cb4f8bb9",
@@ -34,7 +34,7 @@
    "link": "https://jmia.io/WFBHW4X",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "04f32cdad0",
@@ -49,7 +49,7 @@
    "link": "https://jmia.io/G2aQlHQ",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "3fce337b25",
@@ -64,7 +64,7 @@
    "link": "https://jmia.io/hVtwXEI",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "0bf2daf2af",
@@ -79,7 +79,7 @@
    "link": "https://jmia.io/kcst6YI",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "c1e1caa8bc",
@@ -94,7 +94,7 @@
    "link": "https://jmia.io/OCajISj",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "9d89d38981",
@@ -109,7 +109,7 @@
    "link": "https://jmia.io/jwMAZnc",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "70522b9c33",
@@ -124,7 +124,7 @@
    "link": "https://jmia.io/anNsR4q",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   },
   {
    "key": "5db0060a96",
@@ -139,7 +139,7 @@
    "link": "https://jmia.io/9n9TuLx",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-25 06:21"
+   "checked_at": "2026-12-25 08:30"
   }
  ]
 }
