@@ -80,3 +80,8 @@ on 18 Dec: no missing glyphs, no clipping.
 4. Rebuild the card after any change, look at it again, then post.
 5. Publish only from config-h with the original Sam session already open. AI label ON, links in the
    first comment, one attempt, stop at the first checkpoint, switch back to Sam Carter after.
+
+## Scheduling (main, 2026-12-25 06:22)
+
+Postponed to next week. A weekly round-up published on Sunday would describe a week that has already
+ended, which makes it worthless as a post. No slot is booked for it yet; main will set one.

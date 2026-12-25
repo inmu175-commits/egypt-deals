@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-25T06:22:14+02:00",
+  "updated": "2026-12-25T06:22:44+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-25",
+      "request": "Posting plan 25-26 Dec: one post a day",
+      "status": "Done",
+      "notes": "main's decision: 25 Dec keeps the gold slot at 09:45 only; the Al Baraka/Talabat offer moved to 26 Dec 11:15 (offer runs to 31 Dec); the weekly strongest-offers post postponed to next week because a Sunday edition would describe a finished week. The offer wake was retimed to 2026-12-26T11:15.",
+      "links": "wakeschedule-01MAKJJ8YY7M2XNDZ2PXXBEP84"
+    },
     {
       "date": "2026-12-25",
       "request": "Daily feed refresh 25 Dec: Jumia, Noon, 2b, raya + tracked-price refresh",
