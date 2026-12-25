@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-25T06:22:44+02:00",
+  "updated": "2026-12-25T06:23:02+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-25",
+      "request": "Posting plan 26 Dec: offer post only, gold skips the day",
+      "status": "Done",
+      "notes": "main's decision 06:22: 26 Dec carries only the Al Baraka/Talabat offer post at 11:15 because the offer expires 31 Dec while the gold series can miss a day; the gold wake for today was updated to schedule the next gold slot on 27 Dec 09:45 instead of the 26th, so the one-post-a-day rule holds.",
+      "links": "wakeschedule-01MAKH5ASFDXWCW03HMADY9YSX; wakeschedule-01MAKJJ8YY7M2XNDZ2PXXBEP84"
+    },
     {
       "date": "2026-12-25",
       "request": "Posting plan 25-26 Dec: one post a day",
