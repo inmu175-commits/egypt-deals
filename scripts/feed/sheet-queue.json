@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-26T06:52:51+02:00",
+  "updated": "2026-12-26T11:25:58+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-26",
+      "request": "Price slot 26 Dec: Al Baraka/Talabat offer post published",
+      "status": "Done",
+      "notes": "terms re-verified on the bank page on the day (20%, code MASTERCARD, max 60 EGP, once per month per card, groceries+food, no min spend, eligible card types, Apple/Samsung Pay excluded, valid till 31 Dec 2026) — unchanged. Published from the Page's own composer (AI label ON, audience Public), card + caption, first comment with the bank's official link, no affiliate link. Post id 122117111175562037, 11:24 EET. No checkpoint, no warning. Switched back to Sam Carter and released.",
+      "links": "https://www.facebook.com/61596861137025/posts/122117111175562037; card /downloads/baraka-talabat-2026-12-24.png; caption scripts/feed/drafts/offer-baraka-talabat-2026-12.md"
+    },
     {
       "date": "2026-12-26",
       "request": "JForce map 26 Dec merged: 18 links applied, 19 raw -> 1",

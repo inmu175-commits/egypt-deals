@@ -1,4 +1,4 @@
-# Post: عرض البركة على طلبات (bank offer, not affiliate) — ready to publish
+# Post: عرض البركة على طلبات (bank offer, not affiliate) — PUBLISHED 2026-12-26 11:24
 
 Verified 2026-12-24 10:25 against the bank's own page
 https://www.albaraka.com.eg/personal/all-cards-offer/talabat/ :
@@ -43,3 +43,9 @@ Card: /downloads/baraka-talabat-2026-12-24.png (script scripts/feed/drafts/card-
 Publish at 11:15 on 25 December. One attempt per day: if it fails, do not retry the same day; report
 the failure and take the next day's attempt at the same time. Fallback days 26, 27, 28, 29 December
 before the 31 December expiry. Every attempt gets reported, success or failure.
+
+## Published
+
+2026-12-26 11:24 EET, post id 122117111175562037,
+https://www.facebook.com/61596861137025/posts/122117111175562037 — terms re-checked on the bank page the same
+morning and unchanged; AI label ON, first comment carries the bank's official link.
