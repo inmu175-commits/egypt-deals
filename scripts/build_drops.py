@@ -63,10 +63,12 @@ def main():
     min_pct = MIN_PCT
     max_items = MAX_ITEMS
     force_paying = False
+    explicit_min = False
     args = sys.argv[1:]
     for i, a in enumerate(args):
         if a == "--min-pct" and i + 1 < len(args):
             min_pct = float(args[i + 1])
+            explicit_min = True
         if a == "--max" and i + 1 < len(args):
             max_items = int(args[i + 1])
         if a == "--paying-only":
@@ -98,6 +100,22 @@ def main():
                 continue
             if key and it.get("price") is not None:
                 items[key] = (store, it)
+
+    # main, 2026-12-26: 5% is the rule. Only when it leaves fewer than three cards does the floor
+    # drop to 3% for that day, so the banner never shows a single card. A fallback, not a new floor.
+    if not explicit_min and min_pct == MIN_PCT:
+        rough = 0
+        for _k in items:
+            _s = series.get(_k) or []
+            if len(_s) < 2 or _s[-1][0] != today:
+                continue
+            _cur = _s[-1][1]
+            _prev = _s[-2][1]
+            if _prev and _cur and _cur < _prev and round((_prev - _cur) / _prev * 100, 1) >= MIN_PCT:
+                rough += 1
+        if rough < 3:
+            min_pct = 3.0
+            print("floor lowered to 3%%: fewer than 3 cards at %s%%" % _num(MIN_PCT))
 
     drops = []
     for key, (store, it) in items.items():
