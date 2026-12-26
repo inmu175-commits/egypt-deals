@@ -258,3 +258,18 @@ items at their last-verified date.
   remove its entry from `data/index.json` `stores` (that list is what the app renders), keep
   `data/dream2000.json` and its history untouched so it can come back in one step, and report that
   the store was taken down. Do not delete the feed file and do not touch its history.
+
+## apply_maps.py: the word `dry` goes FIRST
+
+`python3 scripts/feed/apply_maps.py dry /downloads/jforce-map-*.json` — if the map path comes before
+`dry`, the script reads the second argument as another map file and the run is a REAL merge. That
+happened on 2026-12-26 (18 links went in without a dry pass; the result was verified on the public
+feed afterwards, but the dry step was skipped by my own mistake).
+
+## Coverage numbers: say which kind of gap it is
+
+"zero tags lost" and "nothing waiting for a merge" are different claims. On 2026-12-26 the feed had
+19 untagged items and the tagged count had not dropped, so no tag was lost — but 18 of those items
+were waiting for a map that had never been delivered (no map file on 25 Dec, and 8 of the 9 "reused"
+SKUs appeared in no earlier map this lane received). Report the two separately: tags lost, and items
+waiting for a map.
