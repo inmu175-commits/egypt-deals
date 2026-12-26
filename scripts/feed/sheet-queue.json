@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-26T06:32:08+02:00",
+  "updated": "2026-12-26T06:52:51+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-26",
+      "request": "JForce map 26 Dec merged: 18 links applied, 19 raw -> 1",
+      "status": "Done",
+      "notes": "every one of the 19 untagged items was in the map with a matching SKU (0 mismatches). 18 applied, 1 skipped as duplicate: jumia-86d1dd31ea (sku 133592469) is the twin of jumia-44149d22ed which has held jmia.io/bkNMaRk since 14 Dec, so the same product+link is already tagged. tagged 622 -> 640 of 641, raw 19 -> 1, all 640 links unique. Root cause: no map file was delivered on 25 Dec (maps on disk: 20, 22, 23, 24, then 26) and today's arrived 06:50, after the 06:00 run; 8 of the 9 'reused' SKUs appear in no earlier map this lane ever received.",
+      "links": "commit ff2deaa; map /downloads/jforce-map-2026-12-26-142b4bfd.json"
+    },
     {
       "date": "2026-12-26",
       "request": "Drops floor rule + jscrape school-supplies auto retry",
