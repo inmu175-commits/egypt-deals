@@ -273,3 +273,10 @@ feed afterwards, but the dry step was skipped by my own mistake).
 were waiting for a map that had never been delivered (no map file on 25 Dec, and 8 of the 9 "reused"
 SKUs appeared in no earlier map this lane received). Report the two separately: tags lost, and items
 waiting for a map.
+
+## A day without a map is reported, not assumed empty (main, 2026-12-26 06:53)
+
+Run `python3 scripts/feed/map_watch.py` at the end of every daily run and put its line in the report.
+If it says NONE, say so to main in the run report: on 2026-12-25 a map was delivered to main and never
+forwarded, and the lane read the silence as "nothing to link", which cost 18 products a day of earning.
+Report coverage in two numbers every time: tags lost, and items waiting for a map.
