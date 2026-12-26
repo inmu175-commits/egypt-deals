@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-26T06:30:03+02:00",
+  "updated": "2026-12-26T06:32:08+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-26",
+      "request": "Drops floor rule + jscrape school-supplies auto retry",
+      "status": "Done",
+      "notes": "main's decisions: the 5% floor stays the rule and only when it leaves fewer than 3 cards does it drop to 3% for that day (build_drops.py now does this itself and prints the fallback); jscrape.py retries school-supplies on /ar/office-school-supplies/ automatically and prints a line when the fallback runs, so a site-wide change shows up in the log. Answer on coverage: 19 untagged items today, all seen 2026-12-26, and the tagged count is unchanged at 622, so no tag was lost; the 4 extra untagged are new products from today's scrape.",
+      "links": "commit 4eb20b9"
+    },
     {
       "date": "2026-12-26",
       "request": "Daily feed refresh 26 Dec: Jumia, Noon, 2b, raya + tracked-price refresh",
