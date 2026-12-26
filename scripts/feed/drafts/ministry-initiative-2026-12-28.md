@@ -1,0 +1,56 @@
+# Post: مبادرة خفض الأسعار — 28 December 2026 (scheduled)
+
+main's brief 2026-12-26 09:18: card of the 10 key items with the ministry price against the market
+price, caption carrying the outlets and three caveats. Verify the prices again from the source on the
+day of publishing.
+
+## Verification done 2026-12-26 09:19 EET
+
+- 600 outlets (up from 400) and prices fixed until the end of Ramadan: the ministry's own statement,
+  https://www.msit.gov.eg/?p=7683 (13 Dec 2026), and two independent outlets (elbalad 7228196 of 22 Dec,
+  almasryalyoum 4438273 of 14 Dec).
+- The 30-item list: read in full on both outlet pages; every figure main sent matches, item by item
+  (sugar 25, rice 25, flour 20, oil 700 ml 50, pasta 350 g 9, sauce 300 g 14, tea 40 g 5, cheese 80 g 5 /
+  125 g 7 / 250 g 14, halva 40 g 4, jam 300 g 20, milk 1 L 44, milk powder 100 g 25).
+- Market prices for 26 Dec 2026: almasryalyoum 4448620 (sugar 34.26/kg, rice 35.12/kg, flour 28.45/kg,
+  sunflower oil 112.37/L) and elbalad 7231117 (25 Dec averages: sugar 35.23, rice 35.18, flour 28.25,
+  pasta 30.05/kg, tea 240.46/kg).
+- Only the three per-kg staples carry a market figure on the card, because the published market average
+  is per kilo and the other items are sold in small packs; converting them would be my arithmetic, not a
+  published price, so those rows say «مفيش» and the footnote explains it.
+- Address lists held here date from Sep-Nov 2026, when the initiative had 284 then 400 outlets. At 600,
+  roughly 200 outlets are not in those lists. Said plainly in the caption.
+
+## Re-check before publishing (28 Dec)
+
+Fetch msit.gov.eg/?p=7683 and the price list again. If the outlet count, the fixed-until date or any
+price changed, rebuild the card from scripts/feed/drafts/card-ministry-2026-12-28.py with the new
+figures; if the initiative has ended, do not publish and tell main.
+
+## Caption
+
+🇪🇬 مبادرة خفض الأسعار: ٦٠٠ منفذ و٣٠ سلعة
+
+وزارة التموين زوّدت منافذ مبادرة خفض الأسعار لـ٦٠٠ منفذ على مستوى الجمهورية، والأسعار مثبتة لحد نهاية رمضان.
+
+أهم الأرقام في الكارت:
+سكر معبأ ١ كجم: ٢٥ جنيه في المبادرة، والسوق ٣٤.٢٦
+أرز معبأ ١ كجم: ٢٥ جنيه، والسوق ٣٥.١٢
+دقيق معبأ ١ كجم: ٢٠ جنيه، والسوق ٢٨.٤٥
+والباقي في الكارت بأسعار المبادرة: زيت خليط ٧٠٠ مل ٥٠، مكرونة ٣٥٠ جم ٩، صلصة ٣٠٠ جم ١٤، شاي ٤٠ جم ٥، جبنة ٢٥٠ جم ١٤، مربى ٣٠٠ جم ٢٠، لبن ١ لتر ٤٤.
+
+تلات حاجات لازم تعرفها قبل ما تروح:
+١. الأسعار دي قايمة الوزارة المعلنة، مش قراءة من رف. السعر النهائي عند المنفذ.
+٢. قوايم العناوين اللي عندنا من سبتمبر-نوفمبر، وقت ما كانوا ٢٨٤ وبعدين ٤٠٠ منفذ. العدد بقى ٦٠٠، يعني حوالي ٢٠٠ منفذ مش موجودين في القوايم دي.
+٣. ابحث بالحي أو المركز، مش بالشارع.
+
+منافذ الشرقية اللي عندنا: الزقازيق، منيا القمح، بلبيس، أبو كبير (قبالة مجلس المدينة)، الإبراهيمية، ديرب نجم، ههيا، مشتول السوق، أبو حماد.
+
+المصادر في أول كومنت.
+
+## First comment
+
+بيان وزارة التموين عن ٦٠٠ منفذ: https://www.msit.gov.eg/?p=7683
+قايمة الـ٣٠ سلعة المنشورة ١٤ ديسمبر ٢٠٢٦: https://www.almasryalyoum.com/news/details/4438273
+متوسطات السوق المنشورة ٢٦ ديسمبر ٢٠٢٦: https://www.almasryalyoum.com/news/details/4448620
+مفيش لينك أفلييت في البوست ده.
