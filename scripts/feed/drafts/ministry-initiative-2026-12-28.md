@@ -15,9 +15,12 @@ day of publishing.
 - Market prices for 26 Dec 2026: almasryalyoum 4448620 (sugar 34.26/kg, rice 35.12/kg, flour 28.45/kg,
   sunflower oil 112.37/L) and elbalad 7231117 (25 Dec averages: sugar 35.23, rice 35.18, flour 28.25,
   pasta 30.05/kg, tea 240.46/kg).
-- Only the three per-kg staples carry a market figure on the card, because the published market average
-  is per kilo and the other items are sold in small packs; converting them would be my arithmetic, not a
-  published price, so those rows say «مفيش» and the footnote explains it.
+- Only the three per-kg staples carry a market figure, because the published market average is per kilo
+  and the other items are sold in small packs; converting them would be my arithmetic, not a published
+  price. main's fix (2026-12-26 09:21): the card is two sections instead of one table with gaps —
+  «اللي نقدر نقارنه» (sugar, rice, flour: ministry price, market price, the gap) and «باقي السلع بأسعار
+  المبادرة» (the other seven at the ministry price only, no market column, no «مفيش»). The gap is simple
+  subtraction of two published figures: 9.26, 10.12, 8.45.
 - Address lists held here date from Sep-Nov 2026, when the initiative had 284 then 400 outlets. At 600,
   roughly 200 outlets are not in those lists. Said plainly in the caption.
 
