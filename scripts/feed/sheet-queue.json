@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-27T06:23:30+02:00",
+  "updated": "2026-12-27T06:39:22+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-27",
+      "request": "JForce map 2026-12-27 applied to the jumia feed",
+      "status": "Done",
+      "notes": "Map had 11 product links (7 new today, 4 reused from 11 Dec). Applied 10, all four tablet SKUs included (134043894 Ii1YmhV, 133616723 SrUYsZI, 133601449 wkyA3Jk, 133525578 Th15E4f). One skipped as unverified: Canon GI-490 ink bottle (ccf365df4b) has no numeric SKU, the link resolves to an adjust redirect with seller code mpg24170 and no SKU to match, so it stays on its plain jumia link. Tagged 640 -> 650 of 651, raw 11 -> 1. No duplicate links, ids or keys. dry run first.",
+      "links": "commit ad85d4a; map /downloads/jforce-map-2026-12-27-54720907.json"
+    },
     {
       "date": "2026-12-27",
       "request": "Daily feed run 27 Dec (jumia, noon, raya, 2b) + history + index + drops",
