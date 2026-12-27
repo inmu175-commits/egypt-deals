@@ -1,5 +1,7 @@
 # Post: مبادرة خفض الأسعار — 28 December 2026 (scheduled)
 
+main 2026-12-27 07:49: no «النهاردة» on a 24 Dec figure that publishes on 28 Dec, and the brand line must be a full line.
+
 main's brief 2026-12-26 09:18: card of the 10 key items with the ministry price against the market
 price, caption carrying the outlets and three caveats. Verify the prices again from the source on the
 day of publishing.
@@ -49,7 +51,7 @@ the new figures; if the initiative has ended, do not publish and tell main.
 
 ## Caption
 
-🇪🇬 مبادرة خفض الأسعار: ٤٠٠ منفذ فاتح النهاردة، و٦٠٠ مستهدف قبل رمضان
+🇪🇬 مبادرة خفض الأسعار: ٤٠٠ منفذ فاتح، و٦٠٠ مستهدف قبل رمضان
 
 مدير مديرية تموين القليوبية قال في مداخلة على DMC يوم ٢٤ ديسمبر إن المبادرة بدأت بـ٢٨٤ منفذ على مستوى الجمهورية، وبقت دلوقتي ٤٠٠ منفذ، والمستهدف ٦٠٠ قبل رمضان. الـ٣٠ سلعة بخصم بين ٢٠٪ و٢٥٪، والأسعار مثبتة لحد نهاية رمضان.
 

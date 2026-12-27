@@ -17,7 +17,7 @@ published figures, nothing else.
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = '/tmp/ministry-2026-12-28.png'
-W, H = 1080, 1460
+W, H = 1080, 1470
 BAND = (17, 24, 39)
 INK = (24, 24, 32)
 ACC = (11, 92, 173)
@@ -44,7 +44,7 @@ img = Image.new('RGB', (W, H), (255, 255, 255))
 d = ImageDraw.Draw(img)
 d.rectangle([0, 0, W, 372], fill=BAND)
 d.text((W - 48, 34), 'مبادرة خفض الأسعار', font=f_t, fill=(255, 255, 255), anchor='ra')
-d.text((W - 48, 112), '٤٠٠ منفذ فاتح النهاردة، و٦٠٠ مستهدف قبل رمضان', font=f_s, fill=(255, 255, 255), anchor='ra')
+d.text((W - 48, 112), '٤٠٠ منفذ فاتح، و٦٠٠ مستهدف قبل رمضان', font=f_s, fill=(255, 255, 255), anchor='ra')
 d.text((W - 48, 174), '٣٠ سلعة بخصم بين ٢٠٪ و٢٥٪، والأسعار مثبتة لآخر رمضان', font=f_s, fill=(210, 215, 225), anchor='ra')
 d.text((W - 48, 232), 'معارض «أهلًا رمضان» بخصم لحد ٣٠٪', font=f_s, fill=(210, 215, 225), anchor='ra')
 d.text((W - 48, 292), 'وأسواق اليوم الواحد بتتوسع على مستوى الجمهورية', font=f_s, fill=(210, 215, 225), anchor='ra')
@@ -84,9 +84,9 @@ for i in range(0, len(rest), 2):
         d.text((x0 + 22, y + 22), mp, font=f_val, fill=ACC, anchor='la')
     y += 90
 
-d.text((W - 48, H - 150), 'سعر المبادرة: قائمة وزارة التموين المنشورة ١٤ ديسمبر ٢٠٢٦، ٣٠ سلعة', font=f_foot, fill=MUT, anchor='ra')
-d.text((W - 48, H - 118), 'سعر السوق: متوسط تجزئة منشور ليوم ٢٦ ديسمبر ٢٠٢٦، والفرق بين الرقمين', font=f_foot, fill=MUT, anchor='ra')
-d.text((W - 48, H - 84), 'عدد المنافذ: تصريح مديرية تموين القليوبية ٢٤ ديسمبر ٢٠٢٦', font=f_foot, fill=INK, anchor='ra')
-d.text((W - 48, H - 50), 'دليل العروض', font=f_s, fill=INK, anchor='ra')
+d.text((W - 48, H - 168), 'سعر المبادرة: قائمة وزارة التموين المنشورة ١٤ ديسمبر ٢٠٢٦، ٣٠ سلعة', font=f_foot, fill=MUT, anchor='ra')
+d.text((W - 48, H - 136), 'سعر السوق: متوسط تجزئة منشور ليوم ٢٦ ديسمبر ٢٠٢٦، والفرق بين الرقمين', font=f_foot, fill=MUT, anchor='ra')
+d.text((W - 48, H - 104), 'عدد المنافذ: تصريح مديرية تموين القليوبية ٢٤ ديسمبر ٢٠٢٦', font=f_foot, fill=INK, anchor='ra')
+d.text((W - 48, H - 66), 'دليل العروض، والمصادر في أول كومنت', font=f_s, fill=INK, anchor='ra')
 img.save(OUT)
 print('saved', OUT, img.size, 'compare', len(compare), 'rest', len(rest))
