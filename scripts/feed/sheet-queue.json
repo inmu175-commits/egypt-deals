@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-26T11:25:58+02:00",
+  "updated": "2026-12-27T06:23:30+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-27",
+      "request": "Daily feed run 27 Dec (jumia, noon, raya, 2b) + history + index + drops",
+      "status": "Done",
+      "notes": "jumia 651 items (641 -> 651), 640 linked jmia.io (98%), 11 plain new; affiliate lost 0. noon 210 (206 -> 210). 14 jumia price jumps >2x held in review-jumia.json, 3 moves >50% held by refresh_prices. raya 26/26 read, 7 out of stock. 2b 21 of 46 read then 429 throttle: the other 25 keep their 26 Dec price and date, and 23 false today-points the first merge wrote were removed from history. tablet-accessories returned 0 again; the one alternative route (search تابلت) worked, 30 rows, so the category stays. school-supplies needed the office-school-supplies retry again (0 then 30). history 1331 keys. index updated 2026-12-27. drops 5 paying at the 5% floor, no fallback needed. No JForce map received today.",
+      "links": "jumia 1ad2007; noon e0d9609; refresh_prices d9cc270; history 61b279f; raya 0577ba7; 2b c85888f; history fix 4c3a226; index+drops 9f953c6"
+    },
     {
       "date": "2026-12-26",
       "request": "Price slot 26 Dec: Al Baraka/Talabat offer post published",
