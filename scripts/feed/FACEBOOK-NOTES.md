@@ -60,3 +60,11 @@ The method that works for a long multi-line comment:
    submitting. Anything left over from a test (or a doubled paste) is removed by placing the caret at
    the end and pressing Backspace with the real key-press tool — synthetic Backspace is ignored.
 3. Submit with the "Post comment" button, never with Enter.
+
+## Two checks before the last click (main, 2026-12-28 08:21)
+
+1. Comment order. Facebook shows the newest comment first, so posting "comment 1" then "comment 2"
+   leaves them reading source-first. Check the order the reader sees before the last click, and post
+   the one that should appear on top last.
+2. AI-label evidence. The post modal does not show the label. A post may only be reported as labelled
+   from a FEED screenshot where "AI content" is visible next to the post.
