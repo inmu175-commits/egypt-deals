@@ -125,6 +125,16 @@ for it in items:
     it['affiliate_source'] = 'map-' + os.path.basename(files[-1]).split('-')[2]
     applied.append((it['key'], item_sku, lk))
 
+# main, 2026-12-28: three tablet links sat idle for 16 days because their items had dropped out of the
+# feed on 12 Dec and came back only on 28 Dec. The apply step could only ever act on items present that
+# day, and nothing said so. Report every map entry whose item is not in the feed, with its sku and link,
+# so a link waiting on an absent item is visible the same day instead of being re-carried in silence.
+feedkeys = {i.get('key') for i in items}
+not_in_feed = [(k, (v or {}).get('sku'), (v or {}).get('link')) for k, v in pl.items()
+               if k.split('-', 1)[-1] not in feedkeys]
+for k, s, lk in not_in_feed:
+    print('  item not in feed:', k, s, lk)
+
 after_raw = sum(1 for i in items if 'jmia.io' not in i.get('link', ''))
 ids = [i['id'] for i in items]; keys = [i['key'] for i in items]; links = [i['link'] for i in items]
 assert len(ids) == len(set(ids)), 'dup ids'
@@ -132,7 +142,7 @@ assert len(keys) == len(set(keys)), 'dup keys'
 assert len(links) == len(set(links)), 'dup links'
 json.dump(CACHE, open(CACHE_PATH, 'w', encoding='utf-8'))
 print('maps:', ', '.join(os.path.basename(f) for f in files))
-print('applied', len(applied), '| skips', skips)
+print('applied', len(applied), '| skips', skips, '| map entries whose item is absent:', len(not_in_feed))
 print('raw before', before_raw, '-> after', after_raw, '| items', len(items),
       '| tagged', len(items) - after_raw)
 if applied[:3]:

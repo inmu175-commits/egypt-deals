@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-28T06:28:40+02:00",
+  "updated": "2026-12-28T07:02:04+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-28",
+      "request": "JForce map 2026-12-28 applied; why four links were carried",
+      "status": "Done",
+      "notes": "Map had 11 entries (6 new today, 4 reused older, 1 Canon entry now carrying a plain jumia link). Applied 9: the three tablets 133958087 (jp394wD), 133654314 (aGr2A1h), 134172386 (c86LgmE) all went in. Two left plain: Canon GI-490 (no numeric SKU, main decided it stays plain) and the Yasmina twin 8ccddc40f4, whose map link is already carried by the other record for the same SKU 135497830 (dup-SKU guard flags the pair as different offers, left alone). Tagged 650 -> 659 of 661, raw 11 -> 2, no duplicate links. CAUSE of the 16-day carry: the three tablet items were in the feed on 10-11 Dec, left it on 12 Dec and came back only on 28 Dec, so their map entries had no item to attach to; apply_maps could only act on items present that day and reported only totals, so nobody saw the waiting links. Fix: apply_maps now prints every map entry whose item is absent from the feed, with sku and link, every run.",
+      "links": "commit 8cd2ce7; map /downloads/jforce-map-2026-12-28-f1683bbe.json"
+    },
     {
       "date": "2026-12-28",
       "request": "Daily feed run 28 Dec (jumia, noon, raya, 2b) + history + index + drops",
