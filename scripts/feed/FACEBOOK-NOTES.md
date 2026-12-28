@@ -44,3 +44,19 @@ home feed's "What's on your mind, <Page>?" -> Create post dialog. Fill the text 
 `form-input --mode keystrokes` (value mode types the text twice on this editor), attach the image
 through the "Add photos or videos" -> Open picker (the staged session file is listed there), turn
 Add AI label ON, Post. Then comment from the post page, switch back to Sam Carter, release.
+
+## Comment box: Enter sends, Shift+Enter breaks (main, 2026-12-28)
+
+The comment box submits on Enter. Typing a multi-line comment in chunks therefore posts each chunk as
+its own comment — that happened on 28 Dec (about 20 fragment comments under the Carrefour post). The
+post was deleted and republished, which was correct for a page with no followers, but from now on:
+a broken comment is deleted on its own, the post stays.
+
+The method that works for a long multi-line comment:
+1. Open the post, click the comment box, and dispatch a paste event with the whole text as
+   `text/plain` (the editor keeps the line breaks; `execCommand('insertText')` and
+   `insertLineBreak` both collapse or ignore breaks there).
+2. Read `innerText` back and compare the non-empty lines against the source, line by line, before
+   submitting. Anything left over from a test (or a doubled paste) is removed by placing the caret at
+   the end and pressing Backspace with the real key-press tool — synthetic Backspace is ignored.
+3. Submit with the "Post comment" button, never with Enter.

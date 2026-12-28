@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-28T07:02:04+02:00",
+  "updated": "2026-12-28T08:21:38+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-28",
+      "request": "Carrefour fresh offer: site page + Facebook post with the two comments",
+      "status": "Done",
+      "notes": "Site: new page carrefour-fresh-28-31-dec.html (no prices, source line, linked from guides.html and sitemap.xml). Facebook: post published with the approved priced caption, the card image and AI label ON, Public. First attempt put the long price comment out in about 20 fragments because Enter submits in the comment box; the post was deleted and republished cleanly, then both comments went up correctly via a single paste plus a line-by-line check (53 lines, zero diffs) and the Post comment button. Post https://www.facebook.com/61596861137025/posts/122117636127562037 . Session switched back to Sam Carter before the lease was released.",
+      "links": "site commit f512487; post https://www.facebook.com/61596861137025/posts/122117636127562037"
+    },
     {
       "date": "2026-12-28",
       "request": "JForce map 2026-12-28 applied; why four links were carried",
