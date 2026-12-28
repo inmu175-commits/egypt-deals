@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-27T06:39:22+02:00",
+  "updated": "2026-12-28T06:28:40+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-28",
+      "request": "Daily feed run 28 Dec (jumia, noon, raya, 2b) + history + index + drops",
+      "status": "Done",
+      "notes": "jumia 661 (651 -> 661), 650 linked jmia.io (98%), 11 plain (10 new + the Canon GI-490 that stays unverified); affiliate lost 0. noon 212 (210 -> 212). 14 jumia jumps >2x held in review; refresh_prices changed 19 prices and held 4 moves >50%. raya 26/26 read, 7 out of stock. 2b 44 of 46 read, 0 throttled, 3 out of stock; the res file was checked as today's before merging (yesterday a stale /tmp file nearly stamped old prices as today). history 1338 keys. index 2026-12-28. drops 17 paying at the 5% floor. school-supplies and tablet-accessories both returned rows first pass today. No JForce map received.",
+      "links": "jumia fbd7b69; noon d7d5961; refresh_prices 873e6d4; raya 99af326; 2b a3a9ec3; history 941d4b3 + 7a99ab8; index+drops 383f4f7"
+    },
     {
       "date": "2026-12-27",
       "request": "JForce map 2026-12-27 applied to the jumia feed",
