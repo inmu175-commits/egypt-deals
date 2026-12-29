@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-29",
- "checked_at": "2026-12-29 06:37",
+ "checked_at": "2026-12-29 15:57",
  "count": 4,
  "paying": 4,
  "paying_only": true,
@@ -19,7 +19,7 @@
    "link": "https://jmia.io/gGwjAkS",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-29 06:37"
+   "checked_at": "2026-12-29 15:57"
   },
   {
    "key": "560d28400b",
@@ -34,7 +34,7 @@
    "link": "https://jmia.io/M2VxtNu",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-29 06:37"
+   "checked_at": "2026-12-29 15:57"
   },
   {
    "key": "51a3c83b2b",
@@ -49,7 +49,7 @@
    "link": "https://jmia.io/rBZwST1",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-29 06:37"
+   "checked_at": "2026-12-29 15:57"
   },
   {
    "key": "ddea079e48",
@@ -64,7 +64,7 @@
    "link": "https://jmia.io/rU8KyhU",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-29 06:37"
+   "checked_at": "2026-12-29 15:57"
   }
  ]
 }
