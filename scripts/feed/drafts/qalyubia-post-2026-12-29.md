@@ -1,6 +1,7 @@
 # Post: القليوبية 18 منفذًا لمبادرة تخفيض الأسعار — 29 Dec 2026, 10:00
 
 main's copy of 2026-12-29 07:44, published as sent. Card: scripts/feed/drafts/card-qalyubia-2026-12-29.py.
+Card carries one unit line under the header block - «الأسعار بالجنيه المصري» - added on main's 07:47 note, once only.
 
 ## Verification 2026-12-29 07:45 EET
 

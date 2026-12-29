@@ -7,7 +7,7 @@ Youm7 7671288 (28 Dec, prices and the 18 addresses), ElBalad 7233874 (27 Dec, 16
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = '/tmp/qalyubia-2026-12-29.png'
-W, H = 1080, 1270
+W, H = 1080, 1320
 BAND = (17, 24, 39)
 INK = (24, 24, 32)
 ACC = (11, 92, 173)
@@ -36,7 +36,8 @@ d.text((W - 48, 164), '16 مجمع استهلاكي وشركة مشاركة، و
 d.text((W - 48, 214), 'مستمرة 6 شهور لحد نهاية مارس 2027، يعني جواها رمضان', font=f_s, fill=(214, 226, 240), anchor='ra')
 d.text((W - 48, 262), 'وعلى مستوى الجمهورية: 400 منفذ مفتوح، والمستهدف 600', font=f_s, fill=(255, 255, 255), anchor='ra')
 
-y = 344
+d.text((W - 50, 330), 'الأسعار بالجنيه المصري', font=f_s, fill=MUT, anchor='ra')
+y = 396
 for name, items in groups:
     d.text((W - 50, y), name, font=f_sec, fill=ACC, anchor='ra')
     y += 46
