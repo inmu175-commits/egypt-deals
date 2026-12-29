@@ -1,11 +1,18 @@
 {
-  "updated": "2026-12-29T06:37:26+02:00",
+  "updated": "2026-12-29T06:50:14+02:00",
   "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
   "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
   "tab": "Requests Log",
   "owner": "deals-feed-agent",
   "project": "Egypt Deals Guide",
   "rows": [
+    {
+      "date": "2026-12-29",
+      "request": "JForce map 2026-12-29 applied; Canon GI-490 and the Yasmina twin settled",
+      "status": "Done",
+      "notes": "Map had 16 entries (15 new, 1 reused). Applied 15: tagged 659 -> 674 of 675, raw 16 -> 1, no duplicate links, dry run first. The single skip is the Yasmina second listing (8ccddc40f4): the map re-carried the same JgaPVaW link that jumia-2765602ea9 already carries, so jmia.io has not issued a second link for SKU 135497830; it stays plain and the reason is recorded on the item. Canon GI-490 (ccf365df4b) was NOT deleted by anyone: it carries a plain link, so the build keeps it only while it is in that day's scrape, and today it fell out of the top-30 discount rows. Its Jumia page is alive at 600 EGP from 700 with 2 units left.",
+      "links": "commit 6f19818; map /downloads/jforce-map-2026-12-29-4c382b87.json; note commit 8e9a191"
+    },
     {
       "date": "2026-12-29",
       "request": "Daily feed run 29 Dec (jumia, noon, raya, 2b) + history + index + drops",
