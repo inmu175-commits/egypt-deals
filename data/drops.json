@@ -1,1 +1,40 @@
-{"updated":"2026-12-30","checked_at":"2026-12-29 23:21","count":4,"paying":4,"paying_only":true,"min_pct":5.0,"drops":[{"key":"a69092714b","store":"jumia","id":"jumia-a69092714b","title":"حامل جوال مكتبي قابل للطي حامل هاتف ذكي دوار 360 درجة قاعدة موبايل معدنية قابلة للتعديل ستاند هاتف للمكتب والمنزل - حامل تليفون ديسكتوب - حامل مكتب - هولدر تليفون","price":49.9,"was":69.0,"pct":27.7,"cur":"ج.م","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/03/3316431/1.jpg?7769","link":"https://jmia.io/gGwjAkS","cat":"electronics","pays":true,"checked_at":"2026-12-29 23:21"},{"key":"560d28400b","store":"jumia","id":"jumia-560d28400b","title":"شاحن GaN فائق السرعة 120 واط PD QC30 شاحن قوي بتقنية GaN مع كابل سريع 4 في 1 ومحول شحن سريع متعدد الأجهزة - شاحن نينجا","price":249.0,"was":293.18,"pct":15.1,"cur":"ج.م","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/63/6110431/1.jpg?7483","link":"https://jmia.io/M2VxtNu","cat":"electronics","pays":true,"checked_at":"2026-12-29 23:21"},{"key":"51a3c83b2b","store":"jumia","id":"jumia-51a3c83b2b","title":"حامل البث المباشر للهاتف، ضوء تعبئة مكتبي، مقياس حرار سيلفي دوين للتصوير، حامل ثلاثي أرضي تلسكوبي","price":124.62,"was":132.66,"pct":6.1,"cur":"ج.م","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/13/4049331/1.jpg?6155","link":"https://jmia.io/rBZwST1","cat":"electronics","pays":true,"checked_at":"2026-12-29 23:21"},{"key":"ddea079e48","store":"jumia","id":"jumia-ddea079e48","title":"جهاز استقبال بلوتوث للسيارة وشاحن سريع - جودة صوت بدون فقدان، محول مشغل MP3 متعدد الوظائف مع شحن فائق السرعة","price":229.0,"was":243.54,"pct":6.0,"cur":"ج.م","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/19/6049331/1.jpg?0699","link":"https://jmia.io/rU8KyhU","cat":"electronics","pays":true,"checked_at":"2026-12-29 23:21"}]}
+{
+ "updated": "2026-12-30",
+ "checked_at": "2026-12-30 15:33",
+ "count": 2,
+ "paying": 2,
+ "paying_only": false,
+ "min_pct": 3.0,
+ "drops": [
+  {
+   "key": "4d3179d852",
+   "store": "jumia",
+   "id": "jumia-4d3179d852",
+   "title": "Frida كار بابلى 300 مللى",
+   "price": 57.0,
+   "was": 62.75,
+   "pct": 9.2,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/47/556422/1.jpg?1103",
+   "link": "https://jmia.io/43emeub",
+   "cat": "home",
+   "pays": true,
+   "checked_at": "2026-12-30 15:33"
+  },
+  {
+   "key": "f5404be890",
+   "store": "jumia",
+   "id": "jumia-f5404be890",
+   "title": "Fresh غلاية كهربائية زجاجية فريش - 1.7 لتر - شفافة وسوداء 2200 واطEGK-17000",
+   "price": 709.0,
+   "was": 739.0,
+   "pct": 4.1,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/44/7023031/1.jpg?0061",
+   "link": "https://jmia.io/i708856",
+   "cat": "home",
+   "pays": true,
+   "checked_at": "2026-12-30 15:33"
+  }
+ ]
+}
