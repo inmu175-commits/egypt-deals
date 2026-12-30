@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:17:00+02:00",
+ "updated": "2026-12-30T06:22:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -649,6 +649,13 @@
    "status": "Done",
    "notes": "post published from the Page composer at 10:12 EET with the Add AI label switch ON (feed shows AI content); caption 41 lines pasted once and verified 0 diffs; card 1080x1320 with the single unit line; source line posted as the first comment in one paste, order checked (single comment, box empty after); session returned to Sam Carter and released; article page live with the 18 addresses verbatim, 200 OK, linked from guides.html and sitemap.xml",
    "links": "https://www.facebook.com/61596861137025/posts/122117947857562037 ; https://inmu175-commits.github.io/egypt-deals/qalyubia-outlets-2026-12-29.html ; commit fd5adad"
+  },
+  {
+   "date": "2026-12-30",
+   "request": "Daily feed refresh 30 Dec: Jumia, Noon, 2b, raya + tracked-price refresh",
+   "status": "Done",
+   "notes": "jumia 690 items (674 affiliate 97.7%, 16 plain, 14 held by the price-jump review); noon 225 items, all read today; refresh_prices 9 changed, 2 held as >50% moves, seen=today on 323; raya 26 of 26 priced (7 out of stock); 2b 39 of 46 updated, 7 pages returned no price, 3 out of stock; history 1379 keys, 613 stamped 2026-12-30; index 2026-12-30; drops 4, all paying; Carrefour site still down (cert for fastq.mafretail.com on carrefour.com.eg)",
+   "links": "commits 56fe847, 9fb07ff, 9407f90, 8b4623b, da9ae8c, c3e4a6b, 940e524, 02be774, d84b5f6, 641ba53"
   }
  ]
 }
