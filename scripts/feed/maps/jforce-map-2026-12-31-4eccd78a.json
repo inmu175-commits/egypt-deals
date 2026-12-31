@@ -1,0 +1,235 @@
+{
+ "feed": "https://inmu175-commits.github.io/egypt-deals/data/jumia.json",
+ "feed_updated": "2026-12-31",
+ "generated_at": "2026-12-31T06:58 EET",
+ "type": "product+category",
+ "items_in_feed": 690,
+ "status": "Queue completed: 2 links generated, 14 older links reused, 0 pending. The feed had not applied yesterday's 13-link batch, so most of today's queue was already covered.",
+ "counts": {
+  "new_links_today": 2,
+  "reused_links": 14,
+  "still_pending": 0,
+  "raw_untagged_before": 16,
+  "tagged_before": 674
+ },
+ "product_links": {
+  "jumia-8ccb4274d1": {
+   "link": "https://jmia.io/5gg3QjT",
+   "sku": "mpg3965048",
+   "title": "مجموعة دمبل برو باور من الكوتش، DCH، وزن 50 كجم",
+   "category": "sports",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-3f64c33109": {
+   "link": "https://jmia.io/ayv0EDF",
+   "sku": "135546479",
+   "title": "Books رواية إيكادولي (الجزء الأول من سلسلة مملكة البلاغة) – تأليف: د. حنان لاشين",
+   "category": "digital",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-05d4353635": {
+   "link": "https://jmia.io/kDi7e3E",
+   "sku": "130124149",
+   "title": "كابل شحن عام 4*1 من USB A/USB C إلى Type-C و Lightning، يدعم الشحن السريع والشحن",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-16"
+  },
+  "jumia-afc3f766fc": {
+   "link": "https://jmia.io/cIE22uJ",
+   "sku": "134070940",
+   "title": "سماعه تايب سى - سماعة أذن سلكية تايب سي بصوت نقي وراحة استخدام- سماعة سلك - سماع",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-07"
+  },
+  "jumia-811789716a": {
+   "link": "https://jmia.io/tKuH6aX",
+   "sku": "134250664",
+   "title": "Earldom باور بنك 10000 مللي أمبير ايرلدوم اصلي شحن سريع 22.5 واط كابلات مدمجة - ",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-8ccddc40f4": {
+   "link": "https://jmia.io/JgaPVaW",
+   "sku": "135497830",
+   "title": "Yasmina سماعة يانجو ميني الذكية بتقنية الذكاء الاصطناعي، مزودة بشاشة LED، وصوت ب",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-22"
+  },
+  "jumia-ef70eedae7": {
+   "link": "https://jmia.io/bJyWa9u",
+   "sku": "134033401",
+   "title": "كابل شحن سريع قابل للسحب للسيارة 4 في 1 شاحن سريع منفذ مزدوج شاحن سيارة Type C L",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-5a047fa020": {
+   "link": "https://jmia.io/UVnroJB",
+   "sku": "135610489",
+   "title": "L3T حامل موبايل للسيارة L-905A بتثبيت ثلاثي وأذرع قابلة للتعديل ومفصل دوار وخطاف",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-f77b3c35e1": {
+   "link": "https://jmia.io/HcWsZaR",
+   "sku": "134219548",
+   "title": "Infinix إنفينيكس إكس باد 30E سعة 4/128 جيجابايت - اخضر 4G",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-91b43df1c8": {
+   "link": "https://jmia.io/X3dtS1H",
+   "sku": "135257220",
+   "title": "جراب حماية كاملة أنيق لتاب Samsung A11 Plus - سامسونج A11 Plus دوار 360° – جودة ",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-9dbb25c95d": {
+   "link": "https://jmia.io/YoPyWEb",
+   "sku": "134172387",
+   "title": "Lenovo جهاز لينوفو آيديا تاب اللوحي، سعة تخزين 128 جيجابايت، ذاكرة وصول عشوائي 8",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-daee829de0": {
+   "link": "https://jmia.io/jtA1Zo6",
+   "sku": "135519101",
+   "title": "Huawei تابلت MatePad SE 11 بشاشة 11 بوصة، رام 6 جيجابايت، ذاكرة 128 جيجابايت، بط",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-7f994ce263": {
+   "link": "https://jmia.io/EixdZzI",
+   "sku": "134824456",
+   "title": "Lenovo لينوفو آيديا تاب 11 واي فاي، سعة تخزين 256 جيجابايت، ذاكرة وصول عشوائي 8 ",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-4a3b78da36": {
+   "link": "https://jmia.io/kWv898i",
+   "sku": "134423860",
+   "title": "Huawei Matepad 11 Se Tablet Single SIM, 128GB, 4GB RAM, 4G LTE - Nubela Grey",
+   "category": "electronics",
+   "source": "reused",
+   "first_map": "2026-12-30"
+  },
+  "jumia-d33bd5dcce": {
+   "link": "https://jmia.io/QvhbsJn",
+   "sku": "134336905",
+   "title": "Defacto تيشيرت قطني أساسي من ديفاكتو",
+   "category": "fashion",
+   "source": "new",
+   "first_map": "2026-12-31"
+  },
+  "jumia-6aa8ba890c": {
+   "link": "https://jmia.io/gothslF",
+   "sku": "16543754",
+   "title": "وصلة تحويل او تو جي من mini USB الي USB",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2026-12-31"
+  }
+ },
+ "pending_generation": {},
+ "category_links": {
+  "electronics": "https://jmia.io/dDJrSIU",
+  "fashion": "https://jmia.io/lPczvXt",
+  "home": "https://jmia.io/Q55zB30",
+  "sports": "https://jmia.io/6ONK6s4",
+  "kids": "https://jmia.io/PswOEw4",
+  "digital": "https://jmia.io/7es0532",
+  "other": "https://jmia.io/OPloWcG",
+  "beauty": "https://jmia.io/nvQSsnr"
+ },
+ "catch_all": "https://jforce.jumia.com.eg/s/wK4gkVG",
+ "notes": {
+  "queue_state": "every feed item that lacked a product link is covered",
+  "reused_unapplied": [
+   {
+    "sku": "mpg3965048",
+    "link": "https://jmia.io/5gg3QjT",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "135546479",
+    "link": "https://jmia.io/ayv0EDF",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "130124149",
+    "link": "https://jmia.io/kDi7e3E",
+    "first_map": "2026-12-16"
+   },
+   {
+    "sku": "134070940",
+    "link": "https://jmia.io/cIE22uJ",
+    "first_map": "2026-12-07"
+   },
+   {
+    "sku": "134250664",
+    "link": "https://jmia.io/tKuH6aX",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "135497830",
+    "link": "https://jmia.io/JgaPVaW",
+    "first_map": "2026-12-22"
+   },
+   {
+    "sku": "134033401",
+    "link": "https://jmia.io/bJyWa9u",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "135610489",
+    "link": "https://jmia.io/UVnroJB",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "134219548",
+    "link": "https://jmia.io/HcWsZaR",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "135257220",
+    "link": "https://jmia.io/X3dtS1H",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "134172387",
+    "link": "https://jmia.io/YoPyWEb",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "135519101",
+    "link": "https://jmia.io/jtA1Zo6",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "134824456",
+    "link": "https://jmia.io/EixdZzI",
+    "first_map": "2026-12-30"
+   },
+   {
+    "sku": "134423860",
+    "link": "https://jmia.io/kWv898i",
+    "first_map": "2026-12-30"
+   }
+  ],
+  "feed_stall": "feed_updated says 2026-12-31 but tagged count and raw items are identical to 30 Dec - the 30 Dec map batch (13 links) was not applied",
+  "stuck_item": "135497830 (Yasmina Yango speaker) reused-and-unapplied for a fourth day; link https://jmia.io/JgaPVaW",
+  "history_metric": "1 items had a first-pending date more than a day old"
+ }
+}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:26:00+02:00",
+ "updated": "2026-12-31T07:01:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -670,6 +670,13 @@
    "status": "Done",
    "notes": "jumia 690 items (674 affiliate 97.7%, 16 plain, 14 held by the price-jump review); noon 228, all read today; refresh_prices 17 changed, 16 held as >50% moves, seen=today on 309; raya 26 of 26 (8 out of stock); 2b 44 of 46 updated, 2 miss, 3 out of stock; history 1379 keys, 607 stamped 2026-12-31; index 2026-12-31; drops 3 (2 paying, 5% band, one 2b item non-paying); Carrefour site still down (cert for fastq.mafretail.com)",
    "links": "commits e8d1120, 17ab59c, fb4bed3, fdf0a1b, b981119, 9ddf565, 3b3c833, bc895a8, 019cab4, 782cbf7"
+  },
+  {
+   "date": "2026-12-31",
+   "request": "JForce map 2026-12-31 applied (14 carried + 2 new)",
+   "status": "Done",
+   "notes": "Map had 16 product entries: 13 applied (11 carried from 30 Dec, 2 new), 3 skipped as dup - the same SKU's twin record already carries the link (130124149 kDi7e3E, 134070940 cIE22uJ, 135497830 JgaPVaW). Those three are duplicate listings, not missing links, and come off the queue. Dry run first, every link resolved and matched its SKU. Raw 16 -> 3, tagged 674 -> 687 of 690 (99.6%)",
+   "links": "commit 415e5d5; map scripts/feed/maps/jforce-map-2026-12-31-4eccd78a.json"
   }
  ]
 }
