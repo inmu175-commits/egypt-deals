@@ -1,1 +1,55 @@
-{"updated":"2026-12-31","checked_at":"2026-12-30 23:25","count":3,"paying":2,"paying_only":false,"min_pct":5.0,"drops":[{"key":"d79cc1b62c","store":"jumia","id":"jumia-d79cc1b62c","title":"حامل الهاتف الذكي الصغير المتوافق مع جميع الهواتف الذكية - أبيض","price":25.42,"was":29.9,"pct":15.0,"cur":"ج.م","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/49/210806/1.jpg?3765","link":"https://jmia.io/wPFcPvz","cat":"electronics","pays":true,"checked_at":"2026-12-30 23:25"},{"key":"92f905b6c5","store":"jumia","id":"jumia-92f905b6c5","title":"حامل هاتف صغير - حامل جوال قابل للتعديل متوافق مع جميع الهواتف الذكية - حامل طاولة مدمج وقابل للطي - أزرق","price":25.42,"was":29.9,"pct":15.0,"cur":"ج.م","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/56/4631531/1.jpg?3289","link":"https://jmia.io/IFJBRHD","cat":"electronics","pays":true,"checked_at":"2026-12-30 23:25"},{"key":"0dbf2d5c8d","store":"2b","id":"2b-47","title":"Logitech G502 HERO High Performance Gaming Mouse-USB-EWR2 - 910-005471 - Black","price":2229,"was":2399,"pct":7.1,"cur":"ج.م","img":"https://2b.com.eg/media/catalog/product/cache/45bcba66b667d1ca52af48b101a5f0cb/m/o/mo835.jpg","link":"https://2b.com.eg/en/logitech-g502-hero-high-performance-gaming-mouse-usb-ewr2-910-005471-black.html","cat":"other","pays":false,"checked_at":"2026-12-30 23:25"}]}
+{
+ "updated": "2026-12-31",
+ "checked_at": "2026-12-31 15:44",
+ "count": 3,
+ "paying": 2,
+ "paying_only": false,
+ "min_pct": 5.0,
+ "drops": [
+  {
+   "key": "d79cc1b62c",
+   "store": "jumia",
+   "id": "jumia-d79cc1b62c",
+   "title": "حامل الهاتف الذكي الصغير المتوافق مع جميع الهواتف الذكية - أبيض",
+   "price": 25.42,
+   "was": 29.9,
+   "pct": 15.0,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/49/210806/1.jpg?3765",
+   "link": "https://jmia.io/wPFcPvz",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2026-12-31 15:44"
+  },
+  {
+   "key": "92f905b6c5",
+   "store": "jumia",
+   "id": "jumia-92f905b6c5",
+   "title": "حامل هاتف صغير - حامل جوال قابل للتعديل متوافق مع جميع الهواتف الذكية - حامل طاولة مدمج وقابل للطي - أزرق",
+   "price": 25.42,
+   "was": 29.9,
+   "pct": 15.0,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/56/4631531/1.jpg?3289",
+   "link": "https://jmia.io/IFJBRHD",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2026-12-31 15:44"
+  },
+  {
+   "key": "0dbf2d5c8d",
+   "store": "2b",
+   "id": "2b-47",
+   "title": "Logitech G502 HERO High Performance Gaming Mouse-USB-EWR2 - 910-005471 - Black",
+   "price": 2229,
+   "was": 2399,
+   "pct": 7.1,
+   "cur": "ج.م",
+   "img": "https://2b.com.eg/media/catalog/product/cache/45bcba66b667d1ca52af48b101a5f0cb/m/o/mo835.jpg",
+   "link": "https://2b.com.eg/en/logitech-g502-hero-high-performance-gaming-mouse-usb-ewr2-910-005471-black.html",
+   "cat": "other",
+   "pays": false,
+   "checked_at": "2026-12-31 15:44"
+  }
+ ]
+}
