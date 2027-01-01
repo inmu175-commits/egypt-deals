@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:01:00+02:00",
+ "updated": "2027-01-01T11:02:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -712,6 +712,13 @@
    "status": "Done",
    "notes": "no portal row and no same-day iSagha line, so the usual morning post was off; instead a post on our own measured history: Arion Max Pro 935 (before 25 Dec) -> 849 (25-31 Dec) -> 935 (1 Jan), which is an offer ending; HOHO kettle 249 (7-31 Dec) -> 350 (1 Jan), a real 101 EGP rise; waffle 899 from 1029 and Olympic Hero 4799 from 5000 still on offer. ARGOSTA washer left out: our feed and history show 11,399 today from 13,499, not 8,999 -> 13,499, so main's figure is contradicted by our own scrape. Published 10:59 EET from the Page composer, AI label ON, Public, feed shows AI content, source in the first comment",
    "links": "https://www.facebook.com/61596861137025/posts/122118752883562037 ; card /downloads/reversals-2027-01-01.png"
+  },
+  {
+   "date": "2027-01-01",
+   "request": "ARGOSTA 134587356 price check after the post",
+   "status": "Done",
+   "notes": "opened the product page today: 13,499 EGP and Out of stock. Our record held 11,399 with seen 21 Dec because the item dropped out of the top-30 scrape after 21 Dec and the keep-rule froze its last real read, so there are not two conflicting records - one stale one. 8,999 was never in our history and is plausible as an offer between 22 and 31 Dec that our scrape did not cover. Feed item updated to 13,499 with today's date",
+   "links": "commit d949ac6 ; https://www.jumia.com.eg/ar/argosta-front-load-washing-machine-6kg-1000-rpm-made-in-turkey-134587356.html"
   }
  ]
 }
