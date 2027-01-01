@@ -1,0 +1,27 @@
+{
+ "note": "duplicate jumia listings removed from the feed because a twin record for the same SKU carries the affiliate link; kept so a returning item can be recognised",
+ "removed": [
+  {
+   "date": "2027-01-01",
+   "sku": "130124149",
+   "title": "كابل شحن عام 4*1 من USB A/USB C إلى Type-C و Lightning، يدعم الشحن السريع والشحن التوربيني بقدرة 65 واط",
+   "price": 69.0,
+   "was": 150.0,
+   "removed_key": "05d4353635",
+   "removed_link": "https://www.jumia.com.eg/ar/generic-41-charging-cable-usb-a-usb-c-to-type-c-lightning-65w-fast-turbo-charging-cable-130124149.html",
+   "twin_key": "6c01f39ea7",
+   "twin_link": "https://jmia.io/kDi7e3E"
+  },
+  {
+   "date": "2027-01-01",
+   "sku": "134070940",
+   "title": "سماعه تايب سى - سماعة أذن سلكية تايب سي بصوت نقي وراحة استخدام- سماعة سلك - سماعة سلك اصلية - سماعه سلك اصليه - سماعة تايب سى - سماعة ايفون 15 - سماعة ايفون 16 - سماعة ايفون 17",
+   "price": 109.0,
+   "was": 300.0,
+   "removed_key": "afc3f766fc",
+   "removed_link": "https://www.jumia.com.eg/ar/generic-usb-c-earphone-wired-headphones-clear-sound-deep-bass-noise-isolation-mic-control-134070940.html",
+   "twin_key": "22dc3d9846",
+   "twin_link": "https://jmia.io/cIE22uJ"
+  }
+ ]
+}
