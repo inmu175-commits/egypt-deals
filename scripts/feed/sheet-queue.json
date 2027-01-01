@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:42:00+02:00",
+ "updated": "2027-01-01T09:57:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -698,6 +698,13 @@
    "status": "Done",
    "notes": "12 applied after a dry run, every link resolved and matched its SKU; the map's two plain-URL duplicate entries skipped as bad. Feed 701 items, tagged 687 -> 699 (99.7%), raw 14 -> 2. The 2 remaining raw are exact duplicate listings of two tagged records (same SKU, price and was: 130124149 at 69/150, 134070940 at 109/300), left in place pending main's call. Also generated 10 links myself in the JForce dashboard this run and they matched the map's links one for one.",
    "links": "commit 1061975; map scripts/feed/maps/jforce-map-2027-01-01-a14f1345.json"
+  },
+  {
+   "date": "2027-01-01",
+   "request": "Price slot 1 Jan: no post (both sources stale)",
+   "status": "Done",
+   "notes": "portal root still on 31 Dec rows, no 1 Jan row, so the price guide was skipped; iSagha آخر تحديث read 31 ديسمبر 2026 - 11:59 م at 09:56 EET on 1 Jan, not a same-day line, so the gold post did not publish and the day was recorded in gold-streak.json",
+   "links": "scripts/feed/drafts/gold-streak.json"
   }
  ]
 }
