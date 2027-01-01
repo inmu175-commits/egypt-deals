@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:02:00+02:00",
+ "updated": "2027-01-01T06:36:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -684,6 +684,13 @@
    "status": "Done",
    "notes": "portal root had no dated rows, local prices empty, so the price guide was skipped; iSagha same-day line (31 ديسمبر 2026 - 9:36 ص) so the gold post qualified; card built and checked, published 10:00 EET from the Page composer, AI label ON, Public, feed shows AI content; source line as first comment, one paste",
    "links": "https://www.facebook.com/61596861137025/posts/122118470415562037 ; card /downloads/gold-card-2026-12-31.png"
+  },
+  {
+   "date": "2027-01-01",
+   "request": "Daily feed refresh 1 Jan: Jumia, Noon, 2b, raya + tracked-price refresh",
+   "status": "Done",
+   "notes": "jumia 701 items (687 tagged 98.0%, 14 raw, 14 held by the price-jump review); noon 234 all read today; refresh_prices 33 changed, 19 held as >50% moves, seen=today on 302; raya 26 of 26 (8 out of stock); 2b 44 of 46 updated, 2 miss, 2 out of stock; history 1363 keys, 606 stamped 2027-01-01; index 2027-01-01; drops 5, all paying",
+   "links": "commits 9531b11, 6d9daf6, fbd13e5, d0276d1, 2cdc8f7, bd02be3, 86ddc5c, 6f2d26e, 81745fd, e62a472"
   }
  ]
 }
