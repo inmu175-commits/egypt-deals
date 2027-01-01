@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:02:00+02:00",
+ "updated": "2027-01-01T11:10:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -719,6 +719,13 @@
    "status": "Done",
    "notes": "opened the product page today: 13,499 EGP and Out of stock. Our record held 11,399 with seen 21 Dec because the item dropped out of the top-30 scrape after 21 Dec and the keep-rule froze its last real read, so there are not two conflicting records - one stale one. 8,999 was never in our history and is plausible as an offer between 22 and 31 Dec that our scrape did not cover. Feed item updated to 13,499 with today's date",
    "links": "commit d949ac6 ; https://www.jumia.com.eg/ar/argosta-front-load-washing-machine-6kg-1000-rpm-made-in-turkey-134587356.html"
+  },
+  {
+   "date": "2027-01-01",
+   "request": "Stale-price sweep: seen field fix + first batch",
+   "status": "Done",
+   "notes": "merge_store.py now writes seen (was never written for 2b/raya); backfilled seen=2027-01-01 on 44/46 2b and 26/26 raya items whose price history shows a read today. First sweep batch: 30 most expensive stale items targeted, 20 read before Jumia started answering 403 to in-page fetches; 14 applied (9 changed), 6 reverted as misreads (a non-loading product page falls back to a listing, where the first price on the page is 63,000 - held, not applied), 2 verified separately (14840 and 20140), 1 page no longer resolves to a product. Sweep stopped at the first 403 rather than pushing the rate. Stale over 7 days: 209 -> 194",
+   "links": "commits 404c65b, 4595c82, 904cbb4, 9f74ba9, 0e0ebfb, c8f5c22; merge_store patch in 3c3c0f0"
   }
  ]
 }

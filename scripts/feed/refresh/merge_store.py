@@ -24,6 +24,7 @@ for s in stores:
         p=round(r['p']); old=it.get('price')
         if old and p>2*old: jumps.append((it.get('title','')[:40],old,p))
         it['price']=p
+        it['seen']=today
         w=r.get('w')
         if w and w>p: it['was']=round(w); it['disc']=round((1-p/w)*100)
         else: it['was']=None; it['disc']=None
