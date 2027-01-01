@@ -1,8 +1,8 @@
 {
  "updated": "2027-01-01",
- "checked_at": "2026-12-31 23:36",
- "count": 5,
- "paying": 5,
+ "checked_at": "2027-01-01 16:03",
+ "count": 9,
+ "paying": 9,
  "paying_only": true,
  "min_pct": 5.0,
  "drops": [
@@ -19,7 +19,7 @@
    "link": "https://jmia.io/p2HNwMW",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-31 23:36"
+   "checked_at": "2027-01-01 16:03"
   },
   {
    "key": "a4bb2f6888",
@@ -34,7 +34,37 @@
    "link": "https://jmia.io/dKRN3lB",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-31 23:36"
+   "checked_at": "2027-01-01 16:03"
+  },
+  {
+   "key": "2578178881",
+   "store": "jumia",
+   "id": "jumia-2578178881",
+   "title": "RENEWED جهاز لينوفو ثينك باد X13 مجدد ومستعمل - الجيل الثاني - بحالة ممتازة - معالج Intel Core i5-1145G7، ذاكرة وصول عشوائي DDR4 سعة 16 جيجابايت، قرص صلب SSD سعة 256 جيجابايت، شاشة 13.3 بوصة FHD Iris XE قابلة للترقية إلى 8 جيجابايت - أسود - درجة A",
+   "price": 14840.0,
+   "was": 16950.0,
+   "pct": 12.4,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/39/7534431/1.jpg?4965",
+   "link": "https://jmia.io/gnwqL3P",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2027-01-01 16:03"
+  },
+  {
+   "key": "5738970a18",
+   "store": "jumia",
+   "id": "jumia-5738970a18",
+   "title": "Lenovo IdeaPad Slim 3 15IRH10 – كور i7-13620H، 16 جيجابايت رام DDR5-4800، 512 جيجابايت NVMe، شاشة 15.3 بوصة WUXGA-L كوسميك بلو - فأرة بلوتوث صامتة WL310 + حقيبة لابتوب 16 بوصة T210 سوداء (إيكو) + ضمان سنتين",
+   "price": 48950,
+   "was": 55330.0,
+   "pct": 11.5,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/37/2948331/1.jpg?2543",
+   "link": "https://jmia.io/NImU3Sp",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2027-01-01 16:03"
   },
   {
    "key": "106f7bf35e",
@@ -49,7 +79,22 @@
    "link": "https://jmia.io/82Uts4k",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-31 23:36"
+   "checked_at": "2027-01-01 16:03"
+  },
+  {
+   "key": "af5e563f61",
+   "store": "jumia",
+   "id": "jumia-af5e563f61",
+   "title": "Lenovo IdeaPad Slim 3 15IRH10 ( Core i5-13420H, 16G Ram DDR5, 512G NVMe, 15.3 WUXGA, Cosmic Blue ) WL310 Bluetooth Silent Mouse + 16-inch Laptop Topload T210 Black+ 2YR - 83K100QPED",
+   "price": 43399,
+   "was": 47690.0,
+   "pct": 9.0,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/86/6391431/1.jpg?5518",
+   "link": "https://jmia.io/ACPrJud",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2027-01-01 16:03"
   },
   {
    "key": "ed07669001",
@@ -64,7 +109,22 @@
    "link": "https://jmia.io/Me4AH6C",
    "cat": "home",
    "pays": true,
-   "checked_at": "2026-12-31 23:36"
+   "checked_at": "2027-01-01 16:03"
+  },
+  {
+   "key": "42ac7f0774",
+   "store": "jumia",
+   "id": "jumia-42ac7f0774",
+   "title": "Lenovo IdeaPad Slim 3 15IRH10 ( Core i5-13420H, 16GB Ram DDR5-4800, 512GB NVMe, 15.3 WUXGA, Win 11-Luna Grey ) WL310 Bluetooth Silent Mouse + 16-inch Laptop Topload T210 Black (ECO) + 2 Year Warrant",
+   "price": 44599,
+   "was": 48750.0,
+   "pct": 8.5,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/05/6139331/1.jpg?6856",
+   "link": "https://jmia.io/Tpd2xuC",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2027-01-01 16:03"
   },
   {
    "key": "37cbc465d8",
@@ -79,7 +139,7 @@
    "link": "https://jmia.io/6PIZ3Ew",
    "cat": "electronics",
    "pays": true,
-   "checked_at": "2026-12-31 23:36"
+   "checked_at": "2027-01-01 16:03"
   }
  ]
 }
