@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:36:00+02:00",
+ "updated": "2027-01-01T06:42:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -691,6 +691,13 @@
    "status": "Done",
    "notes": "jumia 701 items (687 tagged 98.0%, 14 raw, 14 held by the price-jump review); noon 234 all read today; refresh_prices 33 changed, 19 held as >50% moves, seen=today on 302; raya 26 of 26 (8 out of stock); 2b 44 of 46 updated, 2 miss, 2 out of stock; history 1363 keys, 606 stamped 2027-01-01; index 2027-01-01; drops 5, all paying",
    "links": "commits 9531b11, 6d9daf6, fbd13e5, d0276d1, 2cdc8f7, bd02be3, 86ddc5c, 6f2d26e, 81745fd, e62a472"
+  },
+  {
+   "date": "2027-01-01",
+   "request": "JForce map 2027-01-01 applied (12 links)",
+   "status": "Done",
+   "notes": "12 applied after a dry run, every link resolved and matched its SKU; the map's two plain-URL duplicate entries skipped as bad. Feed 701 items, tagged 687 -> 699 (99.7%), raw 14 -> 2. The 2 remaining raw are exact duplicate listings of two tagged records (same SKU, price and was: 130124149 at 69/150, 134070940 at 109/300), left in place pending main's call. Also generated 10 links myself in the JForce dashboard this run and they matched the map's links one for one.",
+   "links": "commit 1061975; map scripts/feed/maps/jforce-map-2027-01-01-a14f1345.json"
   }
  ]
 }

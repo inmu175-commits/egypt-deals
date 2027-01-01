@@ -1,0 +1,200 @@
+{
+ "feed": "https://inmu175-commits.github.io/egypt-deals/data/jumia.json",
+ "feed_updated": "2027-01-01",
+ "generated_at": "2027-01-01T06:39 EET",
+ "type": "product+category",
+ "items_in_feed": 701,
+ "status": "Queue completed: 12 links generated, 0 reused, 0 pending. 2 raw items are duplicate listings (same SKU tagged elsewhere) and are excluded. The 31 Dec batch was applied: tagged rose from 674 to 687.",
+ "counts": {
+  "new_links_today": 12,
+  "reused_links": 0,
+  "still_pending": 0,
+  "raw_untagged_before": 14,
+  "tagged_before": 687,
+  "duplicate_listings": 2
+ },
+ "product_links": {
+  "jumia-c6ac8b826f": {
+   "link": "https://jmia.io/93gxx2G",
+   "sku": "mpg781450",
+   "title": "Qwen Replacement Toner HP 12A 2612A Toner Cartridge - Black",
+   "category": "other",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-aad20cbbfa": {
+   "link": "https://jmia.io/2dCsfY6",
+   "sku": "135385377",
+   "title": "Asus اسوس ExpertBook B1 P1503CVA-I382B0D لاب توب - انتل كور 3-100U - رامات 8 جيج",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-13247d16e1": {
+   "link": "https://jmia.io/v9rNmhi",
+   "sku": "134022323",
+   "title": "GtyGo سماعات أذن لاسلكية بتقنية البلوتوث مع خطاف الأذن وتحكم باللمس",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-f4e756cce9": {
+   "link": "https://jmia.io/Fv3iNOs",
+   "sku": "134022321",
+   "title": "GtyGo سماعات أذن لاسلكية بلوتوث بموصل عظمي مع تحكم باللمس",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-1860b6cec6": {
+   "link": "https://jmia.io/WJ6tIdR",
+   "sku": "135514350",
+   "title": "Honor Pad X8b LTE Space Grey 4GB RAM 128GB With Flip Cover - Middle East Version",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-e061caa00f": {
+   "link": "https://jmia.io/WZeKRnu",
+   "sku": "135594439",
+   "title": "G-Tab تابلت T9 برو 10.1 بوصة أندرويد 15، 4 جيجابايت + 8 جيجابايت رام 128 جيجاباي",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-e95cc408b6": {
+   "link": "https://jmia.io/S7qu0En",
+   "sku": "135518234",
+   "title": "Apple iPad A16 11 Inch Wi-Fi 128GB Silver",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-ab1ea87872": {
+   "link": "https://jmia.io/Cc4TK6g",
+   "sku": "135520242",
+   "title": "Apple iPad A16 11 Inch Wi-Fi 256GB Blue",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-60ccebaf74": {
+   "link": "https://jmia.io/Vf6Dpj1",
+   "sku": "135519419",
+   "title": "Apple iPad A16 11 Inch Wi-Fi 128GB Blue",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-b24decc85b": {
+   "link": "https://jmia.io/SDqKJie",
+   "sku": "135520063",
+   "title": "Apple iPad A16 11 Inch Wi-Fi 256GB Silver",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-d554bdfc8c": {
+   "link": "https://jmia.io/BVYLq0d",
+   "sku": "133980803",
+   "title": "Honor تابلت هونر باد X7، 128 جيجابايت، 4 جيجابايت رام، واي فاي فقط، رمادي",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-6eecb37563": {
+   "link": "https://jmia.io/eLwTXSJ",
+   "sku": "134219595",
+   "title": "Infinix إنفينيكس إكس باد 30E سعة 4/128 جيجابايت - أزرق 4G",
+   "category": "electronics",
+   "source": "new",
+   "first_map": "2027-01-01"
+  },
+  "jumia-05d4353635": {
+   "link": "https://www.jumia.com.eg/ar/generic-41-charging-cable-usb-a-usb-c-to-type-c-lightning-65w-fast-turbo-charging-cable-130124149.html",
+   "sku": "130124149",
+   "title": "كابل شحن عام 4*1 من USB A/USB C إلى Type-C و Lightning، يدعم الشحن السريع والشحن",
+   "category": "electronics",
+   "source": "plain-jumia-link",
+   "duplicate": true,
+   "apply": false,
+   "note": "duplicate listing: same SKU already carries a jmia.io link on another feed record; skip, never generate"
+  },
+  "jumia-afc3f766fc": {
+   "link": "https://www.jumia.com.eg/ar/generic-usb-c-earphone-wired-headphones-clear-sound-deep-bass-noise-isolation-mic-control-134070940.html",
+   "sku": "134070940",
+   "title": "سماعه تايب سى - سماعة أذن سلكية تايب سي بصوت نقي وراحة استخدام- سماعة سلك - سماع",
+   "category": "electronics",
+   "source": "plain-jumia-link",
+   "duplicate": true,
+   "apply": false,
+   "note": "duplicate listing: same SKU already carries a jmia.io link on another feed record; skip, never generate"
+  }
+ },
+ "pending_generation": {},
+ "category_links": {
+  "electronics": "https://jmia.io/dDJrSIU",
+  "fashion": "https://jmia.io/lPczvXt",
+  "home": "https://jmia.io/Q55zB30",
+  "sports": "https://jmia.io/6ONK6s4",
+  "kids": "https://jmia.io/PswOEw4",
+  "digital": "https://jmia.io/7es0532",
+  "other": "https://jmia.io/OPloWcG",
+  "beauty": "https://jmia.io/nvQSsnr"
+ },
+ "catch_all": "https://jforce.jumia.com.eg/s/wK4gkVG",
+ "notes": {
+  "duplicate_check": "SKUs 130124149 and 134070940 are raw twins of tagged records - excluded, not queued",
+  "awaiting_application": [
+   {
+    "sku": "mpg781450",
+    "link": "https://jmia.io/93gxx2G"
+   },
+   {
+    "sku": "135385377",
+    "link": "https://jmia.io/2dCsfY6"
+   },
+   {
+    "sku": "134022323",
+    "link": "https://jmia.io/v9rNmhi"
+   },
+   {
+    "sku": "134022321",
+    "link": "https://jmia.io/Fv3iNOs"
+   },
+   {
+    "sku": "135514350",
+    "link": "https://jmia.io/WJ6tIdR"
+   },
+   {
+    "sku": "135594439",
+    "link": "https://jmia.io/WZeKRnu"
+   },
+   {
+    "sku": "135518234",
+    "link": "https://jmia.io/S7qu0En"
+   },
+   {
+    "sku": "135520242",
+    "link": "https://jmia.io/Cc4TK6g"
+   },
+   {
+    "sku": "135519419",
+    "link": "https://jmia.io/Vf6Dpj1"
+   },
+   {
+    "sku": "135520063",
+    "link": "https://jmia.io/SDqKJie"
+   },
+   {
+    "sku": "133980803",
+    "link": "https://jmia.io/BVYLq0d"
+   },
+   {
+    "sku": "134219595",
+    "link": "https://jmia.io/eLwTXSJ"
+   }
+  ],
+  "history_metric": "0 items had a first-pending date more than a day old"
+ }
+}
