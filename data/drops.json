@@ -1,11 +1,26 @@
 {
  "updated": "2027-01-02",
- "checked_at": "2027-01-01 23:19",
- "count": 7,
- "paying": 0,
+ "checked_at": "2027-01-02 14:48",
+ "count": 8,
+ "paying": 1,
  "paying_only": false,
  "min_pct": 5.0,
  "drops": [
+  {
+   "key": "719cafcf21",
+   "store": "jumia",
+   "id": "jumia-719cafcf21",
+   "title": "Lenovo لينوفو يوجا 7 2 في 1 14ILL10 - معالج إنتل كور ألترا 7 258V - ذاكرة وصول عشوائي 32 جيجابايت LPDDR5x-8533 - قرص تخزين 1 تيرابايت NVME - شاشة لمس OLED بدقة 2.8K، سطوع 1100 شمعة، معدل تحديث 120 هرتز - نظام تشغيل ويندوز 11",
+   "price": 91150,
+   "was": 111450.0,
+   "pct": 18.2,
+   "cur": "ج.م",
+   "img": "https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/17/5448331/1.jpg?2474",
+   "link": "https://jmia.io/DQhwZMt",
+   "cat": "electronics",
+   "pays": true,
+   "checked_at": "2027-01-02 14:48"
+  },
   {
    "key": "e4e2167443",
    "store": "2b",
@@ -19,7 +34,7 @@
    "link": "https://2b.com.eg/en/samsung-tv-75-inch-qled-4k-smart-built-in-receiver-lifestyle-qa75ls03h.html",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2027-01-01 23:19"
+   "checked_at": "2027-01-02 14:48"
   },
   {
    "key": "546ce4d33f",
@@ -34,7 +49,7 @@
    "link": "https://2b.com.eg/en/samsung-55-qled-4k-smart-built-in-receiver-lifestyle-qa55ls03h.html",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2027-01-01 23:19"
+   "checked_at": "2027-01-02 14:48"
   },
   {
    "key": "b6e994c948",
@@ -49,7 +64,7 @@
    "link": "https://2b.com.eg/en/samsung-u8000h-tv-65-inch-4k-uhd-smart-led-built-in-receiver-ua65u8000h.html",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2027-01-01 23:19"
+   "checked_at": "2027-01-02 14:48"
   },
   {
    "key": "2eb223bceb",
@@ -64,7 +79,7 @@
    "link": "https://2b.com.eg/en/samsung-tv-65-inch-qled-4k-uhd-smart-with-built-in-receiver-life-style-qa65ls03h.html",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2027-01-01 23:19"
+   "checked_at": "2027-01-02 14:48"
   },
   {
    "key": "65390f3aa0",
@@ -79,7 +94,7 @@
    "link": "https://www.rayashop.com/ar/samsung-m70h-65-inch-4k-uhd-smart-mini-led-tv-with-built-in-receiver-ua65m70h-ua65m70h",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2027-01-01 23:19"
+   "checked_at": "2027-01-02 14:48"
   },
   {
    "key": "1a0dd32338",
@@ -94,7 +109,7 @@
    "link": "https://www.rayashop.com/ar/lg-nu83-65-inch-4k-uhd-smart-nanocell-led-tv-with-built-in-receiver-65nu830b6la-4",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2027-01-01 23:19"
+   "checked_at": "2027-01-02 14:48"
   },
   {
    "key": "e428add247",
@@ -109,7 +124,7 @@
    "link": "https://www.rayashop.com/ar/samsung-u8000h-50-inch-4k-uhd-smart-led-tv-with-built-in-receiver-ua50u8000h-ua50u8000h",
    "cat": "electronics",
    "pays": false,
-   "checked_at": "2027-01-01 23:19"
+   "checked_at": "2027-01-02 14:48"
   }
  ]
 }
