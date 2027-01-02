@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:10:00+02:00",
+ "updated": "2027-01-02T06:22:00+02:00",
  "note": "Rows waiting for the Activity Command Center 'Requests Log' (A:G). The Google Sheets connection for inmu175@gmail.com lost authorization on 2026-12-10 and main has frozen all Google actions until Hussein says he is back in. When it is restored: read the last rows of the tab first, drop anything already recorded, then append the rest in date order.",
  "sheet_id": "1nULi7XR0XdJ07vleOFYl191VYz3kL3hRqqiel_Uzpgo",
  "tab": "Requests Log",
@@ -726,6 +726,13 @@
    "status": "Done",
    "notes": "merge_store.py now writes seen (was never written for 2b/raya); backfilled seen=2027-01-01 on 44/46 2b and 26/26 raya items whose price history shows a read today. First sweep batch: 30 most expensive stale items targeted, 20 read before Jumia started answering 403 to in-page fetches; 14 applied (9 changed), 6 reverted as misreads (a non-loading product page falls back to a listing, where the first price on the page is 63,000 - held, not applied), 2 verified separately (14840 and 20140), 1 page no longer resolves to a product. Sweep stopped at the first 403 rather than pushing the rate. Stale over 7 days: 209 -> 194",
    "links": "commits 404c65b, 4595c82, 904cbb4, 9f74ba9, 0e0ebfb, c8f5c22; merge_store patch in 3c3c0f0"
+  },
+  {
+   "date": "2027-01-02",
+   "request": "Daily feed refresh 2 Jan + stale sweep batch",
+   "status": "Done",
+   "notes": "jumia 711 items (699 tagged 98.3%, 12 raw, 14 held by the price-jump review); noon 240 all read today; refresh_prices 8 changed, 16 held, seen=today 308; raya 26/26 with seen written (patch live), 2b 44/46; history 1240 keys; index 2027-01-02; drops 7 cards, all 2b/raya TVs, no paying drop today. Stale sweep: 10 targeted one at a time, 5 applied (Yoga 7 111450->91150, LG AC 33500->48900 a 46% jump under the 2x guard, HP 28 999->28 399, Sharp 20499->22139, Haier unchanged), 5 sent to review because the page came back as a listing or unreadable. Stale over 7 days: 203 -> 198",
+   "links": "commits e150b3a, 7f4ff7b, 754c21a, 1b1956e, ce291cd, c12cecf, 8b9aedd, 0517195, 5d47365, bb414ec, d732cb2, bba0f18, b6c0fc0"
   }
  ]
 }
